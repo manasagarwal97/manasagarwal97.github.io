@@ -76,8 +76,8 @@ const rocketryProject = {
   id: 'heritage-hydrazines',
   title: 'American Rocketry Challenge',
   year: 2026,
-  image: 'hydrazines-assembled.png',
-  alt: 'Assembled CAD model of the Heritage Hydrazines’ Prototype A rocket',
+  image: 'hydrazines-mock-1-cover.jpg',
+  alt: 'Exterior rendering of the Heritage Hydrazines Mock 1 model rocket',
   summary: 'Model rocketry with Heritage Hydrazines for the 2027 challenge.',
   url: 'write-ups/heritage-hydrazines/',
   links: [],
@@ -86,6 +86,8 @@ const rocketryProject = {
 const rocketryWriteup = {
   ...rocketryProject,
   title: 'Heritage Hydrazines',
+  image: 'hydrazines-mock-1-sheet.png',
+  alt: 'Mock 1 design sheet showing the model rocket exterior and a labeled cutaway of the egg payload and parachute',
   note: 'Preparing for the 2027 American Rocketry Challenge at Heritage High School.',
   date: 'Dec 2026',
 };
@@ -707,6 +709,7 @@ const articles = [
   },
   {
     item: rocketryWriteup,
+    coverLink: ['View the Mock 1 design sheet (PDF)', 'assets/hydrazines-mock-1.pdf'],
     sections: [
       ['The team', 'I’m working with Heritage Hydrazines, a student rocketry team at Heritage High School. In the American Rocketry Challenge, teams design and fly model rockets that carry an egg payload and must meet flight targets while bringing the payload back intact.'],
       ['From our first launch to Prototype A', 'We successfully launched an Estes Alpha trainer for our first practice flight. Now we’re reviewing Prototype A, our competition design, in CAD before we assemble and fly it. The assembled model shows the rocket’s exterior. The exploded and cutaway views show how the pieces fit and where the egg payload sits.'],
@@ -717,6 +720,11 @@ const articles = [
     },
     galleryTitle: 'CAD views',
     gallery: [
+      {
+        image: 'hydrazines-assembled.png',
+        alt: 'Assembled CAD model of the Heritage Hydrazines’ Prototype A rocket',
+        caption: 'Assembled model, Heritage Hydrazines CAD',
+      },
       {
         image: 'hydrazines-exploded.png',
         alt: 'Exploded CAD model of Prototype A with the body and internal parts separated',
@@ -733,8 +741,9 @@ const articles = [
 ];
 
 function articlePage(article, root) {
-  const { item, sections, video, galleryTitle, gallery, compareGallery, links } = article;
+  const { item, coverLink, sections, video, galleryTitle, gallery, compareGallery, links } = article;
   const visual = item.image || item.paperTitle ? artwork(item, root, 'article-image') : '';
+  const coverCaption = coverLink ? '<p class="article-image-link">' + link(...coverLink, root) + '</p>' : '';
   const videoMarkup = video ? '<section class="article-video" id="practice-launch-video"><h2>' + escape(video.title)
     + '</h2><p>' + link('Watch on LinkedIn', video.postUrl, root)
     + ' (sign-in may be required)</p></section>' : '';
@@ -743,7 +752,7 @@ function articlePage(article, root) {
     '<figure><a href="' + address('assets/' + view.image, root) + '" aria-label="' + escape('View full-size ' + view.alt)
     + '">' + image(view, root) + '</a><figcaption>' + escape(view.caption) + '</figcaption></figure>').join('') + '</div></section>' : '';
   const content = link('All write-ups', 'write-ups/', root, 'text-link back') + pageIntro(item.title, item.note)
-    + visual + sections.map(([heading, paragraph]) => '<section><h2>' + escape(heading)
+    + visual + coverCaption + sections.map(([heading, paragraph]) => '<section><h2>' + escape(heading)
       + '</h2><p>' + escape(paragraph) + '</p></section>').join('')
     + videoMarkup + galleryMarkup + '<p class="links article-links">' + links.map(([label, href]) => link(label, href, root)).join('') + '</p>';
   return page(item.title, 'write-ups/', root, content, 'article');

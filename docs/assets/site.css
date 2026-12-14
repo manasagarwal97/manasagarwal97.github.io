@@ -304,7 +304,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
 .card-shot img, .card-shot .paper-cover { width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: opacity var(--motion); }
 .card-shot img[src$="encampment.jpg"] { object-fit: contain; background: var(--sand); }
 .card-shot img[src$="shady-preview.png"] { object-position: left center; }
-.card-shot img[src$="hydrazines-assembled.png"] { object-fit: contain; background: #f4f6f8; opacity: 1; }
+.card-shot img[src$="hydrazines-mock-1-cover.jpg"] { object-fit: contain; background: #f4f6f8; opacity: 1; }
 .card-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .85rem; position: absolute; left: 0; right: 0; bottom: 0; visibility: hidden; opacity: 0; transform: translateY(45%); padding: .65rem .9rem .75rem; background: var(--paper); border-top: 2px solid var(--ink); border-radius: 0 0 2px 2px; font-size: .9375rem; transition: opacity var(--motion), transform var(--motion), visibility var(--motion); }
 .card-open .card-actions, .card-frame:has(.card-shot:focus-visible, .card-actions :focus-visible) .card-actions { visibility: visible; opacity: 1; transform: translateY(0); }
 .card-open .card-shot img, .card-open .card-shot .paper-cover, .card-frame[data-card]:has(.card-shot:focus-visible, .card-actions :focus-visible) .card-shot > * { opacity: .35; }
@@ -416,7 +416,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
 .article-image { display: block; margin-block: 1.6rem 2rem; width: 100%; height: auto; max-height: 28rem; border: 1px solid var(--edge); border-radius: var(--radius); object-fit: contain; }
 .article-image.paper-cover { display: grid; aspect-ratio: 16 / 10; }
 .article-image[src$="nsucrypto.jpg"] { background: #fff; }
-.article-image[src$="hydrazines-assembled.png"] { aspect-ratio: 8 / 3; }
+.article-image:has(+ .article-image-link) { max-height: none; margin-bottom: .5rem; }
+.article-image-link { font-size: var(--small); }
 .article-gallery { display: grid; gap: 1.25rem; margin-top: .85rem; }
 .article-gallery figure { margin: 0; }
 .article-gallery a { display: block; }
