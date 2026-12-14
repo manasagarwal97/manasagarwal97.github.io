@@ -2,6 +2,7 @@ import { access, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const linkedin = 'https://www.linkedin.com/in/magarwal97/';
+const siteUrl = 'https://manasagarwal97.github.io/';
 const email = 'magarwal97@collin.edu';
 const collinEducation = 'Associate of Science, expected 2028';
 const linkedinHonors = linkedin + 'details/honors/';
@@ -508,11 +509,23 @@ function footer(root) {
     + '<p class="footer-credit">Design inspired by ' + link('Sohan Bhat', 'https://sohanbhat.me/', root) + '</p></div></footer>';
 }
 
-function document(title, active, root, body, blurb = description) {
-  const fullTitle = title ? escape(title) + ' · Manas Agarwal' : 'Manas Agarwal';
+function document(title, active, root, body, preview) {
+  const fullTitle = title ? title + ' · Manas Agarwal' : 'Manas Agarwal';
+  const blurb = preview?.description ?? description;
+  const openGraph = preview ? Object.entries({
+    'og:type': 'website',
+    'og:title': fullTitle,
+    'og:description': blurb,
+    'og:url': new URL(preview.path, siteUrl).href,
+    'og:image': new URL('assets/hydrazines-mock-1-link-preview.jpg', siteUrl).href,
+    'og:image:type': 'image/jpeg',
+    'og:image:width': '1200',
+    'og:image:height': '627',
+    'og:image:alt': rocketryProject.alt,
+  }).map(([name, value]) => '<meta property="' + name + '" content="' + escape(value) + '">').join('') : '';
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-    + '<title>' + fullTitle + '</title><meta name="description" content="' + escape(blurb)
-    + '"><meta name="theme-color" content="#e5f2ff"><link rel="icon" href="' + root + 'assets/mark.svg">'
+    + '<title>' + escape(fullTitle) + '</title><meta name="description" content="' + escape(blurb) + '">'
+    + openGraph + '<meta name="theme-color" content="#e5f2ff"><link rel="icon" href="' + root + 'assets/mark.svg">'
     + '<link rel="preload" href="' + root + 'assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>'
     + '<link rel="stylesheet" href="' + root + 'assets/site.css"><script src="' + root + 'assets/cards.js" defer></script></head><body>'
     + '<a class="skip-link" href="#content">Skip to content</a>' + nav(active, root) + body + footer(root) + '</body></html>';
@@ -583,15 +596,15 @@ function home() {
     '<p class="launch-credit">Rocket art by ' + link('NASA', 'https://commons.wikimedia.org/wiki/File:Block1_Foam_SRB_paint_0degs_copy_2_(905749525095).png', root) + '</p>',
     '</dialog><script type="module" src="' + root + 'assets/artemis-launch.js"></script>',
   ].join('');
-  return document('', '', root, main);
+  return document('', '', root, main, { path: '' });
 }
 
 function pageIntro(title, intro = '') {
   return '<header class="page-intro"><h1>' + escape(title) + '</h1>' + (intro ? '<p>' + escape(intro) + '</p>' : '') + '</header>';
 }
 
-function page(title, active, root, body, extra = '') {
-  return document(title, active, root, '<main class="container inner ' + extra + '" id="content">' + body + '</main>');
+function page(title, active, root, body, extra = '', preview) {
+  return document(title, active, root, '<main class="container inner ' + extra + '" id="content">' + body + '</main>', preview);
 }
 
 function projectPage(root) {
@@ -755,7 +768,8 @@ function articlePage(article, root) {
     + visual + coverCaption + sections.map(([heading, paragraph]) => '<section><h2>' + escape(heading)
       + '</h2><p>' + escape(paragraph) + '</p></section>').join('')
     + videoMarkup + galleryMarkup + '<p class="links article-links">' + links.map(([label, href]) => link(label, href, root)).join('') + '</p>';
-  return page(item.title, 'write-ups/', root, content, 'article');
+  const preview = item === rocketryWriteup ? { path: item.url, description: item.summary } : undefined;
+  return page(item.title, 'write-ups/', root, content, 'article', preview);
 }
 
 function resume(root) {
