@@ -1,5 +1,6 @@
 import { access, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { writeupContent } from './writeup-content.mjs';
 
 const linkedin = 'https://www.linkedin.com/in/magarwal97/';
 const siteUrl = 'https://manasagarwal97.github.io/';
@@ -704,39 +705,19 @@ function honorsPage(root) {
 const articles = [
   {
     item: clearPathProject,
-    sections: [
-      ['About ClearPath', 'I built ClearPath with Shiven Garisa for the Congressional App Challenge in TX-04. In this demo, we use a simulated flood near Frisco to show how users can read a warning, see the affected area on a map, and find preparedness guidance.'],
-    ],
     video: clearPathDemo,
-    links: [['GitHub repository', clearPathRepository]],
+    links: [['GitHub repository', clearPathRepository], ['Demo walkthrough', clearPathRepository + '/blob/master/DEMO.md'], ['Testing notes', clearPathRepository + '/blob/master/TESTING.md']],
   },
-  { item: writing[0], sections: [
-    ['Individual round', 'I earned a gold medal in the 2026 International Students’ Olympiad in Cryptography. I scored 22 in the individual school division, the highest score worldwide and four points ahead of the next score.'],
-  ], links: [['Official individual results', olympiad]] },
-  { item: writing[1], sections: [
-    ['The idea', 'Hullo started as a NASA Space Apps Challenge project for ages 10–14. We wanted readers to be able to interact with mission data as they learned about space hardware.'],
-    ['The missions', 'On the Moon page, you can send a laser pulse to an Apollo reflector and see how its return time tells us the distance to the Moon. On the Mars page, you can explore all 72 Ingenuity flights. Voyager’s page puts the delay of a radio signal in perspective.'],
-    ['Heritage Coyotes', 'I built Hullo with ' + collaborators + '. The project was named a Global Nominee in the 2026 NASA Space Apps Challenge.'],
-  ], links: [['Visit Hullo', hullo], ['Global Nominees', nasa], ['LinkedIn post', post('7534434095720747008')]] },
-  { item: writing[2], sections: [
-    ['The research question', 'In my work with Dr. Didier Devaurs at the University of Strathclyde, I used Generation Scotland data to study why blood cell counts vary across people.'],
-    ['The approach', 'I used R to fit and compare mixed-effects models for different blood cell measurements. The models help estimate how measured factors relate to the counts while accounting for structure in the data.'],
-  ], galleryTitle: 'Illustrative blood cell distributions', gallery: [{
+  { item: writing[0], links: [['Official individual results', olympiad], ['Problem 2', 'https://nsucrypto.nsu.ru/archive/2026/round/1/section/1/task/2/']] },
+  { item: writing[1], links: [['Visit Hullo', hullo], ['Mission data sources', hullo + 'sources/'], ['Classroom worksheets', hullo + 'classroom/'], ['Global Nominees', nasa], ['LinkedIn post', post('7534434095720747008')]] },
+  { item: writing[2], galleryTitle: 'Illustrative blood cell distributions', gallery: [{
     image: 'blood-cell-density-simulated.png',
-    alt: 'Six density contour plots comparing age and white blood cell measures using simulated data',
-    caption: 'Density contours from simulated data.',
-  }], links: [['Research experience on LinkedIn', linkedin]] },
-  { item: writing[3], sections: [
-    ['The question', 'How can we judge the return on U.S. foreign engagement when its outcomes span economics, security, governance, and strategy? My working paper explores a composite index to compare those outcomes with funding in fiscal year 2024.'],
-    ['The working paper', 'The version on SSRN documents the index and the first analysis.'],
-  ], links: [['Read the working paper on SSRN', ssrn]] },
+    alt: 'Eight simulated density contour plots of age and white blood cell shares, grouped by cell type and sex',
+    caption: 'Simulated white blood cell shares. Each column uses matching axes for the female and male panels.',
+  }], links: [['R project on GitHub', 'https://github.com/lostden/wbc-mixed-models-r'], ['Full-size simulated figure', 'https://github.com/lostden/wbc-mixed-models-r/blob/main/figures/contour_overview.png'], ['Dr. Didier Devaurs', 'https://www.strath.ac.uk/staff/devaursdidierdr/'], ['Research experience on LinkedIn', linkedin]] },
+  { item: writing[3], links: [['Read the working paper on SSRN', ssrn]] },
   {
     item: shadyWriteup,
-    sections: [
-      ['Why we built it', 'I built Shady with ' + collaborators + ' and submitted it to Samsung Solve for Tomorrow. We wanted schools to be able to see where shade would help most before deciding where to plant trees or install a canopy.'],
-      ['How the model works', 'Shady combines campus maps, weather data, and the position of the sun to estimate shade and ground surface temperatures throughout the day. In the 3D view, users can place trees and shade structures, change the time of day, and see how the shadows move.'],
-      ['What we found at Heritage', 'We modeled adding 30 trees and a shade sail over the tennis courts at Heritage High School. The plan adds an estimated 2,500 square feet of shade at installation and 27,700 square feet by year 20. In the proposed sail’s shadow, the ground could be up to 27°F cooler on installation day. We have yet to check those temperature estimates with measurements at Heritage.'],
-    ],
     galleryTitle: 'The tennis courts at 2:30 p.m. on August 24, 2026',
     compareGallery: true,
     gallery: [
@@ -756,10 +737,6 @@ const articles = [
   {
     item: rocketryWriteup,
     coverLink: ['View the Mock 1 design sheet (PDF)', 'assets/hydrazines-mock-1.pdf'],
-    sections: [
-      ['The team', 'I’m working with Heritage Hydrazines, a student rocketry team at Heritage High School. In the American Rocketry Challenge, teams design and fly model rockets that carry an egg payload and must meet flight targets while bringing the payload back intact.'],
-      ['From our first launch to Prototype A', 'We successfully launched an Estes Alpha trainer for our first practice flight. Now we’re reviewing Prototype A, our competition design, in CAD before we assemble and fly it. The assembled model shows the rocket’s exterior. The exploded and cutaway views show how the pieces fit and where the egg payload sits.'],
-    ],
     video: {
       id: 'practice-launch-video',
       title: 'Practice launch video',
@@ -783,7 +760,7 @@ const articles = [
         caption: 'Cutaway, Heritage Hydrazines CAD',
       },
     ],
-    links: [['American Rocketry Challenge', americanRocketryChallenge]],
+    links: [['American Rocketry Challenge', americanRocketryChallenge], ['2027 competition rules', 'https://www.rocketrychallenge.org/resource/2027-american-rocketry-challenge-rules/']],
   },
 ];
 
@@ -799,7 +776,8 @@ function articleVideo(video, root) {
 }
 
 function articlePage(article, root) {
-  const { item, coverLink, sections, video, galleryTitle, gallery, compareGallery, links } = article;
+  const { item, coverLink, video, galleryTitle, gallery, compareGallery, links } = article;
+  const { lead, sections } = writeupContent[item.id];
   const visual = !video?.src && (item.image || item.paperTitle) ? artwork(item, root, 'article-image') : '';
   const coverCaption = coverLink ? '<p class="article-image-link">' + link(...coverLink, root) + '</p>' : '';
   const galleryMarkup = gallery ? '<section><h2>' + escape(galleryTitle) + '</h2><div class="article-gallery'
@@ -807,8 +785,9 @@ function articlePage(article, root) {
     '<figure><a href="' + address('assets/' + view.image, root) + '" aria-label="' + escape('View full-size ' + view.alt)
     + '">' + image(view, root) + '</a><figcaption>' + escape(view.caption) + '</figcaption></figure>').join('') + '</div></section>' : '';
   const content = link('All write-ups', 'write-ups/', root, 'text-link back') + pageIntro(item.title, item.note)
-    + visual + coverCaption + sections.map(([heading, paragraph]) => '<section><h2>' + escape(heading)
-      + '</h2><p>' + escape(paragraph) + '</p></section>').join('')
+    + '<p class="article-lead">' + escape(lead) + '</p>' + visual + coverCaption
+    + sections.map(([heading, ...paragraphs]) => '<section class="article-section"><h2>' + escape(heading) + '</h2>'
+      + paragraphs.map(paragraph => '<p>' + escape(paragraph) + '</p>').join('') + '</section>').join('')
     + articleVideo(video, root) + galleryMarkup + '<p class="links article-links">' + links.map(([label, href]) => link(label, href, root)).join('') + '</p>';
   const preview = item === rocketryWriteup ? { path: item.url, description: item.summary } : undefined;
   return page(item.title, 'write-ups/', root, content, 'article', preview);

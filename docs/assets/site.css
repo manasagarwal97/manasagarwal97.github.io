@@ -414,6 +414,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
 .article { max-width: 47rem; }
 .article h1 { font-size: clamp(2rem, 5.2vw, 3rem); }
 .article .page-intro { margin-bottom: 1.7rem; }
+.article-lead { font-size: 1.2rem; margin-bottom: 1.25rem; }
+.article-section p + p { margin-top: .8rem; }
 .article-image { display: block; margin-block: 1.6rem 2rem; width: 100%; height: auto; max-height: 28rem; border: 1px solid var(--edge); border-radius: var(--radius); object-fit: contain; }
 .article-image.paper-cover { display: grid; aspect-ratio: 16 / 10; }
 .article-image[src$="nsucrypto.jpg"] { background: #fff; }
