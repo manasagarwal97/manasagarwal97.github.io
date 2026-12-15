@@ -25,6 +25,30 @@ const researchRoute = 'projects/#research';
 const heritageRaceResults = 'https://tx.milesplit.com/meets/708454-uil-5a-district-11-2025/results/1225253/raw';
 const collaborators = 'Shiven Garisa and Sohan Bhat';
 
+const clearPathRepository = 'https://github.com/lostden/clearpath';
+const clearPathDemo = {
+  id: 'clearpath-demo',
+  title: 'ClearPath demo',
+  src: 'assets/clearpath-demo.mp4',
+  poster: 'assets/clearpath-preview.png',
+  width: 832,
+  height: 464,
+};
+const clearPathProject = {
+  id: 'clearpath',
+  title: 'ClearPath',
+  year: 2026,
+  date: 'Dec 2026',
+  image: 'clearpath-preview.png',
+  alt: 'ClearPath demo screen showing a simulated flash flood warning near Frisco',
+  summary: 'An app that brings official weather alerts, hazard maps, and preparedness tools together for Texas families.',
+  note: 'Congressional App Challenge submission · TX-04',
+  collaborators: 'Shiven Garisa',
+  submission: 'Submitted to the Congressional App Challenge · TX-04',
+  url: 'write-ups/clearpath/',
+  links: [['Watch demo', 'write-ups/clearpath/#' + clearPathDemo.id], ['GitHub repository', clearPathRepository]],
+};
+
 const hulloProject = {
   id: 'hullo',
   title: 'Hullo',
@@ -94,6 +118,7 @@ const rocketryWriteup = {
 };
 
 const projects = [
+  clearPathProject,
   hulloProject,
   shadyProject,
   foreignEngagement,
@@ -677,6 +702,14 @@ function honorsPage(root) {
 }
 
 const articles = [
+  {
+    item: clearPathProject,
+    sections: [
+      ['About ClearPath', 'I built ClearPath with Shiven Garisa for the Congressional App Challenge in TX-04. In this demo, we use a simulated flood near Frisco to show how users can read a warning, see the affected area on a map, and find preparedness guidance.'],
+    ],
+    video: clearPathDemo,
+    links: [['GitHub repository', clearPathRepository]],
+  },
   { item: writing[0], sections: [
     ['Individual round', 'I earned a gold medal in the 2026 International Students’ Olympiad in Cryptography. I scored 22 in the individual school division, the highest score worldwide and four points ahead of the next score.'],
   ], links: [['Official individual results', olympiad]] },
@@ -728,6 +761,7 @@ const articles = [
       ['From our first launch to Prototype A', 'We successfully launched an Estes Alpha trainer for our first practice flight. Now we’re reviewing Prototype A, our competition design, in CAD before we assemble and fly it. The assembled model shows the rocket’s exterior. The exploded and cutaway views show how the pieces fit and where the egg payload sits.'],
     ],
     video: {
+      id: 'practice-launch-video',
       title: 'Practice launch video',
       postUrl: rocketryLaunchPost,
     },
@@ -753,13 +787,21 @@ const articles = [
   },
 ];
 
+function articleVideo(video, root) {
+  if (!video) return '';
+  const title = escape(video.title);
+  const media = video.src
+    ? '<video controls playsinline preload="metadata" aria-label="' + title + '" width="' + video.width + '" height="' + video.height
+      + '" poster="' + address(video.poster, root) + '"><source src="' + address(video.src, root) + '" type="video/mp4"></video><p>'
+      + link('Open demo video (MP4)', video.src, root) + '</p>'
+    : '<p>' + link('Watch on LinkedIn', video.postUrl, root) + ' (sign-in may be required)</p>';
+  return '<section class="article-video" id="' + escape(video.id) + '"><h2>' + title + '</h2>' + media + '</section>';
+}
+
 function articlePage(article, root) {
   const { item, coverLink, sections, video, galleryTitle, gallery, compareGallery, links } = article;
-  const visual = item.image || item.paperTitle ? artwork(item, root, 'article-image') : '';
+  const visual = !video?.src && (item.image || item.paperTitle) ? artwork(item, root, 'article-image') : '';
   const coverCaption = coverLink ? '<p class="article-image-link">' + link(...coverLink, root) + '</p>' : '';
-  const videoMarkup = video ? '<section class="article-video" id="practice-launch-video"><h2>' + escape(video.title)
-    + '</h2><p>' + link('Watch on LinkedIn', video.postUrl, root)
-    + ' (sign-in may be required)</p></section>' : '';
   const galleryMarkup = gallery ? '<section><h2>' + escape(galleryTitle) + '</h2><div class="article-gallery'
     + (compareGallery ? ' article-gallery-comparison' : '') + '">' + gallery.map(view =>
     '<figure><a href="' + address('assets/' + view.image, root) + '" aria-label="' + escape('View full-size ' + view.alt)
@@ -767,7 +809,7 @@ function articlePage(article, root) {
   const content = link('All write-ups', 'write-ups/', root, 'text-link back') + pageIntro(item.title, item.note)
     + visual + coverCaption + sections.map(([heading, paragraph]) => '<section><h2>' + escape(heading)
       + '</h2><p>' + escape(paragraph) + '</p></section>').join('')
-    + videoMarkup + galleryMarkup + '<p class="links article-links">' + links.map(([label, href]) => link(label, href, root)).join('') + '</p>';
+    + articleVideo(video, root) + galleryMarkup + '<p class="links article-links">' + links.map(([label, href]) => link(label, href, root)).join('') + '</p>';
   const preview = item === rocketryWriteup ? { path: item.url, description: item.summary } : undefined;
   return page(item.title, 'write-ups/', root, content, 'article', preview);
 }
@@ -795,7 +837,7 @@ function resume(root) {
 const pages = {
   '': home(),
   'projects': projectPage('../'),
-  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([shadyWriteup, ...writing], '../', true)),
+  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([clearPathProject, shadyWriteup, ...writing], '../', true)),
   'campus-life': campusPage('../'),
   'civil-air-patrol': capPage('../'),
   'service': servicePage('../'),
