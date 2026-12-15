@@ -1,6 +1,9 @@
-import { access, mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { writeupContent } from './writeup-content.mjs';
+
+const stylesheetVersion = createHash('sha256').update(await readFile('docs/assets/site.css')).digest('hex').slice(0, 10);
 
 const linkedin = 'https://www.linkedin.com/in/magarwal97/';
 const siteUrl = 'https://manasagarwal97.github.io/';
@@ -553,7 +556,7 @@ function document(title, active, root, body, preview) {
     + '<title>' + escape(fullTitle) + '</title><meta name="description" content="' + escape(blurb) + '">'
     + openGraph + '<meta name="theme-color" content="#e5f2ff"><link rel="icon" href="' + root + 'assets/mark.svg">'
     + '<link rel="preload" href="' + root + 'assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>'
-    + '<link rel="stylesheet" href="' + root + 'assets/site.css"><script src="' + root + 'assets/cards.js" defer></script></head><body>'
+    + '<link rel="stylesheet" href="' + root + 'assets/site.css?v=' + stylesheetVersion + '"><script src="' + root + 'assets/cards.js" defer></script></head><body>'
     + '<a class="skip-link" href="#content">Skip to content</a>' + nav(active, root) + body + footer(root) + '</body></html>';
 }
 
