@@ -791,7 +791,7 @@ function articleVideo(video, root) {
   if (!video) return '';
   const title = escape(video.title);
   const media = video.src
-    ? '<video controls playsinline preload="metadata" aria-label="' + title + '" width="' + video.width + '" height="' + video.height
+    ? '<video controls playsinline preload="metadata" style="display:block;width:100%;height:auto" aria-label="' + title + '" width="' + video.width + '" height="' + video.height
       + '" poster="' + address(video.poster, root) + '"><source src="' + address(video.src, root) + '" type="video/mp4"></video><p>'
       + link('Open demo video (MP4)', video.src, root) + '</p>'
     : '<p>' + link('Watch on LinkedIn', video.postUrl, root) + ' (sign-in may be required)</p>';
