@@ -6,7 +6,7 @@ import { writeupContent } from './writeup-content.mjs';
 const stylesheetVersion = createHash('sha256').update(await readFile('docs/assets/site.css')).digest('hex').slice(0, 10);
 
 const linkedin = 'https://www.linkedin.com/in/magarwal97/';
-const siteUrl = 'https://manasagarwal97.github.io/';
+const siteUrl = 'https://manasagarwal.me/';
 const email = 'magarwal97@collin.edu';
 const collinEducation = 'Associate of Science, expected 2028';
 const linkedinHonors = linkedin + 'details/honors/';
