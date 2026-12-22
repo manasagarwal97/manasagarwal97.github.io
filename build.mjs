@@ -63,6 +63,7 @@ const meridian26Project = {
   summary: 'A conceptual freighter designed to carry 26 cargo containers over 3,000 nautical miles on liquefied natural gas.',
   note: 'Heritage Hydrazines · NASA Dream with Us High School Engineering Design Challenge',
   collaborators: 'Sohan Bhat, Shiven Garisa, and Kaushal Reddy Duddugunta',
+  submission: 'Submitted to the NASA Dream With Us Challenge',
   url: 'write-ups/meridian-26/',
   links: [
     ['Engineering notebook (PDF)', 'assets/meridian-26-engineering-notebook.pdf'],

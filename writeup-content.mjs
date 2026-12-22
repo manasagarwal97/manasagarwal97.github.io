@@ -1,6 +1,6 @@
 export const writeupContent = {
   'meridian-26': {
-    lead: 'The last container to go onto Meridian 26 sits just inside the cargo door. If it goes in too early, the crew can’t load the box across from it. That constraint helped shape the LNG freighter our Heritage High School team designed for NASA’s Dream with Us challenge. I built the aircraft in OpenVSP, ran the simulations, and presented the flight performance and ground operations in our freight briefing.',
+    lead: 'The last container to go onto Meridian 26 sits just inside the cargo door. If it goes in too early, the crew can’t load the box across from it. That constraint helped shape the LNG freighter our Heritage High School team submitted to the NASA Dream With Us Challenge. I built the aircraft in OpenVSP, ran the simulations, and presented the flight performance and ground operations in our freight briefing.',
     sections: [
       ['Making room for fuel above 26 containers',
         'The brief called for 125,000 pounds of loaded cargo over 3,000 nautical miles. We put 26 containers in two lanes of 13, with both lanes reaching the same side door. The empty containers accounted for 19,500 pounds, leaving 105,500 pounds for goods. We moved heavier boxes forward to keep the aircraft’s balance within the modeled limits as it burned fuel.',
