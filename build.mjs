@@ -53,6 +53,23 @@ const clearPathProject = {
   links: [['Watch demo', 'write-ups/clearpath/#' + clearPathDemo.id], ['GitHub repository', clearPathRepository]],
 };
 
+const meridian26Project = {
+  id: 'meridian-26',
+  title: 'Meridian 26',
+  year: 2026,
+  date: 'Dec 2026',
+  image: 'meridian-26-cover.webp',
+  alt: 'Rendering of the Meridian 26 freighter with three engines and upturned wingtips',
+  summary: 'A conceptual freighter designed to carry 26 cargo containers over 3,000 nautical miles on liquefied natural gas.',
+  note: 'Heritage Hydrazines · NASA Dream with Us High School Engineering Design Challenge',
+  collaborators: 'Sohan Bhat, Shiven Garisa, and Kaushal Reddy Duddugunta',
+  url: 'write-ups/meridian-26/',
+  links: [
+    ['Engineering notebook (PDF)', 'assets/meridian-26-engineering-notebook.pdf'],
+    ['Freight presentation (PPTX)', 'assets/meridian-26-freight-presentation.pptx'],
+  ],
+};
+
 const hulloProject = {
   id: 'hullo',
   title: 'Hullo',
@@ -122,6 +139,7 @@ const rocketryWriteup = {
 };
 
 const projects = [
+  meridian26Project,
   clearPathProject,
   hulloProject,
   shadyProject,
@@ -707,6 +725,28 @@ function honorsPage(root) {
 
 const articles = [
   {
+    item: meridian26Project,
+    galleryTitle: 'Aircraft and cargo layout',
+    gallery: [
+      {
+        image: 'meridian-26-openvsp.webp',
+        alt: 'OpenVSP wireframe of the revised Meridian 26 showing the wings, tail, and engine locations',
+        caption: 'The revised aircraft in OpenVSP, from the engineering notebook.',
+      },
+      {
+        image: 'meridian-26-cargo-cutaway.webp',
+        alt: 'Side cutaway of the freighter showing the fuel tanks above the rows of containers',
+        caption: 'The four roof tanks sit above the cargo deck.',
+      },
+      {
+        image: 'meridian-26-cargo-loader.webp',
+        alt: 'Cargo loader lifting a container to the freighter’s side door',
+        caption: 'Both lanes of containers share one side door.',
+      },
+    ],
+    links: [...meridian26Project.links, ['NASA design challenge', 'https://www.nasa.gov/aeronautics/aeronautics-stem/2026-2027-dwu-high-school-engineering-challenge/']],
+  },
+  {
     item: clearPathProject,
     video: clearPathDemo,
     links: [['GitHub repository', clearPathRepository], ['Demo walkthrough', clearPathRepository + '/blob/master/DEMO.md'], ['Testing notes', clearPathRepository + '/blob/master/TESTING.md']],
@@ -819,7 +859,7 @@ function resume(root) {
 const pages = {
   '': home(),
   'projects': projectPage('../'),
-  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([clearPathProject, shadyWriteup, ...writing], '../', true)),
+  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true)),
   'campus-life': campusPage('../'),
   'civil-air-patrol': capPage('../'),
   'service': servicePage('../'),

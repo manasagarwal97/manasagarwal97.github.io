@@ -1,4 +1,23 @@
 export const writeupContent = {
+  'meridian-26': {
+    lead: 'The last container to go onto Meridian 26 sits just inside the cargo door. If it goes in too early, the crew can’t load the box across from it. That constraint helped shape the LNG freighter our Heritage High School team designed for NASA’s Dream with Us challenge. I built the aircraft in OpenVSP, ran the simulations, and presented the flight performance and ground operations in our freight briefing.',
+    sections: [
+      ['Making room for fuel above 26 containers',
+        'The brief called for 125,000 pounds of loaded cargo over 3,000 nautical miles. We put 26 containers in two lanes of 13, with both lanes reaching the same side door. The empty containers accounted for 19,500 pounds, leaving 105,500 pounds for goods. We moved heavier boxes forward to keep the aircraft’s balance within the modeled limits as it burned fuel.',
+        'Liquefied natural gas (LNG) took up more room than jet fuel for the same energy. A round tank wasted space in the corners above the boxes. We compared tank shapes at the same floor height and found that five joined lobes made better use of the curved roof. Four of those tanks fit end to end above the cargo deck.',
+      ],
+      ['Revising the wing and checking the range',
+        'Our first OpenVSP design modeled 2,953 nautical miles in calm air. With the same fuel load and simulation grid, the revised wing and loading plan raised the estimate to 3,015 nautical miles. I tried upturned wing tips because we had little room to increase the span. The team also made room for a third engine between the tail fins to meet the modeled cruise thrust requirement.',
+        'The result was sensitive to how finely I divided the wing and tail for the aerodynamic calculation. On the grid that gave the shortest range in our final comparison, the standard configuration modeled 3,013 nautical miles with full cargo, a 10-knot headwind, and fuel for a 30-minute hold. Landing estimates fell on both sides of the 150-knot approach limit. A stall test and confirmation of how long the engines can sustain cruise thrust were still needed.',
+      ],
+      ['Following the cargo through a turnaround',
+        'A shared door makes the loading order part of the schedule. The box across from the door has to cross into the far lane before the near spot fills. On arrival, the near box comes off first to clear the same path. We estimated 85 minutes to unload and complete arrival work and 173 minutes to prepare for the next departure, assuming cold tanks, an available cargo stand, and freight ready to load.',
+      ],
+      ['When one flight makes a difference',
+        'We compared Meridian 26 with a Boeing 767-300F carrying the same order. If the carrier could repack the goods for one 767 flight, the 767 had both the lower modeled cost and lower direct CO₂ emissions. If all 26 large pallets had to stay intact, the 767 layout we studied needed two trips and Meridian needed one. In that case, the estimated cost and emissions per shipment depended on how much other freight the 767 could carry. We proposed testing those assumptions against records from one route before drawing a fleet-wide conclusion.',
+      ],
+    ],
+  },
   clearpath: {
     lead: 'When a weather warning comes in, the first question is usually whether it applies where you are. I built ClearPath with Shiven Garisa to put that answer next to the official instructions and the plans a household can make ahead of time. We submitted the app to the Congressional App Challenge in TX-04.',
     sections: [
