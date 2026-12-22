@@ -42,6 +42,7 @@ const clearPathProject = {
   id: 'clearpath',
   title: 'ClearPath',
   year: 2026,
+  month: 10,
   date: 'Dec 2026',
   image: 'clearpath-preview.png',
   alt: 'ClearPath demo screen showing a simulated flash flood warning near Frisco',
@@ -57,6 +58,7 @@ const meridian26Project = {
   id: 'meridian-26',
   title: 'Meridian 26',
   year: 2026,
+  month: 12,
   date: 'Dec 2026',
   image: 'meridian-26-cover.webp',
   alt: 'Rendering of the Meridian 26 freighter with three engines and upturned wingtips',
@@ -75,6 +77,7 @@ const hulloProject = {
   id: 'hullo',
   title: 'Hullo',
   year: 2026,
+  month: 11,
   image: 'hullo-preview.webp',
   alt: 'Hullo’s homepage with Earth rising over the Moon',
   summary: 'Explore the hardware we left in space with real NASA mission data.',
@@ -89,6 +92,7 @@ const shadyProject = {
   id: 'shady',
   title: 'Shady',
   year: 2026,
+  month: 12,
   image: 'shady-preview.png',
   alt: 'Shady’s interactive 3D school model with the path of the sun above campus',
   summary: 'An interactive 3D heat model for testing where trees and shade structures could cool a school campus.',
@@ -123,6 +127,7 @@ const rocketryProject = {
   id: 'heritage-hydrazines',
   title: 'American Rocketry Challenge',
   year: 2026,
+  month: 12,
   image: 'hydrazines-mock-1-cover.jpg',
   alt: 'Exterior rendering of the Heritage Hydrazines Mock 1 model rocket',
   summary: 'Model rocketry with Heritage Hydrazines for the 2027 challenge.',
@@ -656,10 +661,20 @@ function page(title, active, root, body, extra = '', preview) {
 }
 
 function projectPage(root) {
-  const years = [...new Set(projects.map(project => project.year))].sort((a, b) => b - a);
-  const timeline = years.map(year => '<section class="year-section" aria-labelledby="year-' + year
-    + '"><h2 class="year" id="year-' + year + '">' + year + '</h2>'
-    + grid(projects.filter(project => project.year === year), root, 'project') + '</section>').join('');
+  const byPeriod = new Map();
+  for (const project of projects) {
+    const period = project.month ? `${project.year}-${String(project.month).padStart(2, '0')}` : String(project.year);
+    if (!byPeriod.has(period)) byPeriod.set(period, []);
+    byPeriod.get(period).push(project);
+  }
+
+  const monthAndYear = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const timeline = [...byPeriod].sort(([a], [b]) => b.localeCompare(a)).map(([period, items]) => {
+    const id = 'year-' + period;
+    const label = period.length === 4 ? period : monthAndYear.format(new Date(period + '-01T00:00:00Z'));
+    return '<section class="year-section" aria-labelledby="' + id + '"><h2 class="year" id="' + id + '">' + label + '</h2>'
+      + grid(items, root, 'project') + '</section>';
+  }).join('');
   const researchDetails = research.map(role => '<article id="' + escape(role.id) + '"><h3>' + escape(role.title)
     + '</h3><p class="section-note">' + escape(role.note) + '</p><p>' + escape(role.summary)
     + '</p><p class="links">' + role.links.map(([label, href]) => link(label, href, root)).join('') + '</p></article>').join('');
