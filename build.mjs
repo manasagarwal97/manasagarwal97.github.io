@@ -66,7 +66,7 @@ const meridian26Project = {
   submission: 'Submitted to the NASA Dream With Us Challenge',
   url: 'write-ups/meridian-26/',
   links: [
-    ['Engineering notebook (PDF)', 'assets/meridian-26-engineering-notebook.pdf'],
+    ['Engineering notebook (PDF)', 'assets/meridian-26-engineering-notebook.pdf?v=62c5fa86'],
     ['Freight presentation (PPTX)', 'assets/meridian-26-freight-presentation.pptx'],
   ],
 };
