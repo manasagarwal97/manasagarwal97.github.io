@@ -1,4 +1,18 @@
 export const writeupContent = {
+  eolwall: {
+    lead: 'A school district can have several years of firewall purchase records. The decision its IT team has to make today depends on which model is still in use, when vendor support ends, and what a replacement would cost. We built EOLwall to bring those questions into one workflow.',
+    sections: [
+      ['Counting districts across multiple filings',
+        'We used public E-rate purchase records and vendor support notices to study firewall lifecycle dates. I worked on the data analysis and counted each district once in the district totals, even when its purchases appeared in several filings. When a filing did not identify a model clearly enough, we left that entry blank.',
+      ],
+      ['Checking a device before planning a replacement',
+        'A district search shows the filing year and budget information. The IT team enters the model it has confirmed in its own inventory and can see the vendor’s support date. We designed the public lookup so a district’s filing details and a user’s device lookup stay separate.',
+      ],
+      ['Walking through a fictional district',
+        'The demo uses Example Valley Schools to show how the pieces fit. It starts with a filing year and budget, checks the support timeline for a sample model, and opens a worksheet to estimate the district’s share of replacement costs. The final review brings the model, the support notice, and the funding steps together for the team making the decision.',
+      ],
+    ],
+  },
   'meridian-26': {
     lead: 'The last container to go onto Meridian 26 sits just inside the cargo door. If it goes in too early, the crew can’t load the box across from it. That constraint helped shape the LNG freighter our Heritage High School team submitted to the NASA Dream With Us Challenge. I built the aircraft in OpenVSP, ran the simulations, and presented the flight performance and ground operations in our freight briefing.',
     sections: [

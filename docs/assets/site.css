@@ -305,6 +305,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
 .card-shot img[src$="encampment.jpg"] { object-fit: contain; background: var(--sand); }
 .card-shot img[src$="shady-preview.png"] { object-position: left center; }
 .card-shot img[src$="clearpath-preview.png"] { object-fit: contain; background: #000; opacity: 1; }
+.card-shot img[src$="eolwall-preview.webp"] { object-fit: contain; background: #ebf2f2; opacity: 1; }
 .card-shot img[src$="hydrazines-mock-1-cover.jpg"] { object-fit: contain; background: #f4f6f8; opacity: 1; }
 .card-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .85rem; position: absolute; left: 0; right: 0; bottom: 0; visibility: hidden; opacity: 0; transform: translateY(45%); padding: .65rem .9rem .75rem; background: var(--paper); border-top: 2px solid var(--ink); border-radius: 0 0 2px 2px; font-size: .9375rem; transition: opacity var(--motion), transform var(--motion), visibility var(--motion); }
 .card-open .card-actions, .card-frame:has(.card-shot:focus-visible, .card-actions :focus-visible) .card-actions { visibility: visible; opacity: 1; transform: translateY(0); }

@@ -29,6 +29,30 @@ const researchRoute = 'projects/#research';
 const heritageRaceResults = 'https://tx.milesplit.com/meets/708454-uil-5a-district-11-2025/results/1225253/raw';
 const collaborators = 'Shiven Garisa and Sohan Bhat';
 
+const eolwallSite = 'https://eolwall.netlify.app/';
+const eolwallDemo = {
+  id: 'eolwall-demo',
+  title: 'EOLwall demo',
+  src: 'assets/eolwall-demo.mp4',
+  poster: 'assets/eolwall-preview.webp',
+  width: 1280,
+  height: 720,
+};
+const eolwallProject = {
+  id: 'eolwall',
+  title: 'EOLwall',
+  year: 2026,
+  month: 12,
+  date: 'Dec 2026',
+  image: 'eolwall-preview.webp',
+  alt: 'EOLwall title card with the project name beside an animated wall of white blocks',
+  summary: 'A tool that helps school districts check firewall support, compare replacements, and estimate costs with E-rate funding.',
+  note: 'Firewall lifecycle and replacement planning for school districts.',
+  collaborators: 'Sohan Bhat, Kaushal Reddy Duddugunta, and Shiven Garisa',
+  url: 'write-ups/eolwall/',
+  links: [['Open EOLwall', eolwallSite], ['Watch demo', 'write-ups/eolwall/#' + eolwallDemo.id]],
+};
+
 const clearPathRepository = 'https://github.com/lostden/clearpath';
 const clearPathDemo = {
   id: 'clearpath-demo',
@@ -145,6 +169,7 @@ const rocketryWriteup = {
 };
 
 const projects = [
+  eolwallProject,
   meridian26Project,
   clearPathProject,
   hulloProject,
@@ -741,6 +766,11 @@ function honorsPage(root) {
 
 const articles = [
   {
+    item: eolwallProject,
+    video: eolwallDemo,
+    links: [['Open EOLwall', eolwallSite]],
+  },
+  {
     item: meridian26Project,
     galleryTitle: 'Aircraft and cargo layout',
     gallery: [
@@ -875,7 +905,7 @@ function resume(root) {
 const pages = {
   '': home(),
   'projects': projectPage('../'),
-  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true)),
+  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true)),
   'campus-life': campusPage('../'),
   'civil-air-patrol': capPage('../'),
   'service': servicePage('../'),
