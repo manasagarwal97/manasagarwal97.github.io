@@ -1,0 +1,290 @@
+"""All optimum arrangements for Jaap Scherphuis's three-loop question.
+
+Submitted by Manas Agarwal. I used OpenAI Codex for the proof, the
+enumeration, the code and the checks. Requires Python 3.10 or later.
+Run with python Manas-Agarwal-Three-loops.txt in the download directory.
+The comments refer to "How long can the loops be?" in the accompanying note.
+No external packages, files or precomputed results are used.
+"""
+
+from collections import Counter
+from itertools import combinations, permutations
+
+# (1,0) is east and (0,1) is southeast.
+steps = ((1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1))
+colours = "ABC"
+words = sorted({"".join(p) for p in permutations("AABBCC") if p[:3] != p[3:]})
+
+
+def kind(t):
+    return min(t[k:] + t[:k] for k in range(6))
+
+
+kinds = sorted({kind(t) for t in words})
+assert len(words) == 84 and len(kinds) == 14
+
+
+def normal(rows):
+    xmin = min(x for x, y, t in rows)
+    ymin = min(y for x, y, t in rows)
+    out = []
+    lab = {}
+    for x, y, t in sorted(rows):
+        for a in t:
+            if a not in lab:
+                lab[a] = colours[len(lab)]
+        u = "".join(lab[a] for a in t)
+        out.append((x - xmin, y - ymin, u))
+    return tuple(out)
+
+
+def images(rows):
+    for _ in range(6):
+        yield normal(rows)
+        yield normal(
+            [(y, x, "".join(t[(1 - i) % 6] for i in range(len(t)))) for x, y, t in rows]
+        )
+        rows = [(-y, x + y, t[-1:] + t[:-1]) for x, y, t in rows]
+
+
+def contacts(S):
+    rank = {p: i for i, p in enumerate(S)}
+    return [
+        (i, rank[x + dx, y + dy], k)
+        for i, (x, y) in enumerate(S)
+        for k, (dx, dy) in enumerate(steps[:3])
+        if (x + dx, y + dy) in rank
+    ]
+
+
+# Any score at least 25 has all 14 vertices in a connected chosen
+# graph, by splitting off a component and applying the strip bounds.
+# Rotate or reflect so height <= width <= number of x+y values.
+# All three projections are intervals.
+def boards():
+    seen = set()
+    for h in range(1, 6):
+        N = 1 << h
+        rows = [tuple(y for y in range(h) if j >> y & 1) for j in range(N)]
+        # Add a nonempty column. The cost is three times the number
+        # of new tiles less all contacts made within it and to its left.
+        choices = [
+            sorted(
+                (
+                    3 * j.bit_count()
+                    - (j & (j >> 1)).bit_count()
+                    - (i & j).bit_count()
+                    - ((i >> 1) & j).bit_count(),
+                    j,
+                )
+                for j in range(1, N)
+            )
+            for i in range(N)
+        ]
+        for w in range(h, (17 - h) // 2 + 1):
+            if w * h < 14:
+                continue
+
+            def grow(x, prev, mask, low, high, cost, S):
+                if x == w:
+                    if len(S) != 14 or mask != N - 1 or high - low + 1 < w or S in seen:
+                        return
+                    if len({i + j for i, j in S}) != high - low + 1:
+                        return
+                    for T in images([(i, j, "") for i, j in S]):
+                        seen.add(tuple((i, j) for i, j, _ in T))
+                    assert len(contacts(S)) == 42 - cost
+                    yield S
+                    return
+                left = w - 1 - x
+                for a, j in choices[prev]:
+                    # Each additional nonempty column costs at least one.
+                    if cost + a + left > 17:
+                        break
+                    k = 14 - len(S) - len(rows[j])
+                    if not left <= k <= left * h:
+                        continue
+                    l = min(low, x + rows[j][0])
+                    r = max(high, x + rows[j][-1])
+                    if h + w + r - l + 1 > 17:
+                        continue
+                    yield from grow(
+                        x + 1,
+                        j,
+                        mask | j,
+                        l,
+                        r,
+                        cost + a,
+                        S + tuple((x, y) for y in rows[j]),
+                    )
+
+            yield from grow(0, 0, 0, 100, -1, 0, ())
+
+
+def even_choices(E):
+    bits = [(1 << i) | (1 << j) for i, j, k in E]
+    odd = 0
+    for a in bits:
+        odd ^= a
+    for d in range(len(E) - 25 + 1):
+        if odd.bit_count() > 2 * d:
+            continue
+        for omitted in combinations(range(len(E)), d):
+            z = odd
+            for q in omitted:
+                z ^= bits[q]
+            if z == 0:
+                yield omitted
+
+
+def adjacency(S, E, omitted):
+    out = [[] for p in S]
+    for q, (i, j, k) in enumerate(E):
+        out[i].append((j, k, k + 3, q not in omitted))
+        out[j].append((i, k + 3, k, q not in omitted))
+    return out
+
+
+def loop_sizes(placed, adj):
+    # Trace actual connected components of each colour. A component
+    # closes exactly when all of its ports are matched.
+    ans = []
+    for c in colours:
+        seen = set()
+        sizes = []
+        for start in range(len(placed)):
+            if start in seen:
+                continue
+            todo = [start]
+            seen.add(start)
+            total = 0
+            for i in todo:
+                for j, k, l, on in adj[i]:
+                    if placed[i][k] != c:
+                        continue
+                    assert placed[j][l] == c
+                    total += 1
+                    if j not in seen:
+                        seen.add(j)
+                        todo.append(j)
+            if total == 2 * len(todo):
+                sizes.append(len(todo))
+        ans.append(max(sizes, default=0))
+    return tuple(ans)
+
+
+def bits(keep):
+    return sum(1 << i for i, p in enumerate(words) if keep(p))
+
+
+match = {(k, c): bits(lambda t: t[k] == c) for k in range(6) for c in colours}
+different = [bits(lambda t: kind(t) != kind(w)) for w in words]
+first = bits(lambda t: t.index("A") < t.index("B") < t.index("C"))
+
+
+def fillings(S, E, omitted, counts):
+    adj = adjacency(S, E, omitted)
+    selected = [[k for j, k, l, on in nb if on] for nb in adj]
+    # At a tile a selected colour must use both of its sides.
+    allow = [bits(lambda t: 2 * len({t[k] for k in a}) == len(a)) for a in selected]
+    allow[0] &= first  # global colour renaming
+    placed = [""] * 14
+    target = len(E) - len(omitted)
+
+    def search(M, left):
+        if not left:
+            counts["filled", target] += 1
+            # A colour may be absent. Otherwise all its selected
+            # segments must lie in a single cycle.
+            for c in colours:
+                live = [i for i, p in enumerate(placed) if p.index(c) in selected[i]]
+                if not live:
+                    continue
+                seen = {live[0]}
+                queue = [live[0]]
+                for i in queue:
+                    for j, k, l, on in adj[i]:
+                        if on and placed[i][k] == c and j not in seen:
+                            seen.add(j)
+                            queue.append(j)
+                if seen != set(live):
+                    return
+            counts["passed", target] += 1
+            lengths = loop_sizes(placed, adj)
+            assert sum(lengths) >= target
+            yield min(images([(x, y, t) for (x, y), t in zip(S, placed)]))
+            return
+        i = min(left, key=lambda j: M[j].bit_count())
+        rest = tuple(j for j in left if j != i)
+        todo = M[i]
+        while todo:
+            one = todo & -todo
+            todo -= one
+            a = one.bit_length() - 1
+            w = words[a]
+            placed[i] = w
+            R = M.copy()
+            # Require matching sides even on omitted contacts.
+            for j, k, l, on in adj[i]:
+                R[j] &= match[l, w[k]]
+            for j in rest:
+                R[j] &= different[a]
+                if not R[j]:
+                    break
+            else:
+                yield from search(R, rest)
+
+    yield from search(allow, tuple(range(14)))
+
+
+def verify_layout(T):
+    S = tuple((x, y) for x, y, t in T)
+    placed = [t for x, y, t in T]
+    assert sorted(kind(t) for t in placed) == kinds
+    assert len(set(S)) == 14
+    # Check both connectedness of the occupied tiles and absence of
+    # enclosed gaps by flooding inside a one-cell frame.
+    outside = {
+        (x, y)
+        for x in range(-1, 2 + max(x for x, y in S))
+        for y in range(-1, 2 + max(y for x, y in S))
+    } - set(S)
+    for region in (set(S), outside):
+        todo = [next(iter(region))]
+        seen = set(todo)
+        for x, y in todo:
+            for a, b in steps:
+                q = x + a, y + b
+                if q in region and q not in seen:
+                    todo.append(q)
+                    seen.add(q)
+        assert seen == region
+    E = contacts(S)
+    assert all(placed[i][k] == placed[j][k + 3] for i, j, k in E)
+    return loop_sizes(placed, adjacency(S, E, ()))
+
+
+def main():
+    C = Counter()
+    solutions = set()
+    for S in boards():
+        E = contacts(S)
+        m = len(E)
+        C["boards", m] += 1
+        for omitted in even_choices(E):
+            target = m - len(omitted)
+            C["even", target] += 1
+            if target > 25:
+                print("Score", target, "would require", S)
+                print("Omit", [(S[E[q][0]], S[E[q][1]]) for q in omitted])
+            solutions.update(fillings(S, E, omitted, C))
+    for key in ("boards", "even", "filled", "passed"):
+        print(key, sorted((v, C[k, v]) for k, v in C if k == key))
+    print(len(solutions), "classes")
+    for i, T in enumerate(sorted(solutions), 1):
+        print(i, verify_layout(T), *(str(x) + str(y) + "=" + t for x, y, t in T))
+    return sorted(solutions)
+
+
+if __name__ == "__main__":
+    main()

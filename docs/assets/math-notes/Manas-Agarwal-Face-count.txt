@@ -1,0 +1,112 @@
+/*
+Independent check of the contact count by choosing small triangular faces.
+This check uses a different representation from LoopBound. In a rectangle
+of the triangular lattice every even edge set is the boundary modulo two
+of a subset of the elementary triangles. For example, take the cycle
+decomposition and add the enclosed triangles modulo two.
+
+Submitted by Manas Agarwal, with help from OpenAI Codex, which developed
+the proof, wrote this calculation and ran it.
+PowerShell 7.4 or later:
+Add-Type -TypeDefinition (Get-Content -Raw Manas-Agarwal-Face-count.txt) -CompilerOptions '/optimize'
+[FaceCheck]::Run()
+*/
+using System;
+using System.Collections.Generic;
+using System.Linq;
+public static class FaceCheck
+{
+    // A rhombus starting at (x,y) is divided into the triangles touching
+    // its upper left and lower right corners. Call their bits a,b.
+    // The array packs a pair of bits (mixed,b) per row. After a column
+    // "mixed" means that b from just above and the row's a,b do not all
+    // agree. The bottom row and right column have a=b=0.
+    // One final bit remembers a XOR b from the row just processed.
+    public static int Bound(int height,int width,int limit,bool details=false)
+    {
+        int diagonal=1<<(2*height-1);
+        int states=2*diagonal,stride=limit+1;
+        int[] left=new int[states],right=new int[states];
+        // At each frontier pattern and cost, retain the greatest number
+        // of active vertices so far (plus one, to reserve zero).
+        var old=new byte[states*stride];var fresh=new byte[states*stride];
+        int size=1,peak=1;
+        old[0]=1;
+        for(int x=0;x<width;x++)
+            for(int y=0;y<height;y++)
+            {
+                int scale=1<<(2*y);
+                int next=0;
+                int choices=x+1==width||y+1==height?1:4;
+                for(int i=0;i<size;i++)
+                {
+                    int state=left[i],offset=state*stride;
+                    int L=(state/(2*scale))&1;
+                    if(y==height-1)L=0;
+                    int mixed=(state/scale)&1;
+                    int U=y==0?0:(state/(scale/2))&1;
+                    int oldDiagonal=(state&diagonal)==0?0:1;
+                    for(int code=0;code<choices;code++)
+                    {
+                        int a=code&1,b=code>>1;
+                        // The left and upper edges and the diagonal
+                        // from the previous row end at the current
+                        // point. It is used iff the six incident
+                        // triangle bits are not all the same.
+                        int edges=(a^L)+(a^U)+oldDiagonal;
+                        int vertex=edges+mixed>0?1:0;
+                        int cost=3*vertex-edges;
+                        int key=state&~(diagonal|3*scale);
+                        int m2=(U^a)|(a^b);
+                        key|=(2*b+m2)*scale;
+                        if(a!=b)key|=diagonal;
+                        int dest=key*stride;
+                        bool first=true;
+                        for(int j=0;j<stride-cost;j++)
+                        {
+                            int v=old[offset+j];
+                            if(v==0)continue;
+                            int idx=dest+j+cost;
+                            if(v+vertex<=fresh[idx])continue;
+                            if(first && right[key]==0)
+                            {
+                                // right is a presence flag. Reuse the
+                                // current list only after this sweep.
+                                right[key]=1;
+                                next++;
+                            }
+                            first=false;
+                            fresh[idx]=(byte)(v+vertex);
+                        }
+                    }
+                    Array.Clear(old,offset,stride);
+                }
+                size=0;
+                for(int k=0;k<states;k++)
+                    if(right[k]!=0)
+                    {
+                        right[k]=0;
+                        left[size++]=k;
+                    }
+                if(next!=size)throw new Exception();
+                peak=Math.Max(peak,size);
+                (old,fresh)=(fresh,old);
+            }
+        if(size!=1||left[0]!=0)throw new Exception("unclosed frontier");
+        int best=0;
+        for(int t=0;t<=limit;t++)
+        {
+            int v=old[t]-1;
+            if(v<0)continue;
+            if(details)Console.WriteLine($"{t} cost, {v} active vertices, {3*v-t} edges");
+            best=Math.Max(best,3*v-t);
+        }
+        Console.WriteLine($"height {height}, width {width}, max cost {limit}, max edges {best}, peak {peak} states");
+        return best;
+    }
+    public static void Run()
+    {
+        Bound(5,8,14);
+        Bound(10,15,31);
+    }
+}

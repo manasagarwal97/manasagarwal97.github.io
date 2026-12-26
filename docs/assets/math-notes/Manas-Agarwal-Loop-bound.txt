@@ -1,0 +1,99 @@
+/*
+An edge bound for three and four Tantrix loops.
+Submitted by Manas Agarwal with help from OpenAI Codex, which developed
+the proof, wrote the programs and ran the checks.
+
+Use C# with .NET. For example in PowerShell 7.4 or later, run
+Add-Type -TypeDefinition (Get-Content -Raw Manas-Agarwal-Loop-bound.txt) -CompilerOptions '/optimize'
+[LoopBound]::Run()
+
+No external packages or data. The program never fixes a tile set,
+colours, shape, number of components or strip length.
+*/
+using System;
+using System.Linq;
+public static class LoopBound
+{
+    static int Digit(int state, int place) => state / place % 3;
+
+    // A state stores h base-three digits. At the next position (x,r),
+    // rows before r hold column x. Rows r and later hold column x-1.
+    // 0 is vacant, 1 is occupied with even degree and 2 with odd degree.
+    // The cost is three per vertex less one per retained edge.
+    // Keep the least cost for each state.
+    public static int Cost(int h,int vertices,bool trace=false)
+    {
+        const int Inf=10000;
+        var place=new int[h];
+        int states=1;
+        for(int r=0;r<h;r++)
+        {
+            place[r]=states;
+            states*=3;
+        }
+        var now=Enumerable.Repeat(Inf,h*states).ToArray();
+        var next=new int[h*states];
+        now[0]=0;
+        for(int k=0;k<=vertices;k++)
+        {
+            // First take the closure under leaving any number of
+            // positions empty. After h empty steps all h digits are 0.
+            // Removing any further block of h skips changes nothing.
+            // Even starting on the last row, three sweeps suffice.
+            for(int sweep=0;sweep<3;sweep++)
+                for(int r=0;r<h;r++)
+                {
+                    int input=r*states,output=((r+1)%h)*states;
+                    for(int s=0;s<states;s++)
+                    {
+                        int z=now[input+s];
+                        if(z==Inf)continue;
+                        int b=Digit(s,place[r]);
+                        if(b==2)continue;
+                        int j=output+s-b*place[r];
+                        if(z<now[j])now[j]=z;
+                    }
+                }
+            if(trace)Console.WriteLine($"width {h} vertices {k} cost {now[0]} edges {3*k-now[0]}");
+            if(k==vertices)return now[0];
+            Array.Fill(next,Inf);
+            for(int r=0;r<h;r++)
+            {
+                int input=r*states,output=((r+1)%h)*states;
+                int p=place[r];
+                for(int s=0;s<states;s++)
+                {
+                    int z=now[input+s];
+                    if(z==Inf)continue;
+                    int b=Digit(s,p);
+                    int a=r>0?Digit(s,p/3):0;
+                    int c=r+1<h?Digit(s,p*3):0;
+                    // The edge to (x-1,r) is forced by its parity.
+                    // The other two choices are independent when the
+                    // corresponding neighbour is occupied.
+                    int left=b==2?1:0;
+                    for(int up=0;up<=(a==0?0:1);up++)
+                        for(int slant=0;slant<=(c==0?0:1);slant++)
+                        {
+                            int added=left+up+slant;
+                            int t=s+(1+(added%2)-b)*p;
+                            if(up==1)t+=(3-2*a)*(p/3);
+                            if(slant==1)t+=(3-2*c)*(p*3);
+                            int j=output+t;
+                            int score=z+3-added;
+                            if(score<next[j])next[j]=score;
+                        }
+                }
+            }
+            (now,next)=(next,now);
+        }
+        throw new Exception();
+    }
+    public static void Run()
+    {
+        foreach(var (h,k) in new[]{(5,14),(10,56)}){
+            int d=Cost(h,k,k==14);
+            Console.WriteLine($"h = {h}, n = {k}, cost = {d}, maximum edges in strip = {3*k-d}");
+        }
+    }
+}

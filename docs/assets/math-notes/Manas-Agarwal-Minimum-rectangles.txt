@@ -1,0 +1,658 @@
+/*
+Smallest isolated pentomino pair rectangles
+Submitted by Manas Agarwal with OpenAI Codex, which developed the
+method and code, searched for tilings and ran the checks.
+
+PowerShell 7.4 or later, .NET 8 or later, C# 12. No packages required.
+Add-Type -TypeDefinition (Get-Content -Raw Manas-Agarwal-Minimum-rectangles.txt) -CompilerOptions '/optimize'
+[RectangleCheck]::All()
+[RectangleCheck]::Prove("TL")    # or run a single ordered pair
+[RectangleCheck]::VW()          # lower bounds on the remaining pair
+
+The first letter is unrestricted. The second is isolated (king moves).
+See the accompanying note for the invariant of the search. Coordinates
+in each input form are single digits xy, with y increasing downwards.
+This part rules out everything smaller than the drawings. The Python
+file checks the positive certificates and the obstructions separately.
+*/
+using System;
+using System.Numerics;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+using System.Buffers.Binary;
+
+// Determinize the column search only along prefixes that occur.
+// Each Hidden record describes pieces already started in the open band.
+// F is occupancy, I marks cells of isolated pieces, and R marks
+// empty cells too close to an isolated piece. Each column gets ten bits.
+internal sealed class Lookahead
+{
+    const int S = 10;
+    public readonly int d;
+    readonly ulong target;
+    readonly List<Hidden>[] choices;
+    readonly List<Hidden> extra = new();
+    readonly record struct Hidden(ulong F, ulong R, ulong I);
+    static readonly Hidden Empty = default;
+    readonly Dictionary<Hidden, int> registry = new();
+    readonly List<Hidden> singles = new();
+    readonly Dictionary<long, int[]> cache = new();
+    readonly List<int[]> states = new();
+    readonly Dictionary<string, int> dfa = new();
+    readonly List<bool> accepted = new();
+    readonly List<int[]> table = new();
+    readonly HashSet<int> tmp = new();
+    readonly List<int> output = new();
+    public bool End(int u) => accepted[u];
+    static readonly int[] columns = Enumerable.Range(0, 1024).Select(i =>
+    {
+        int a = i & 31, b = i >> 5, no = 0;
+        for (int j = 4; j >= 0; j--)
+            no = 3 * no + (((a >> j) & 1) != 0 ? 1 : 2 * ((b >> j) & 1));
+        return no;
+    }).ToArray();
+    public Lookahead(string[] job, int depth)
+    {
+        d = depth;
+        target = (1UL << d) - 1;
+        choices = Enumerable.Range(0, d).Select(_ => new List<Hidden>()).ToArray();
+        Add(job[2], false);
+        Add(job[3], true);
+        Get(Empty);
+        MakeSet(new int[0]);
+        MakeSet(new int[] { 0 });
+    }
+
+    void Add(string input, bool iso)
+    {
+        foreach (string part in input.Split(';'))
+        {
+            var P = part.Split(',').Select(t => (x: t[0] - 48, y: t[1] - 48)).ToArray();
+            for (int y = 0; y < d; y++)
+            {
+                ulong f = 0, r = 0;
+                foreach (var(a, b)in P)
+                {
+                    f |= 1UL << (a * S + y + b);
+                    if (iso)
+                        for (int u = Math.Max(0, a - 1); u <= a + 1; u++)
+                            for (int v = Math.Max(0, y + b - 1); v <= y + b + 1; v++)
+                                r |= 1UL << (u * S + v);
+                }
+
+                var t = new Hidden(f, r, iso ? f : 0);
+                if ((f & target) == 0)
+                    extra.Add(t);
+                for (int j = 0; j < d; j++)
+                    if (((f >> j) & 1) != 0)
+                        choices[j].Add(t);
+            }
+        }
+    }
+
+    int Get(Hidden p)
+    {
+        if (registry.TryGetValue(p, out int old))
+            return old;
+        int i = singles.Count;
+        singles.Add(p);
+        registry[p] = i;
+        return i;
+    }
+
+    // Cover the missing cells in the first column. An optional
+    // piece can have its left edge below the band but return into
+    // the band in a later column. Include those pieces in all orders
+    // consistent with their fixed index order, once per subset.
+    void Fill(ulong f, ulong r, ulong iso, int next)
+    {
+        var holes = target & ~f;
+        if (holes != 0)
+        {
+            foreach (var p in choices[BitOperations.TrailingZeroCount(holes)])
+            {
+                if ((p.F & f) != 0 || (p.I & r) != 0)
+                    continue;
+                Fill(f | p.F, r | p.R, iso | p.I, 0);
+            }
+
+            return;
+        }
+
+        output.Add(Get(new Hidden(f >> S, (r & ~f) >> S, iso >> S)));
+        for (int i = next; i < extra.Count; i++)
+        {
+            var p = extra[i];
+            if ((p.F & f) != 0 || (p.I & r) != 0)
+                continue;
+            Fill(f | p.F, r | p.R, iso | p.I, i + 1);
+        }
+    }
+
+    // The next input column includes occupancy written from above
+    // and the corresponding exclusions. The current column is dropped
+    // on output. A previous overshoot is checked against this input.
+    int[] Trans(int u, int letter)
+    {
+        long key = ((long)u << 10) + letter;
+        if (cache.TryGetValue(key, out var old))
+            return old;
+        var a = singles[u];
+        ulong f = (ulong)(letter & 31), r = (ulong)(letter >> 5);
+        if ((a.F & f) != 0 || (a.I & r) != 0)
+            return Array.Empty<int>();
+        output.Clear();
+        Fill(a.F | f, a.R | r, a.I, 0);
+        if (output.Count == 0)
+            return cache[key] = Array.Empty<int>();
+        var v = output.ToArray();
+        return cache[key] = v;
+    }
+
+    int MakeSet(int[] a)
+    {
+        var key = new string (System.Runtime.InteropServices.MemoryMarshal.Cast<int, char>(a.AsSpan()));
+        if (dfa.TryGetValue(key, out var id))
+            return id;
+        id = states.Count;
+        dfa[key] = id;
+        states.Add(a);
+        accepted.Add(a.Any(t => singles[t].F == 0));
+        table.Add(new int[243]);
+        return id;
+    }
+
+    // Cache a transition of the deterministic set of possible records.
+    public int Step(int state, int input)
+    {
+        input &= ~((input & 31) << 5);
+        int v = table[state][columns[input]];
+        if (v != 0)
+            return v - 1;
+        tmp.Clear();
+        foreach (int x in states[state])
+            foreach (int y in Trans(x, input))
+                tmp.Add(y);
+        var ur = tmp.ToArray();
+        Array.Sort(ur);
+        v = MakeSet(ur);
+        table[state][columns[input]] = v + 1;
+        return v;
+    }
+}
+
+public sealed class RectangleCheck
+{
+    struct Tile
+    {
+        public ulong F, R, cover;
+        public int start;
+        public int next, mirror, LR, kind, col, form, back;
+        public ulong ending;
+    }
+
+    struct Node
+    {
+        public string key;
+        public int types, dist, linked;
+        public ulong end;
+    }
+
+    readonly int w, limit;
+    readonly ulong mask;
+    List<Tile> code = new List<Tile>()
+    {
+        default
+    };
+    List<int>[] options;
+    List<Node> nodes = new();
+    Dictionary<string, int> index = new();
+    int head, lev;
+    ulong last;
+    char[] keep = new char[98];
+    int height = 0;
+    readonly Lookahead look;
+    readonly byte[] occ = new byte[80], ban = new byte[80];
+    int leftReach;
+    RectangleCheck(string[] job, int width, int maxRows, Lookahead band)
+    {
+        look = band;
+        w = width;
+        limit = maxRows;
+        if (w > 63)
+            throw new Exception("width");
+        mask = (1UL << w) - 1;
+        options = Enumerable.Range(0, w).Select(_ => new List<int>()).ToArray();
+        Prepare(job[2], 1);
+        Prepare(job[3], 2);
+    }
+
+    // Make one tile code per orientation, horizontal offset and
+    // number of rows already processed. back = 0 starts a new piece.
+    // In F and R each column is a byte. Only five rows are occupied.
+    void Prepare(string text, int kind)
+    {
+        var signatures = text.Split(';');
+        var ids = new Dictionary<(int, int, int), int>();
+        int start = code.Count;
+        var rev = new int[signatures.Length];
+        var flip = new int[signatures.Length];
+        var sw = new int[signatures.Length];
+        for (int j = 0; j < signatures.Length; j++)
+        {
+            var P = signatures[j].Split(',').Select(u => (x: u[0] - 48, y: u[1] - 48)).ToArray();
+            int h = P.Max(p => p.y) + 1, m = P.Max(p => p.x) + 1, first = P.Where(p => p.y == 0).Min(p => p.x);
+            var tr = String.Join(",", P.Select(p => $"{p.x}{h - 1 - p.y}").OrderBy(s => s));
+            rev[j] = Array.IndexOf(signatures, tr);
+            flip[j] = Array.IndexOf(signatures, String.Join(",", P.Select(p => $"{m - 1 - p.x}{p.y}").OrderBy(z => z)));
+            sw[j] = w - m;
+            for (int x = 0; x <= w - m; x++)
+                for (int shift = 0; shift < h; shift++)
+                {
+                    int no = code.Count;
+                    ids[(j, x, shift)] = no;
+                    if (shift == 0)
+                        options[x + first].Add(no);
+                    var t = new Tile
+                    {
+                        form = j,
+                        kind = kind,
+                        col = x,
+                        back = shift,
+                        next = shift + 1 < h ? no + 1 : 0,
+                        mirror = h - shift
+                    };
+                    t.start = Math.Max(0, x - 1);
+                    leftReach = Math.Max(leftReach, first + (kind == 2 ? 1 : 0));
+                    foreach (var(a, b)in P)
+                    {
+                        int y = b - shift, z = a + x;
+                        if (y >= 0)
+                        {
+                            t.F |= 1UL << (8 * (z - t.start) + y);
+                            if (y == 0)
+                                t.cover |= 1UL << z;
+                            if (y == 0 && t.next == 0 && kind == 2)
+                                t.ending |= 1UL << z;
+                        }
+
+                        if (kind == 2)
+                            for (int u = Math.Max(0, z - 1); u <= Math.Min(w - 1, z + 1); u++)
+                                for (int v = Math.Max(0, y - 1); v <= y + 1; v++)
+                                    t.R |= 1UL << (8 * (u - t.start) + v);
+                    }
+
+                    code.Add(t);
+                }
+        }
+
+        for (int j = start; j < code.Count; j++)
+        {
+            var t = code[j];
+            if (t.back > 0)
+                t.mirror = ids[(rev[t.form], t.col, t.mirror)];
+            t.LR = ids[(flip[t.form], sw[t.form] - t.col, t.back)];
+            code[j] = t;
+        }
+    }
+
+    static ulong Read(byte[] b, int x) => BinaryPrimitives.ReadUInt64LittleEndian(b.AsSpan(x));
+    static void Write(byte[] b, int x, ulong word) => BinaryPrimitives.WriteUInt64LittleEndian(b.AsSpan(x), word);
+    // A seam keeps the sorted crossing placements, the two types
+    // seen so far and the cells of isolated pieces ending on the
+    // immediately preceding row. Process seams in breadth first order.
+    void Run()
+    {
+        if (w < 2 * look.d + 1)
+            throw new ArgumentException();
+        index[""] = 0;
+        nodes.Add(new Node { linked = -1, key = "" });
+        for (head = 0; head < nodes.Count && height == 0; head++)
+        {
+            var cur = nodes[head];
+            lev = cur.dist + 1;
+            if (lev > (limit + 1) / 2)
+                break;
+            Array.Clear(occ);
+            Array.Clear(ban);
+            ulong occupied = 0, R = (cur.end | (cur.end << 1) | (cur.end >> 1)) & mask;
+            while (R != 0)
+            {
+                ban[BitOperations.TrailingZeroCount(R)] = 1;
+                R &= R - 1;
+            }
+
+            int n = 0;
+            last = 0;
+            foreach (char b in cur.key)
+            {
+                var t = code[b];
+                occupied |= t.cover;
+                Write(occ, t.start, Read(occ, t.start) | t.F);
+                Write(ban, t.start, Read(ban, t.start) | t.R);
+                if (t.next != 0)
+                    keep[n++] = (char)t.next;
+                last |= t.ending;
+            }
+
+            Extend(occupied, cur.types, n, 0, 1);
+        }
+    }
+
+    void Extend(ulong F, int types, int n, int processed, int state)
+    {
+        if (height != 0)
+            return;
+        int p = BitOperations.TrailingZeroCount(~F & mask);
+        // No future piece in this row can change columns before
+        // stop. Feed just those columns to the band test.
+        int stop = p >= w ? w : p - leftReach;
+        while (processed < stop)
+        {
+            int letter = (occ[processed] >> 1) + ((ban[processed] >> 1) << 5);
+            state = look.Step(state, letter);
+            if (state == 0)
+                return;
+            processed++;
+        }
+
+        if (p >= w)
+        {
+            if (look.End(state))
+                Save(n, types);
+            return;
+        }
+
+        foreach (int j in options[p])
+        {
+            var t = code[j];
+            int x = t.start;
+            ulong f = Read(occ, x), r = Read(ban, x);
+            if ((t.F & f) != 0 || (t.kind == 2 && (t.F & r) != 0))
+                continue;
+            Write(occ, x, f | t.F);
+            Write(ban, x, r | t.R);
+            if (t.next != 0)
+            {
+                keep[n] = (char)t.next;
+                Extend(F | t.cover, types | t.kind, n + 1, processed, state);
+            }
+            else
+            {
+                ulong save = last;
+                last |= t.ending;
+                Extend(F | t.cover, types | t.kind, n, processed, state);
+                last = save;
+            }
+
+            Write(occ, x, f);
+            Write(ban, x, r);
+        }
+    }
+
+    ulong Reverse(ulong bits)
+    {
+        ulong s = 0;
+        while (bits != 0)
+        {
+            s |= 1UL << (w - 1 - BitOperations.TrailingZeroCount(bits));
+            bits &= bits - 1;
+        }
+
+        return s;
+    }
+
+    string Canon(Span<char> b, out bool f, out bool both)
+    {
+        Span<char> rev = stackalloc char[b.Length];
+        for (int i = 0; i < b.Length; i++)
+            rev[i] = (char)code[b[i]].LR;
+        b.Sort();
+        rev.Sort();
+        int cmp = rev.SequenceCompareTo(b);
+        f = cmp < 0;
+        both = cmp == 0;
+        return new string (f ? rev : b);
+    }
+
+    // Keep the earlier, weaker contact restriction when the earlier
+    // seam has at least the same types. Horizontal reflection is free.
+    // Then look for the matching reflected bottom seam. When the
+    // crossing set is symmetric, test both contact masks.
+    void Save(int n, int types)
+    {
+        Span<char> buf = stackalloc char[n];
+        for (int i = 0; i < n; i++)
+            buf[i] = keep[i];
+        string key = Canon(buf, out var flip, out var both);
+        ulong end = flip ? Reverse(last) : last;
+        int first = -1;
+        if (index.TryGetValue(key, out int present))
+        {
+            first = present;
+            for (int j = first; j >= 0; j = nodes[j].linked)
+            {
+                var b = nodes[j];
+                if ((b.types & types) == types && (b.end & end) == b.end)
+                    return;
+            }
+        }
+
+        var state = new Node
+        {
+            key = key,
+            types = types,
+            dist = lev,
+            end = end,
+            linked = first
+        };
+        int id = nodes.Count;
+        nodes.Add(state);
+        index[key] = id;
+        for (int i = 0; i < n; i++)
+            buf[i] = (char)code[key[i]].mirror;
+        var mirror = Canon(buf, out var lr, out both);
+        if (index.TryGetValue(mirror, out int match))
+        {
+            ulong exclusion = end | (end >> 1) | (end << 1);
+            for (int j = match; j >= 0; j = nodes[j].linked)
+            {
+                var down = nodes[j];
+                if ((down.types | types) != 3 || down.dist + lev > limit)
+                    continue;
+                if ((!lr || both) && (down.end & exclusion) == 0)
+                    lr = false;
+                else if ((lr || both) && (Reverse(down.end) & exclusion) == 0)
+                    lr = true;
+                else
+                    continue;
+                height = down.dist + lev;
+                return;
+            }
+        }
+    }
+
+    static readonly Dictionary<char, string> Orientations = new()
+    {
+        ['F'] = "00,01,11,12,21;00,10,11,12,21;01,02,10,11,21;01,10,11,12,20;01,10,11,12,22;01,10,11,21,22;01,11,12,20,21;02,10,11,12,21",
+        ['I'] = "00,01,02,03,04;00,10,20,30,40",
+        ['L'] = "00,01,02,03,10;00,01,02,03,13;00,01,10,20,30;00,01,11,21,31;00,10,11,12,13;00,10,20,30,31;01,11,21,30,31;03,10,11,12,13",
+        ['N'] = "00,01,02,12,13;00,01,11,12,13;00,10,11,21,31;00,10,20,21,31;01,02,03,10,11;01,10,11,20,30;01,11,20,21,30;02,03,10,11,12",
+        ['P'] = "00,01,02,10,11;00,01,02,11,12;00,01,10,11,12;00,01,10,11,20;00,01,10,11,21;00,10,11,20,21;01,02,10,11,12;01,10,11,20,21",
+        ['T'] = "00,01,02,11,21;00,10,11,12,20;01,11,20,21,22;02,10,11,12,22",
+        ['U'] = "00,01,02,10,12;00,01,10,20,21;00,01,11,20,21;00,02,10,11,12",
+        ['V'] = "00,01,02,10,20;00,01,02,12,22;00,10,20,21,22;02,12,20,21,22",
+        ['W'] = "00,01,11,12,22;00,10,11,21,22;01,02,10,11,20;02,11,12,20,21",
+        ['X'] = "01,10,11,12,21",
+        ['Y'] = "00,01,02,03,11;00,01,02,03,12;00,10,11,20,30;00,10,20,21,30;01,10,11,12,13;01,10,11,21,31;01,11,20,21,31;02,10,11,12,13",
+        ['Z'] = "00,01,11,21,22;00,10,11,12,22;01,02,11,20,21;02,10,11,12,20",
+    };
+    static readonly Dictionary<string, int> Claimed = new()
+    {
+        ["FI"] = 33,
+        ["FL"] = 4,
+        ["FV"] = 4,
+        ["FY"] = 9,
+        ["IF"] = 66,
+        ["IL"] = 4,
+        ["IN"] = 18,
+        ["IP"] = 4,
+        ["IT"] = 55,
+        ["IU"] = 65,
+        ["IV"] = 11,
+        ["IW"] = 72,
+        ["IY"] = 18,
+        ["IZ"] = 77,
+        ["LF"] = 14,
+        ["LI"] = 3,
+        ["LN"] = 6,
+        ["LP"] = 6,
+        ["LT"] = 16,
+        ["LU"] = 12,
+        ["LV"] = 8,
+        ["LW"] = 12,
+        ["LX"] = 5,
+        ["LY"] = 12,
+        ["LZ"] = 8,
+        ["NI"] = 16,
+        ["NL"] = 4,
+        ["NP"] = 4,
+        ["NT"] = 12,
+        ["NU"] = 4,
+        ["NV"] = 4,
+        ["NY"] = 10,
+        ["PF"] = 8,
+        ["PI"] = 3,
+        ["PL"] = 3,
+        ["PN"] = 6,
+        ["PT"] = 3,
+        ["PU"] = 4,
+        ["PV"] = 3,
+        ["PW"] = 4,
+        ["PX"] = 5,
+        ["PY"] = 3,
+        ["PZ"] = 3,
+        ["TL"] = 240,
+        ["TP"] = 3,
+        ["TY"] = 4,
+        ["UF"] = 6,
+        ["UL"] = 4,
+        ["UP"] = 4,
+        ["UX"] = 3,
+        ["UY"] = 6,
+        ["VI"] = 224,
+        ["VL"] = 4,
+        ["VN"] = 10,
+        ["VP"] = 7,
+        ["VY"] = 76,
+        ["VZ"] = 3,
+        ["WL"] = 4,
+        ["WP"] = 32,
+        ["WT"] = 42,
+        ["WY"] = 30,
+        ["XU"] = 3,
+        ["YF"] = 5,
+        ["YI"] = 6,
+        ["YL"] = 8,
+        ["YN"] = 6,
+        ["YP"] = 4,
+        ["YT"] = 8,
+        ["YU"] = 16,
+        ["YV"] = 16,
+        ["YW"] = 10,
+        ["YX"] = 5,
+        ["YZ"] = 5,
+        ["ZP"] = 3,
+        ["ZV"] = 3,
+    };
+    static string[] Input(string pair)
+    {
+        return new string[]
+        {
+            pair[0].ToString(),
+            pair[1].ToString(),
+            Orientations[pair[0]],
+            Orientations[pair[1]]
+        };
+    }
+
+    public static long Prove(string pair)
+    {
+        int tiles = Claimed[pair];
+        int area = 5 * (tiles - 1);
+        var job = Input(pair);
+        var filters = new Dictionary<int, Lookahead>();
+        long total = 0;
+        for (int width = 1; width * width <= area; width++)
+        {
+            int bound = area / width;
+            while (bound >= width && bound * width % 5 != 0)
+                bound--;
+            if (bound < width)
+                continue;
+            int d = 0;
+            if (width >= 9)
+            {
+                if (pair == "VI" || pair == "TL" || pair == "VW")
+                    d = 4;
+                else if (pair[0] == 'I')
+                    d = 1;
+                else
+                    d = 2;
+            }
+
+            if (!filters.TryGetValue(d, out var filter))
+                filters[d] = filter = new Lookahead(job, d);
+            var checker = new RectangleCheck(job, width, bound, filter);
+            checker.Run();
+            if (checker.height != 0)
+                throw new Exception($"Smaller rectangle for {pair} at {width} by {checker.height}");
+            total += checker.nodes.Count;
+        }
+
+        Console.WriteLine($"{pair} lower bound {tiles}, {total} seams");
+        return total;
+    }
+
+    // For VW explore the whole reachable graph for widths up to 40.
+    // In those cases assert that the height limit was never used.
+    // From width 41 on, look for a rectangle with fewer than 600 tiles.
+    // Test for a meeting of any two halves, including a half with itself.
+    public static void VW()
+    {
+        string[] job = Input("VW");
+        var plain = new Lookahead(job, 0);
+        var band = new Lookahead(job, 4);
+        long count = 0;
+        for (int width = 1; width * width <= 2995; width++)
+        {
+            int bound = width <= 40 ? 1000000000 : 2995 / width;
+            while (bound >= width && bound * (long)width % 5 != 0)
+                bound--;
+            if (bound < width)
+                continue;
+            var t = new RectangleCheck(job, width, bound, width < 9 ? plain : band);
+            t.Run();
+            if (t.height != 0 || (width <= 40 && (t.head != t.nodes.Count || t.nodes.Count >= 500000000)))
+                throw new Exception($"VW at width {width}");
+            count += t.nodes.Count;
+            Console.WriteLine($"VW width {width}, {t.nodes.Count} seams");
+        }
+        Console.WriteLine($"VW, width above 40 and at least 600 pieces, {count} seams");
+    }
+
+    public static void All()
+    {
+        long total = 0;
+        foreach (string pair in Claimed.Keys)
+        {
+            total += Prove(pair);
+            if (total > 100000)
+                GC.Collect();
+        }
+
+        Console.WriteLine($"{Claimed.Count} lower bounds verified, {total} seams");
+    }
+}
+

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { mathNotes } from './math-notes.mjs';
 import { writeupContent } from './writeup-content.mjs';
 
 const stylesheetVersion = createHash('sha256').update(await readFile('docs/assets/site.css')).digest('hex').slice(0, 10);
@@ -26,6 +27,10 @@ const description = 'Manas Agarwal is a student in Frisco, Texas working on appl
 const capRoute = 'civil-air-patrol/';
 const campusRoute = 'campus-life/';
 const researchRoute = 'projects/#research';
+const mathNotesRoute = 'math-notes/';
+const mathAssets = 'assets/math-notes/';
+const mathNotesByDate = [...mathNotes].sort((a, b) => b.date.localeCompare(a.date));
+const mathNoteDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 const heritageRaceResults = 'https://tx.milesplit.com/meets/708454-uil-5a-district-11-2025/results/1225253/raw';
 const collaborators = 'Shiven Garisa and Sohan Bhat';
 
@@ -548,6 +553,19 @@ function writeups(items, root, full = false) {
     + '</h3><p>' + connector + escape(item.note) + '</p></li>').join('') + '</ul>';
 }
 
+function mathNoteLink(note) {
+  return note.sections ? mathNotesRoute + note.id + '/' : mathAssets + note.paper;
+}
+
+function listMathNotes(notes, root, full = false) {
+  return writeups(notes.map(note => ({
+    title: note.title,
+    url: mathNoteLink(note),
+    date: mathNoteDate.format(new Date(note.date)),
+    note: note.summary,
+  })), root, full);
+}
+
 function entries(items, root, className = '', pictures = false) {
   return '<ul class="entries ' + className + '">' + items.map(item => {
     const title = item.badge ? awardBadge(item, item.url, root)
@@ -568,7 +586,7 @@ function social(label = false) {
 }
 
 function nav(active, root) {
-  const sections = [['Projects', 'projects/'], ['Write-ups', 'write-ups/'], ['Campus Life', campusRoute, 'Campus'], ['Civil Air Patrol', capRoute, 'CAP'], ['Service', 'service/'], ['Honors', 'honors/']];
+  const sections = [['Projects', 'projects/'], ['Write-ups', 'write-ups/'], ['Math Notes', mathNotesRoute, 'Math'], ['Campus Life', campusRoute, 'Campus'], ['Civil Air Patrol', capRoute, 'CAP'], ['Service', 'service/'], ['Honors', 'honors/']];
   const links = sections.map(([label, href, shortLabel]) => {
     const current = active === href ? ' aria-current="page"' : '';
     const accessibleLabel = shortLabel ? ' aria-label="' + escape(label) + '"' : '';
@@ -654,6 +672,8 @@ function home() {
     '<img class="portrait" src="./assets/manas-portrait.jpg" alt="Manas Agarwal standing by the waterfront" width="800" height="800" fetchpriority="high" decoding="async">',
     '<div class="hero-bio"><p>I compete in math and cryptography, do research in R, and serve as a Civil Air Patrol cadet.</p>',
     '<p class="hero-education"><strong>Collin College</strong> · ' + escape(collinEducation) + '</p></div></div></header>',
+    '<section class="section" id="math-notes" aria-labelledby="home-math-title"><div class="container"><div class="section-head"><h2 id="home-math-title">Math Notes</h2>',
+    more('All math notes', mathNotesRoute, root), '</div>', listMathNotes(mathNotesByDate.slice(0, 2), root), '</div></section>',
     '<section class="section projects"><div class="container"><div class="section-head"><h2>Projects</h2>',
     more('See more', 'projects/', root, 'more-head'), '</div>', grid(projects.filter(project => project !== rocketryProject), root, 'project'),
     more('See more projects', 'projects/', root, 'more-foot'), '</div></section>',
@@ -683,6 +703,32 @@ function pageIntro(title, intro = '') {
 
 function page(title, active, root, body, extra = '', preview) {
   return document(title, active, root, '<main class="container inner ' + extra + '" id="content">' + body + '</main>', preview);
+}
+
+function mathNotesPage(root) {
+  const downloads = mathNotesByDate.filter(note => note.materials).map(note => '<article><h3>'
+    + link(note.title, mathNoteLink(note), root) + '</h3><p class="links">'
+    + note.materials.map(([label, file]) => link(label, mathAssets + file, root)).join('') + '</p></article>').join('');
+  const content = pageIntro('Math Notes', 'Results and worked examples from my explorations in puzzle mathematics.')
+    + '<section aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Research notes</h2>'
+    + more('Programs and data', mathNotesRoute + '#open-source', root) + '</div>' + listMathNotes(mathNotesByDate, root, true) + '</section>'
+    + '<section class="research-section" id="open-source" aria-labelledby="open-source-title">'
+    + '<h2 id="open-source-title">Open Source Math Contributions</h2>'
+    + '<div class="research-details">' + downloads + '</div></section>';
+  return page('Math Notes', mathNotesRoute, root, content);
+}
+
+function mathNotePage(note, root) {
+  const sources = [['Read the full proof (PDF)', mathAssets + note.paper], ...note.sources];
+  const content = link('All math notes', mathNotesRoute, root, 'text-link back')
+    + pageIntro(note.title, 'Manas Agarwal · ' + mathNoteDate.format(new Date(note.date)) + ' · Computer-assisted proof')
+    + '<p class="article-lead">' + escape(note.summary) + '</p>'
+    + note.sections.map(([heading, ...paragraphs]) => '<section class="article-section"><h2>' + escape(heading) + '</h2>'
+      + paragraphs.map(paragraph => '<p>' + escape(paragraph) + '</p>').join('') + '</section>').join('')
+    + '<p class="section-note">The accompanying paper credits OpenAI Codex for developing the proof, writing code, and running the checks.</p>'
+    + '<p class="links article-links">' + sources.map(([label, href]) => link(label, href, root)).join('')
+    + link('Programs and data', mathNotesRoute + '#open-source', root) + '</p>';
+  return page(note.title, mathNotesRoute, root, content, 'article');
 }
 
 function projectPage(root) {
@@ -905,6 +951,7 @@ function resume(root) {
 const pages = {
   '': home(),
   'projects': projectPage('../'),
+  'math-notes': mathNotesPage('../'),
   'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true)),
   'campus-life': campusPage('../'),
   'civil-air-patrol': capPage('../'),
@@ -916,6 +963,10 @@ const pages = {
 for (const article of articles) {
   const route = article.item.url.replace(/\/$/, '');
   pages[route] = articlePage(article, '../../');
+}
+
+for (const note of mathNotesByDate.filter(note => note.sections)) {
+  pages[mathNotesRoute + note.id] = mathNotePage(note, '../../');
 }
 
 for (const [folder, html] of Object.entries(pages)) {
