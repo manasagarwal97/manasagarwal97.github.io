@@ -28,7 +28,6 @@ const capRoute = 'civil-air-patrol/';
 const campusRoute = 'campus-life/';
 const researchRoute = 'projects/#research';
 const mathNotesRoute = 'math-notes/';
-const mathAssets = 'assets/math-notes/';
 const mathNotesByDate = [...mathNotes].sort((a, b) => b.date.localeCompare(a.date));
 const mathNoteDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 const heritageRaceResults = 'https://tx.milesplit.com/meets/708454-uil-5a-district-11-2025/results/1225253/raw';
@@ -548,21 +547,21 @@ function grid(items, root, variant) {
 
 function writeups(items, root, full = false) {
   const connector = full ? '' : sketchedArrow('writeup-arrow', 45, 29, 'M1 0V5Q1 16.8 12.8 16.8H43M37.5 11.3 43 16.8l-5.5 5.5');
-  return '<ul class="writeups' + (full ? ' writeup-index' : '') + '">' + items.map(item =>
-    '<li><h3>' + link(item.title, item.url, root) + (full ? '<span class="writeup-date">' + escape(item.date) + '</span>' : '')
-    + '</h3><p>' + connector + escape(item.note) + '</p></li>').join('') + '</ul>';
-}
-
-function mathNoteLink(note) {
-  return note.sections ? mathNotesRoute + note.id + '/' : mathAssets + note.paper;
+  return '<ul class="writeups' + (full ? ' writeup-index' : '') + '">' + items.map(item => {
+    const sourceLinks = full && item.sourceLinks?.length ? '<p class="links">'
+      + item.sourceLinks.map(([label, url]) => link(label, url, root)).join('') + '</p>' : '';
+    return '<li><h3>' + link(item.title, item.url, root) + (full ? '<span class="writeup-date">' + escape(item.date) + '</span>' : '')
+      + '</h3><p>' + connector + escape(item.note) + '</p>' + sourceLinks + '</li>';
+  }).join('') + '</ul>';
 }
 
 function listMathNotes(notes, root, full = false) {
   return writeups(notes.map(note => ({
     title: note.title,
-    url: mathNoteLink(note),
+    url: note.url,
     date: mathNoteDate.format(new Date(note.date)),
     note: note.summary,
+    sourceLinks: note.sourceLinks,
   })), root, full);
 }
 
@@ -706,29 +705,10 @@ function page(title, active, root, body, extra = '', preview) {
 }
 
 function mathNotesPage(root) {
-  const downloads = mathNotesByDate.filter(note => note.materials).map(note => '<article><h3>'
-    + link(note.title, mathNoteLink(note), root) + '</h3><p class="links">'
-    + note.materials.map(([label, file]) => link(label, mathAssets + file, root)).join('') + '</p></article>').join('');
-  const content = pageIntro('Math Notes', 'Results and worked examples from my explorations in puzzle mathematics.')
-    + '<section aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Research notes</h2>'
-    + more('Programs and data', mathNotesRoute + '#open-source', root) + '</div>' + listMathNotes(mathNotesByDate, root, true) + '</section>'
-    + '<section class="research-section" id="open-source" aria-labelledby="open-source-title">'
-    + '<h2 id="open-source-title">Open Source Math Contributions</h2>'
-    + '<div class="research-details">' + downloads + '</div></section>';
+  const content = pageIntro('Math Notes', 'My puzzle math contributions, with links to the original sites where they were credited.')
+    + '<section id="open-source" aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Published contributions</h2></div>'
+    + listMathNotes(mathNotesByDate, root, true) + '</section>';
   return page('Math Notes', mathNotesRoute, root, content);
-}
-
-function mathNotePage(note, root) {
-  const sources = [['Read the full proof (PDF)', mathAssets + note.paper], ...note.sources];
-  const content = link('All math notes', mathNotesRoute, root, 'text-link back')
-    + pageIntro(note.title, 'Manas Agarwal · ' + mathNoteDate.format(new Date(note.date)) + ' · Computer-assisted proof')
-    + '<p class="article-lead">' + escape(note.summary) + '</p>'
-    + note.sections.map(([heading, ...paragraphs]) => '<section class="article-section"><h2>' + escape(heading) + '</h2>'
-      + paragraphs.map(paragraph => '<p>' + escape(paragraph) + '</p>').join('') + '</section>').join('')
-    + '<p class="section-note">The accompanying paper credits OpenAI Codex for developing the proof, writing code, and running the checks.</p>'
-    + '<p class="links article-links">' + sources.map(([label, href]) => link(label, href, root)).join('')
-    + link('Programs and data', mathNotesRoute + '#open-source', root) + '</p>';
-  return page(note.title, mathNotesRoute, root, content, 'article');
 }
 
 function projectPage(root) {
@@ -963,10 +943,6 @@ const pages = {
 for (const article of articles) {
   const route = article.item.url.replace(/\/$/, '');
   pages[route] = articlePage(article, '../../');
-}
-
-for (const note of mathNotesByDate.filter(note => note.sections)) {
-  pages[mathNotesRoute + note.id] = mathNotePage(note, '../../');
 }
 
 for (const [folder, html] of Object.entries(pages)) {
