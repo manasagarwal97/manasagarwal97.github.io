@@ -5,6 +5,7 @@ import { mathNotes } from './math-notes.mjs';
 import { writeupContent } from './writeup-content.mjs';
 
 const stylesheetVersion = createHash('sha256').update(await readFile('docs/assets/site.css')).digest('hex').slice(0, 10);
+const launchVersion = createHash('sha256').update(await readFile('docs/assets/artemis-launch.js')).digest('hex').slice(0, 10);
 
 const linkedin = 'https://www.linkedin.com/in/magarwal97/';
 const siteUrl = 'https://manasagarwal.me/';
@@ -685,13 +686,20 @@ function home() {
     '<section class="section service"><div class="container"><div class="section-head"><div class="section-lead"><h2>Civil Air Patrol</h2>',
     '<p class="section-note">Cadet leadership and civic engagement</p></div>', more('See more', capRoute, root, 'more-head'), '</div>',
     grid(capCards, root, 'service'), more('See more Civil Air Patrol', capRoute, root, 'more-foot'), '</div></section></main>',
-    '<dialog class="artemis-launch" id="artemis-launch" aria-labelledby="artemis-launch-title">',
-    '<h2 class="launch-title" id="artemis-launch-title">Artemis II</h2>',
-    '<form method="dialog"><button class="launch-close" autofocus>Close</button></form>',
-    '<div class="launch-sky" aria-hidden="true"></div><div class="launch-rocket">',
-    '<img alt="Space Launch System rocket carrying Orion" width="193" height="1050" src="' + root + 'assets/artemis-sls.png"></div>',
-    '<p class="launch-credit">Rocket art by ' + link('NASA', 'https://commons.wikimedia.org/wiki/File:Block1_Foam_SRB_paint_0degs_copy_2_(905749525095).png', root) + '</p>',
-    '</dialog><script type="module" src="' + root + 'assets/artemis-launch.js"></script>',
+    '<dialog class="artemis-launch" id="artemis-launch" aria-labelledby="artemis-launch-title" aria-describedby="launch-help">',
+    '<canvas aria-hidden="true"></canvas>',
+    '<div class="launch-strip"><div class="launch-row">',
+    '<h2 id="artemis-launch-title">Artemis II</h2><div class="launch-state"><span class="launch-phase">Preparing launch</span><span class="launch-rewind" aria-hidden="true">Scroll up to rewind</span></div>',
+    '<button class="launch-toggle" aria-label="Pause launch" title="Pause launch" type="button" autofocus>',
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">',
+    '<path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/><path class="play" d="M6 3v18l14-9z"/></svg></button>',
+    '<form method="dialog"><button class="launch-close" aria-label="Close launch" title="Close launch">',
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg>',
+    '</button></form></div>',
+    '<div class="launch-details" hidden><p></p>',
+    '<input type="range" aria-label="Launch timeline" min="0" max="15000" step="10" value="0"></div>',
+    '<p id="launch-help">Scroll up to rewind, then scroll down to resume.</p>',
+    '</div></dialog><script type="module" src="' + root + 'assets/artemis-launch.js?v=' + launchVersion + '"></script>',
   ].join('');
   return document('', '', root, main, { path: '' });
 }
