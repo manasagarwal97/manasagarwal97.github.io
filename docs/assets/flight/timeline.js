@@ -120,27 +120,3 @@ export function sample(elapsed, width, height, dpr, reduced = false) {
     upper: ease(4.4, 4.98), injection: pulse(5.025, 5.14, 5.37, 5.46),
   };
 }
-
-// Keep the active vehicle below the controls while inspecting a stage.
-export function frameForInspection(frame, stripBottom) {
-  const { width, height, span, time } = frame;
-  const available = height - stripBottom;
-  const size = Math.min(span, Math.max(80, available * .71));
-  const late = ramp(time, 2.9, 3.72);
-  const safeY = stripBottom + size * (.63 - .24 * late);
-  frame.opacity = 1;
-  if (time > 5) {
-    // Move the whole flyby as one so the Moon stays inside the path.
-    const dy = Math.max(0, stripBottom - (height * .48 - .32 * Math.min(width, height)));
-    const factor = ramp(time, 5, 5.7);
-    frame.moon.y += dy * factor;
-    frame.y = mix(Math.max(frame.y, safeY), frame.y + dy, factor);
-    return frame;
-  }
-  frame.scale *= size / span;
-  frame.x = Math.max(size * .44, Math.min(frame.x, width - size * .44));
-  frame.y = Math.min(height - size * .50, Math.max(frame.y, safeY));
-  frame.startX = Math.max(size * .44, frame.startX);
-  frame.startY = Math.min(height - size * .50, Math.max(frame.startY, safeY));
-  return frame;
-}

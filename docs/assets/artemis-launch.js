@@ -1,17 +1,12 @@
-import { duration, phases, sample, frameForInspection } from './flight/timeline.js';
+import { duration, phases, sample } from './flight/timeline.js';
 
 const trigger = document.getElementById('artemis-launch-trigger');
 const dialog = document.getElementById('artemis-launch');
-const toggle = dialog.querySelector('.launch-toggle');
-const phase = dialog.querySelector('.launch-phase');
-const strip = dialog.querySelector('.launch-strip');
-const details = dialog.querySelector('.launch-details');
-const scrubber = details.querySelector('input');
-const help = dialog.querySelector('#launch-help');
+const controls = dialog.querySelector('.launch-controls');
+const scrubber = controls.querySelector('input');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const touch = matchMedia('(pointer: coarse)');
 let canvas = dialog.querySelector('canvas');
-let renderer, request, release, previous, drag;
+let renderer, request, release, previous, drag, currentPhase;
 let held = false, time = 0, orbit = 0, moved = false;
 let session = 0, loadingTimeout;
 scrubber.max = duration * 1000;
@@ -26,23 +21,19 @@ function setHeld(value) {
   held = value;
   previous = undefined;
   dialog.toggleAttribute('data-held', held);
-  details.hidden = !held;
-  toggle.title = held ? 'Resume launch' : 'Pause launch';
-  toggle.setAttribute('aria-label', toggle.title);
-  help.textContent = held
-    ? (renderer?.orbit ? 'Drag to rotate. ' : '') + (touch.matches ? 'Swipe up to resume.' : 'Scroll down to resume.')
-    : 'Scroll up or swipe down to rewind. Press Space to pause.';
+  if (!held && controls.contains(document.activeElement)) dialog.focus({ preventScroll: true });
+  controls.hidden = !held;
 }
 
 function paint() {
   const [start, name, explanation] = phases.findLast(([t]) => t <= time);
-  if (phase.textContent !== name) {
-    phase.textContent = name;
-    details.querySelector('p').textContent = explanation;
+  if (currentPhase !== name) {
+    currentPhase = name;
+    canvas.setAttribute('aria-label', name + '. ' + explanation);
     scrubber.setAttribute('aria-valuetext', name);
+    scrubber.title = name;
   }
-  scrubber.value = Math.round(time * 1000);
-  dialog.style.setProperty('--progress', time / duration);
+  if (held) scrubber.value = Math.round(time * 1000);
   if (!renderer) return;
   const w = dialog.clientWidth, h = dialog.clientHeight;
   if (!w || !h) return;
@@ -51,7 +42,7 @@ function paint() {
   const reduced = reducedMotion.matches;
   const pose = reduced && !held ? start + .60 : time;
   const frame = sample(pose, w, h, dpr, reduced);
-  if (held) frameForInspection(frame, strip.getBoundingClientRect().bottom + 10);
+  if (held) frame.opacity = 1;
   frame.orbit = orbit;
   renderer.draw(frame);
 }
@@ -65,7 +56,7 @@ function tick(now) {
     return;
   }
   if (held || !reducedMotion.matches || previous === undefined ||
-      phases.findLast((p) => p[0] <= time)[1] !== phase.textContent) paint();
+      phases.findLast((p) => p[0] <= time)[1] !== currentPhase) paint();
   previous = now;
   if (!held && renderer) schedule();
 }
@@ -121,10 +112,8 @@ trigger.addEventListener('click', async () => {
   clearTimeout(release);
   time = orbit = 0;
   moved = false;
-  dialog.querySelector('.launch-rewind').textContent = touch.matches ? 'Swipe down to rewind' : 'Scroll up to rewind';
+  currentPhase = null;
   setHeld(false);
-  phase.textContent = 'Preparing launch';
-  dialog.style.setProperty('--progress', 0);
   dialog.showModal();
   try {
     if (!renderer) {
@@ -166,7 +155,7 @@ dialog.addEventListener('click', event => {
   if (!moved && (event.target === canvas || event.target === dialog)) dismiss();
 });
 
-toggle.addEventListener('click', switchPlayback);
+controls.querySelector('.launch-resume').addEventListener('click', resume);
 scrubber.addEventListener('input', () => {
   time = Math.min(duration - .01, scrubber.valueAsNumber / 1000);
   schedule();
@@ -181,7 +170,7 @@ dialog.addEventListener('keydown', event => {
     return;
   }
   if (event.target === scrubber && event.key !== ' ') return;
-  if (event.key === ' ' && event.target !== toggle && !event.target.closest('form')) switchPlayback();
+  if (event.key === ' ' && !event.target.closest('button')) switchPlayback();
   else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') rewind(.18);
   else if (event.key === 'ArrowDown' || event.key === 'ArrowRight') resume();
   else return;
