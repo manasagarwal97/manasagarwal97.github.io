@@ -656,6 +656,7 @@ function document(url, { title, active, root, body, description, article }) {
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
     + '<title>' + escape(fullTitle) + '</title><meta name="description" content="' + escape(description) + '">'
     + '<link rel="canonical" href="' + escape(url) + '"><meta name="author" content="' + escape(authorName) + '">'
+    + (url === siteUrl ? '<meta name="google-site-verification" content="ffBfpJswXYVq1c9EOzOkmnDIWq9rHt10EriC_2qckBY" />' : '')
     + structuredData(url, title, description, article, preview && imageUrl)
     + openGraph + '<meta name="theme-color" content="#e5f2ff"><link rel="icon" href="' + root + 'assets/mark.svg">'
     + '<link rel="preload" href="' + root + 'assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>'
