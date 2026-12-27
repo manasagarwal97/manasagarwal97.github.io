@@ -709,7 +709,7 @@ function page(title, active, root, body, extra = '', preview) {
 }
 
 function mathNotesPage(root) {
-  const content = pageIntro('Math Notes', 'My puzzle math contributions, with links to the original sites where they were credited.')
+  const content = pageIntro('Math Notes', 'Mike Keith, Erich Friedman and George Sicherman have credited my work on these puzzles. I used OpenAI Codex to help find constructions, write proofs and check the results.')
     + '<section id="open-source" aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Published contributions</h2></div>'
     + listMathNotes(mathNotesByDate, root, true) + '</section>';
   return page('Math Notes', mathNotesRoute, root, content);
