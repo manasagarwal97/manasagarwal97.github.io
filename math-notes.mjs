@@ -2,6 +2,26 @@ const mathMagicPublication = '2026-12-26T19:14:35Z';
 
 export const mathNotes = [
   {
+    title: 'Two minimum rectangles with isolated pentominoes',
+    date: '2026-12-27T18:00:03Z',
+    url: 'https://sicherman.net/n5rectpairsep/index.html',
+    summary: 'I tiled a 32 × 35 rectangle with 194 V’s and 30 isolated I’s, and a 30 × 40 rectangle with 196 T’s and 44 isolated L’s. George Sicherman credits both solutions and my proofs for the 56 impossible pairs marked × in his table.',
+    sourceLinks: [
+      ['Diagrams and checks', 'https://github.com/lostden/recreational-math/tree/main/tilings/isolated-pentominoes'],
+    ],
+  },
+  {
+    title: 'Six impossible tilings with isolated trominoes',
+    date: '2026-12-27T16:39:52Z',
+    url: 'https://sicherman.net/n3iso-6rect2/index.html',
+    summary: 'George Sicherman credits my proof that three hexomino shapes each fail to tile either a rectangle or an L-shaped board with isolated trominoes. The trominoes may be straight or bent, but no two can touch, even at a corner.',
+    sourceLinks: [
+      ['Rectangle credit', 'https://sicherman.net/n3iso-6rect2/index.html'],
+      ['L-shape credit', 'https://sicherman.net/n3iso6l/index.html'],
+      ['Proof on page 4', 'https://github.com/lostden/recreational-math/blob/main/solids/pentacubes/pair-oddities-and-tilings.pdf'],
+    ],
+  },
+  {
     title: 'The Prime Queen Attacking Problem',
     date: '2026-12-27T01:17:47Z',
     url: 'https://www.cadaeic.net/primeq.htm',
