@@ -7,8 +7,12 @@ import { writeupContent } from './writeup-content.mjs';
 const stylesheetVersion = createHash('sha256').update(await readFile('docs/assets/site.css')).digest('hex').slice(0, 10);
 const launchVersion = createHash('sha256').update(await readFile('docs/assets/artemis-launch.js')).digest('hex').slice(0, 10);
 
+const authorName = 'Manas Agarwal';
 const linkedin = 'https://www.linkedin.com/in/magarwal97/';
+const github = 'https://github.com/lostden';
+const mileSplit = 'https://tx.milesplit.com/athletes/15051360-manas-agarwal';
 const siteUrl = 'https://manasagarwal.me/';
+const portrait = { image: 'manas-portrait.jpg', alt: 'Manas Agarwal standing by the waterfront' };
 const email = 'magarwal97@collin.edu';
 const collinEducation = 'Associate of Science, expected 2028';
 const linkedinHonors = linkedin + 'details/honors/';
@@ -24,7 +28,7 @@ const americanRocketryChallenge = 'https://www.rocketrychallenge.org/';
 const rocketryLaunchPost = post('7528279169831583745');
 const ssrn = 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6930599';
 const minutes = 'https://swagit-attachments.granicus.com/uploads/video/agenda_file/383346/April_24__2026_at_9_00_AM_-_Regular_Meeting.pdf#page=8';
-const description = 'Manas Agarwal is a student in Frisco, Texas working on applied math, aerospace projects, research, and Civil Air Patrol service.';
+const bio = 'Manas Agarwal is a Heritage High School student in Frisco, Texas. He builds rockets with Heritage Hydrazines, competes in math, and serves in Civil Air Patrol.';
 const capRoute = 'civil-air-patrol/';
 const campusRoute = 'campus-life/';
 const researchRoute = 'projects/#research';
@@ -58,7 +62,7 @@ const eolwallProject = {
   links: [['Open EOLwall', eolwallSite], ['Watch demo', 'write-ups/eolwall/#' + eolwallDemo.id]],
 };
 
-const clearPathRepository = 'https://github.com/lostden/clearpath';
+const clearPathRepository = github + '/clearpath';
 const clearPathDemo = {
   id: 'clearpath-demo',
   title: 'ClearPath demo',
@@ -208,7 +212,7 @@ const campus = [
     alt: 'Heritage High School cross-country runners and coaches at a meet',
     note: 'Heritage High School · Cross-country co-captain',
     summary: 'I run track and cross country for Heritage. Our boys’ cross-country team placed third at districts and qualified for UIL Region II in both 2024 and 2025. I also help at middle school track and cross-country meets.',
-    links: [['Race profile', 'https://tx.milesplit.com/athletes/15051360-manas-agarwal'], ['District results', heritageRaceResults], ['District trophy photo', 'assets/uil-cross-country-award.jpg']],
+    links: [['Race profile', mileSplit], ['District results', heritageRaceResults], ['District trophy photo', 'assets/uil-cross-country-award.jpg']],
   },
   {
     id: 'orchestra',
@@ -502,7 +506,7 @@ function escape(value) {
 
 function address(href, root) {
   if (href.startsWith('https:') || href.startsWith('mailto:')) return escape(href);
-  return escape(root + href.replace(/\/(?=#|$)/, '/index.html'));
+  return escape(root + href);
 }
 
 function link(label, href, root, style = 'text-link') {
@@ -596,31 +600,63 @@ function nav(active, root) {
     return '<a href="' + address(href, root) + '"' + current + accessibleLabel + '>' + text + '</a>';
   }).join('');
   return '<nav class="toolbar" aria-label="Site"><div class="container"><a class="home" href="' + root
-    + 'index.html" aria-label="Manas Agarwal home"><img src="' + root + 'assets/mark.svg" width="26" height="26" alt=""></a><div class="toolbar-links">' + links + '</div></div></nav>';
+    + '" aria-label="Manas Agarwal home"><img src="' + root + 'assets/mark.svg" width="26" height="26" alt=""></a><div class="toolbar-links">' + links + '</div></div></nav>';
 }
 
 function footer(root) {
-  return '<footer class="footer"><div class="container"><div class="footer-row"><p>© 2026 Manas Agarwal</p><div class="footer-links">'
-    + link(email, 'mailto:' + email, root) + link('CV', 'resume/', root) + social() + '</div></div>'
+  return '<footer class="footer"><div class="container"><div class="footer-row"><p>© 2026 ' + link(authorName, '', root) + '</p><div class="footer-links">'
+    + link(email, 'mailto:' + email, root) + link('CV', 'resume/', root) + link('GitHub', github, root) + social() + '</div></div>'
     + '<p class="footer-credit">Design inspired by ' + link('Sohan Bhat', 'https://sohanbhat.me/', root) + '</p></div></footer>';
 }
 
-function document(title, active, root, body, preview) {
-  const fullTitle = title ? title + ' · Manas Agarwal' : 'Manas Agarwal';
-  const blurb = preview?.description ?? description;
-  const openGraph = preview ? Object.entries({
-    'og:type': 'website',
+function structuredData(url, title, description, article, imageUrl) {
+  const author = { '@type': 'Person', '@id': siteUrl + '#person', name: authorName, url: siteUrl };
+  const site = { '@type': 'WebSite', '@id': siteUrl + '#website', name: authorName, url: siteUrl };
+  let data;
+  if (url === siteUrl) {
+    data = { '@graph': [
+      { ...site, alternateName: new URL(siteUrl).hostname, publisher: { '@id': author['@id'] } },
+      {
+        '@type': 'ProfilePage', url, name: authorName, description, isPartOf: { '@id': site['@id'] },
+        mainEntity: {
+          ...author, description, image: new URL('assets/' + portrait.image, siteUrl).href,
+          sameAs: [linkedin, github, mileSplit],
+        },
+      },
+    ] };
+  } else if (article) {
+    data = {
+      '@type': 'Article', headline: title, url, mainEntityOfPage: url, description, author,
+      isPartOf: site, image: imageUrl,
+    };
+  } else {
+    data = { '@type': 'WebPage', url, name: title, description, author, isPartOf: site };
+  }
+  const json = JSON.stringify({ '@context': 'https://schema.org', ...data }).replaceAll('<', '\\u003c');
+  return '<script type="application/ld+json">' + json + '</script>';
+}
+
+function document(url, { title, active, root, body, description, article }) {
+  const fullTitle = url === siteUrl ? authorName + ' | Aerospace, Applied Math & Research' : title + ' · ' + authorName;
+  // Keep the custom rocket preview on the two pages that feature Mock 1.
+  const useRocket = url === siteUrl || article?.item === rocketryWriteup;
+  const preview = useRocket ? { image: 'hydrazines-mock-1-link-preview.jpg', alt: rocketryProject.alt }
+    : article?.item.image ? article.item : article?.gallery?.[0];
+  const imageUrl = new URL('assets/' + (preview ?? portrait).image, siteUrl).href;
+  const openGraph = Object.entries({
+    'og:type': article ? 'article' : 'website',
+    'og:site_name': authorName,
     'og:title': fullTitle,
-    'og:description': blurb,
-    'og:url': new URL(preview.path, siteUrl).href,
-    'og:image': new URL('assets/hydrazines-mock-1-link-preview.jpg', siteUrl).href,
-    'og:image:type': 'image/jpeg',
-    'og:image:width': '1200',
-    'og:image:height': '627',
-    'og:image:alt': rocketryProject.alt,
-  }).map(([name, value]) => '<meta property="' + name + '" content="' + escape(value) + '">').join('') : '';
+    'og:description': description,
+    'og:url': url,
+    'og:image': imageUrl,
+    'og:image:alt': (preview ?? portrait).alt,
+    ...(useRocket && { 'og:image:type': 'image/jpeg', 'og:image:width': '1200', 'og:image:height': '627' }),
+  }).map(([name, value]) => '<meta property="' + name + '" content="' + escape(value) + '">').join('');
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-    + '<title>' + escape(fullTitle) + '</title><meta name="description" content="' + escape(blurb) + '">'
+    + '<title>' + escape(fullTitle) + '</title><meta name="description" content="' + escape(description) + '">'
+    + '<link rel="canonical" href="' + escape(url) + '"><meta name="author" content="' + escape(authorName) + '">'
+    + structuredData(url, title, description, article, preview && imageUrl)
     + openGraph + '<meta name="theme-color" content="#e5f2ff"><link rel="icon" href="' + root + 'assets/mark.svg">'
     + '<link rel="preload" href="' + root + 'assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>'
     + '<link rel="stylesheet" href="' + root + 'assets/site.css?v=' + stylesheetVersion + '"><script src="' + root + 'assets/cards.js" defer></script></head><body>'
@@ -652,7 +688,7 @@ function home() {
   const researchLinks = research.map(role => ({ ...role, url: 'projects/#' + role.id }));
   const main = [
     '<main id="content" class="home-content"><header class="hero"><div class="container hero-layout">',
-    '<div class="hero-intro"><h1>Manas Agarwal</h1><h2 class="hero-focus"><button type="button" id="artemis-launch-trigger" aria-label="Aerospace, play the Artemis II launch" aria-haspopup="dialog" aria-controls="artemis-launch">',
+    '<div class="hero-intro"><h1>' + escape(authorName) + '</h1><h2 class="hero-focus"><button type="button" id="artemis-launch-trigger" aria-label="Aerospace, play the Artemis II launch" aria-haspopup="dialog" aria-controls="artemis-launch">',
     '<span class="aerospace-label">Aerospace</span><span class="launch-hint" aria-hidden="true">',
     sketchedArrow('aerospace-arrow', 28, 16, 'M26 12Q17 4 3 8M3 8l5-5M3 8l6 3'),
     '<span>(Click Me!)</span></span></button></h2>',
@@ -669,7 +705,7 @@ function home() {
     sketchedArrow('cv-arrow', 58, 38, 'M57 1V17Q57 31 43 31H2M8 25 2 31l6 6'), '</span>',
     '</div><p class="hero-email">' + link(email, 'mailto:' + email, root) + '</p>',
     '</div><p class="hero-facts"><span class="place">' + icon('pin', 15) + 'Frisco, Texas</span><span>Heritage High School</span></p>',
-    '<img class="portrait" src="./assets/manas-portrait.jpg" alt="Manas Agarwal standing by the waterfront" width="800" height="800" fetchpriority="high" decoding="async">',
+    '<img class="portrait" src="./assets/' + portrait.image + '" alt="' + escape(portrait.alt) + '" width="800" height="800" fetchpriority="high" decoding="async">',
     '<div class="hero-bio"><p>I compete in math and cryptography, do research in R, and serve as a Civil Air Patrol cadet.</p>',
     '<p class="hero-education"><strong>Collin College</strong> · ' + escape(collinEducation) + '</p></div></div></header>',
     '<section class="section" id="math-notes" aria-labelledby="home-math-title"><div class="container"><div class="section-head"><h2 id="home-math-title">Math Notes</h2>',
@@ -697,22 +733,23 @@ function home() {
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg>',
     '</button></form></dialog><script type="module" src="' + root + 'assets/artemis-launch.js?v=' + launchVersion + '"></script>',
   ].join('');
-  return document('', '', root, main, { path: '' });
+  return { title: authorName, active: '', root, body: main, description: bio };
 }
 
 function pageIntro(title, intro = '') {
   return '<header class="page-intro"><h1>' + escape(title) + '</h1>' + (intro ? '<p>' + escape(intro) + '</p>' : '') + '</header>';
 }
 
-function page(title, active, root, body, extra = '', preview) {
-  return document(title, active, root, '<main class="container inner ' + extra + '" id="content">' + body + '</main>', preview);
+function page(title, active, root, body, description, extra = '', article) {
+  return { title, active, root, description, article, body: '<main class="container inner ' + extra + '" id="content">' + body + '</main>' };
 }
 
 function mathNotesPage(root) {
   const content = pageIntro('Math Notes', 'Mike Keith, Erich Friedman and George Sicherman have credited my work on these puzzles. I used OpenAI Codex to help find constructions, write proofs and check the results.')
     + '<section id="open-source" aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Published contributions</h2></div>'
     + listMathNotes(mathNotesByDate, root, true) + '</section>';
-  return page('Math Notes', mathNotesRoute, root, content);
+  return page('Math Notes', mathNotesRoute, root, content,
+    'Manas Agarwal’s contributions to recreational math, including knight’s tours, cube dissections, digit grids and tilings, with links to published solutions.');
 }
 
 function projectPage(root) {
@@ -736,7 +773,8 @@ function projectPage(root) {
   const content = pageIntro('Projects') + timeline
     + '<section class="research-section" id="research" aria-labelledby="research-title"><h2 id="research-title">Research internships</h2>'
     + '<div class="research-details">' + researchDetails + '</div></section>';
-  return page('Projects', 'projects/', root, content, 'project-index');
+  return page('Projects', 'projects/', root, content,
+    'Explore Manas Agarwal’s aerospace and software projects, from the Meridian 26 freighter to Hullo, and his research at UW–Madison and Strathclyde.', 'project-index');
 }
 
 function showcase(items, root) {
@@ -763,19 +801,21 @@ function showcase(items, root) {
 
 function campusPage(root) {
   return page('Campus Life', campusRoute, root, pageIntro('Campus Life', 'Athletics, orchestra, and student leadership at Heritage High School.')
-    + showcase(campus, root));
+    + showcase(campus, root), 'Manas Agarwal runs cross country and track, serves as an orchestra media officer and represents Heritage High School on the Frisco ISD Student Advisory Council.');
 }
 
 function capPage(root) {
   const intro = 'I’m a Texas Wing cadet serving as Civic Committee vice chair, Bravo Flight Sergeant, and Public Affairs NCO.';
-  return page('Civil Air Patrol', capRoute, root, pageIntro('Civil Air Patrol', intro) + showcase(civilAirPatrol, root));
+  return page('Civil Air Patrol', capRoute, root, pageIntro('Civil Air Patrol', intro) + showcase(civilAirPatrol, root),
+    'Manas Agarwal’s experiences as a Texas Wing Civil Air Patrol cadet, from summer encampment to speaking at the Collin College Board of Trustees meeting.');
 }
 
 function servicePage(root) {
   const related = '<p class="links service-crosslink"><a class="text-link" id="cap-page" href="' + address(capRoute, root)
     + '">Civil Air Patrol activities</a>' + link('Frisco ISD student leadership', campusRoute + '#ssac', root) + '</p>';
   return page('Service', 'service/', root, pageIntro('Service') + showcase(service, root) + related
-    + '<script src="' + root + 'assets/service-links.js" defer></script>', 'service-index');
+    + '<script src="' + root + 'assets/service-links.js" defer></script>',
+    'Manas Agarwal founded Keep Our City Clean in Frisco, Texas. His volunteer work also includes tutoring, teaching English and coaching taekwondo.', 'service-index');
 }
 
 function honorsPage(root) {
@@ -791,7 +831,8 @@ function honorsPage(root) {
     + '<section class="featured-awards" aria-labelledby="selected-honors"><h2 id="selected-honors">Selected honors</h2>'
     + entries(highlighted, root, 'honor-rows honor-highlights') + '</section>' + feature
     + '<section class="honor-group"><h2>Other awards</h2>' + entries(otherAwards, root, 'honor-rows') + '</section>'
-    + '<section class="honor-group" id="certificates"><h2>Certificates</h2>' + entries(credentials, root, 'credential-rows', true) + '</section>');
+    + '<section class="honor-group" id="certificates"><h2>Certificates</h2>' + entries(credentials, root, 'credential-rows', true) + '</section>',
+    'Manas Agarwal’s honors include international gold medals in math and cryptography. His team’s project Hullo was a NASA Space Apps Global Nominee.');
 }
 
 const articles = [
@@ -904,12 +945,12 @@ function articlePage(article, root) {
     '<figure><a href="' + address('assets/' + view.image, root) + '" aria-label="' + escape('View full-size ' + view.alt)
     + '">' + image(view, root) + '</a><figcaption>' + escape(view.caption) + '</figcaption></figure>').join('') + '</div></section>' : '';
   const content = link('All write-ups', 'write-ups/', root, 'text-link back') + pageIntro(item.title, item.note)
+    + '<p class="byline">By <a href="' + root + '" rel="author">' + escape(authorName) + '</a></p>'
     + '<p class="article-lead">' + escape(lead) + '</p>' + visual + coverCaption
     + sections.map(([heading, ...paragraphs]) => '<section class="article-section"><h2>' + escape(heading) + '</h2>'
       + paragraphs.map(paragraph => '<p>' + escape(paragraph) + '</p>').join('') + '</section>').join('')
     + articleVideo(video, root) + galleryMarkup + '<p class="links article-links">' + links.map(([label, href]) => link(label, href, root)).join('') + '</p>';
-  const preview = item === rocketryWriteup ? { path: item.url, description: item.summary } : undefined;
-  return page(item.title, 'write-ups/', root, content, 'article', preview);
+  return page(item.title, 'write-ups/', root, content, item.summary ?? item.note, 'article', article);
 }
 
 function resume(root) {
@@ -929,14 +970,16 @@ function resume(root) {
     + sections.map(([title, items]) => '<section class="resume-section"><h2>' + escape(title) + '</h2><ul class="resume-items">'
       + items.map(item => '<li>' + escape(item) + '</li>').join('') + '</ul></section>').join('')
     + '<button class="cv-button print-button" type="button" id="print-resume">Print or save PDF</button><script src="' + root + 'assets/print.js" defer></script>';
-  return page('CV', '', root, content, 'article resume');
+  return page('CV', '', root, content,
+    'Manas Agarwal’s CV covers his education at Heritage High School and Collin College, research internships, engineering projects, honors and community service.', 'article resume');
 }
 
 const pages = {
   '': home(),
   'projects': projectPage('../'),
   'math-notes': mathNotesPage('../'),
-  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true)),
+  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true),
+    'Read Manas Agarwal’s accounts of designing a rocket, modeling blood cell counts in R, building apps with classmates and working with NASA mission data.'),
   'campus-life': campusPage('../'),
   'civil-air-patrol': capPage('../'),
   'service': servicePage('../'),
@@ -949,11 +992,24 @@ for (const article of articles) {
   pages[route] = articlePage(article, '../../');
 }
 
-for (const [folder, html] of Object.entries(pages)) {
+// The output folders, canonical links and sitemap all use the same routes.
+const urls = [];
+for (const [folder, data] of Object.entries(pages)) {
+  const url = new URL(folder ? folder + '/' : '', siteUrl).href;
+  urls.push(url);
   const destination = join('docs', folder);
   await mkdir(destination, { recursive: true });
-  await writeFile(join(destination, 'index.html'), html);
+  await writeFile(join(destination, 'index.html'), document(url, data));
 }
+
+await writeFile('docs/sitemap.xml', [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...urls.map(url => '  <url><loc>' + escape(url) + '</loc></url>'),
+  '</urlset>',
+  '',
+].join('\n'));
+await writeFile('docs/robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + siteUrl + 'sitemap.xml\n');
 
 await writeFile('docs/assets/mark.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect x="0.5" y="0.5" width="35" height="35" rx="5" fill="#1d1b18"/><text x="18" y="23" fill="#f2efe8" font-family="system-ui,sans-serif" font-size="15" font-weight="650" text-anchor="middle">MA</text></svg>');
 await writeFile('docs/assets/print.js', "document.getElementById('print-resume').addEventListener('click', () => window.print());\n");
@@ -965,6 +1021,13 @@ await writeFile('docs/assets/service-links.js', [
   '',
 ].join('\n'));
 await writeFile('docs/assets/cards.js', [
+  "// When previewing files directly, there is no server to resolve directory links.",
+  "if (location.protocol === 'file:') {",
+  "  for (const link of document.links) {",
+  "    if (link.protocol === 'file:' && link.pathname.endsWith('/')) link.pathname += 'index.html';",
+  "  }",
+  "}",
+  "",
   "for (const card of document.querySelectorAll('[data-card]')) {",
   "  const button = card.querySelector('.card-hint');",
   "  button.hidden = false;",
