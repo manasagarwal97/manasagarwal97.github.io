@@ -1,4 +1,20 @@
 export const writeupContent = {
+  'dfw-heat-atlas': {
+    lead: 'In 2023, the summer surface temperatures I measured in established urban areas around Dallas–Fort Worth were the highest in ten years. Yet the gap between urban and rural land was the smallest, just 0.07 °C. Both averaged about 50 °C across six midday satellite passes.',
+    sections: [
+      ['Ten summers of satellite observations',
+        'I divided the region into 300-meter squares and compared each square with rural land on the same day. Landsat measures the temperature of surfaces such as fields, roofs and roads. Air temperatures can differ. Orange and yellow on the map show where surfaces averaged warmer than the rural reference over the summers of 2017 through 2026.',
+        'To follow development, I used annual land cover maps to find 3,076 squares that went from at most 20% built in 2017–2018 to at least 70% built in 2024–2025. I could then compare the same sites before and after construction.',
+      ],
+      ['The temperature gap on newly developed land',
+        'These sites averaged 1.37 °C warmer than rural land in 2017–2019 and 3.48 °C warmer in 2024–2026. The gap widened by 2.11 °C. When I used nearby, lightly developed land for comparison, it widened by 1.91 °C. In established urban areas, even the direction of change depended on which observations I included.',
+        'Rainfall, irrigation and changes in vegetation also affect surface temperature. The satellite record alone can’t tell me how much of the change construction caused.',
+      ],
+      ['Development along US 380',
+        'Select “Watch growth” in the atlas to follow a site southwest of Prosper. Each column’s height shows how much of the square is covered by hard surfaces such as pavement and roofs. The annual land maps end in 2025, so the 2026 temperature layer keeps the 2025 column heights.',
+      ],
+    ],
+  },
   orbitlab: {
     lead: 'At 400 km, the satellite in my simulation lost about 277 meters of altitude on its first day. At that rate, it would take nearly three years to reach 120 km. When I accounted for how much denser the air gets as the satellite descends, the trip took 187 days.',
     sections: [

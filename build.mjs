@@ -40,6 +40,21 @@ const mathNoteDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', tim
 const heritageRaceResults = 'https://tx.milesplit.com/meets/708454-uil-5a-district-11-2025/results/1225253/raw';
 const collaborators = 'Shiven Garisa and Sohan Bhat';
 
+const heatAtlasSite = 'https://lostden.github.io/dfw-heat-atlas/';
+const heatAtlasProject = {
+  id: 'dfw-heat-atlas',
+  title: 'DFW Heat Atlas',
+  year: 2026,
+  month: 12,
+  date: 'Dec 2026',
+  image: 'dfw-heat-atlas.jpg',
+  alt: 'Summer surface temperatures across Dallas–Fort Worth, with areas warmer than rural land in orange and yellow and lakes in blue',
+  summary: 'An interactive 3D map of urban growth and summer surface temperatures across Dallas–Fort Worth from 2017 to 2026.',
+  note: 'I used 45 Landsat images to compare newly developed areas with older neighborhoods and rural land.',
+  url: 'write-ups/dfw-heat-atlas/',
+  links: [['Open atlas', heatAtlasSite], ['Report (PDF)', heatAtlasSite + 'data/DFW_decade.pdf'], ['GitHub', github + '/dfw-heat-atlas']],
+};
+
 const orbitLabSite = 'https://lostden.github.io/orbitlab/';
 const orbitLabProject = {
   id: 'orbitlab',
@@ -195,6 +210,7 @@ const rocketryWriteup = {
 };
 
 const projects = [
+  heatAtlasProject,
   orbitLabProject,
   eolwallProject,
   meridian26Project,
@@ -862,6 +878,11 @@ function honorsPage(root) {
 
 const articles = [
   {
+    item: heatAtlasProject,
+    coverLink: ['Explore the interactive 3D map', heatAtlasSite],
+    links: [...heatAtlasProject.links, ['Sources and credits', heatAtlasSite + 'methods.html#credits']],
+  },
+  {
     item: orbitLabProject,
     coverLink: ['Follow the descent in 3D', orbitLabSite],
     links: [...orbitLabProject.links, ['Report (PDF)', orbitLabSite + 'orbitlab-report.pdf']],
@@ -1008,7 +1029,7 @@ const pages = {
   '': home(),
   'projects': projectPage('../'),
   'math-notes': mathNotesPage('../'),
-  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([orbitLabProject, eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true),
+  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([heatAtlasProject, orbitLabProject, eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true),
     'Read Manas Agarwal’s accounts of designing a rocket, modeling blood cell counts in R, building apps with classmates and working with NASA mission data.'),
   'campus-life': campusPage('../'),
   'civil-air-patrol': capPage('../'),
