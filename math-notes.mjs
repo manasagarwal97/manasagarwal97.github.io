@@ -2,6 +2,18 @@ const mathMagicPublication = '2026-12-26T19:14:35Z';
 
 export const mathNotes = [
   {
+    title: 'Which line did it cross?',
+    date: '2026-12-28T16:40:02Z',
+    url: 'https://leapsinbounds.org/contributors/lostden/',
+    summary: 'Imagine moving a ruler across a drawing of straight lines. At each crossing I write down just the smaller label. If I also mark the ties and say whether there are parallel lines, I can recover the missing partners. I worked with OpenAI Codex on the proof. Leaps in Bounds verified the resulting upper bounds for 10, 11 and 12 lines.',
+    sourceLinks: [
+      ['Ten lines', 'https://leapsinbounds.org/constants/affine-line-arrangements-10/'],
+      ['Three accepted bounds', 'https://github.com/daniel-munro/leaps-in-bounds/pull/989'],
+      ['Verification', 'https://github.com/daniel-munro/leaps-in-bounds/pull/990'],
+      ['Illustrated note and Lean proofs', 'https://github.com/lostden/recreational-math/tree/main/geometry/affine-line-sweeps'],
+    ],
+  },
+  {
     title: 'How many binary words can avoid overlapping?',
     date: '2026-12-28T16:13:08Z',
     url: 'https://leapsinbounds.org/contributors/lostden/',
