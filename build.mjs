@@ -753,7 +753,7 @@ function page(title, active, root, body, description, extra = '', article) {
 }
 
 function mathNotesPage(root) {
-  const content = pageIntro('Math Notes', 'Leaps in Bounds credits me with 76 new bounds verified in Lean. I also work on problems published by Mike Keith, Erich Friedman and George Sicherman. I used OpenAI Codex to help find constructions, write proofs and check the results.')
+  const content = pageIntro('Math Notes', 'Leaps in Bounds credits me with 100 new bounds verified in Lean. I also work on problems published by Mike Keith, Erich Friedman and George Sicherman. I used OpenAI Codex to help find constructions, write proofs and check the results.')
     + '<section id="open-source" aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Published contributions</h2>'
     + more('My ORCID record', orcid, root) + '</div>'
     + listMathNotes(mathNotesByDate, root, true) + '</section>';

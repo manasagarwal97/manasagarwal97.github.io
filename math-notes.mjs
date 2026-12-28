@@ -2,6 +2,19 @@ const mathMagicPublication = '2026-12-26T19:14:35Z';
 
 export const mathNotes = [
   {
+    title: 'How much does a perfect square matter?',
+    date: '2026-12-28T15:51:18Z',
+    url: 'https://leapsinbounds.org/contributors/lostden/',
+    summary: 'Start with a square matrix of 1s and −1s and multiply it by its transpose. The determinant of the product has to be a perfect square. I used that restriction to tighten 24 upper bounds in Leaps in Bounds, starting at order 23. I worked with OpenAI Codex on the Lean proofs and used two lemmas from Ali Uyar, whose paper reports stronger bounds.',
+    sourceLinks: [
+      ['Order 23', 'https://leapsinbounds.org/constants/hadamard-maxdet-23/'],
+      ['24 accepted bounds', 'https://github.com/daniel-munro/leaps-in-bounds/pull/983'],
+      ['Verification', 'https://github.com/daniel-munro/leaps-in-bounds/pull/985'],
+      ['Five-page note and Lean proofs', 'https://github.com/lostden/recreational-math/tree/main/matrices/block-determinants'],
+      ['Uyar’s preprint', 'https://doi.org/10.5281/zenodo.25122096'],
+    ],
+  },
+  {
     title: 'A gap in the Ehlich–Wojtas bound',
     date: '2026-12-28T11:57:33Z',
     url: 'https://leapsinbounds.org/contributors/lostden/',
