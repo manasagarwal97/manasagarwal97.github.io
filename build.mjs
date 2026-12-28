@@ -10,6 +10,8 @@ const launchVersion = createHash('sha256').update(await readFile('docs/assets/ar
 const authorName = 'Manas Agarwal';
 const linkedin = 'https://www.linkedin.com/in/magarwal97/';
 const github = 'https://github.com/lostden';
+const orcidId = '0009-0008-1841-3619';
+const orcid = 'https://orcid.org/' + orcidId;
 const mileSplit = 'https://tx.milesplit.com/athletes/15051360-manas-agarwal';
 const siteUrl = 'https://manasagarwal.me/';
 const portrait = { image: 'manas-portrait.jpg', alt: 'Manas Agarwal standing by the waterfront' };
@@ -589,6 +591,11 @@ function social(label = false) {
   return '<a class="social" href="' + linkedin + '" aria-label="Manas Agarwal on LinkedIn">' + icon('linkedin', 20) + (label ? '<span>LinkedIn</span>' : '') + '</a>';
 }
 
+function orcidLink(full = false) {
+  const label = full ? 'ORCID iD ' + orcidId : 'ORCID';
+  return '<a class="text-link" rel="me" href="' + orcid + '" aria-label="' + authorName + ' on ORCID, ' + orcidId + '">' + label + '</a>';
+}
+
 function nav(active, root) {
   const sections = [['Projects', 'projects/'], ['Write-ups', 'write-ups/'], ['Math Notes', mathNotesRoute, 'Math'], ['Campus Life', campusRoute, 'Campus'], ['Civil Air Patrol', capRoute, 'CAP'], ['Service', 'service/'], ['Honors', 'honors/']];
   const links = sections.map(([label, href, shortLabel]) => {
@@ -605,7 +612,7 @@ function nav(active, root) {
 
 function footer(root) {
   return '<footer class="footer"><div class="container"><div class="footer-row"><p>© 2026 ' + link(authorName, '', root) + '</p><div class="footer-links">'
-    + link(email, 'mailto:' + email, root) + link('CV', 'resume/', root) + link('GitHub', github, root) + social() + '</div></div>'
+    + link(email, 'mailto:' + email, root) + link('CV', 'resume/', root) + link('GitHub', github, root) + orcidLink() + social() + '</div></div>'
     + '<p class="footer-credit">Design inspired by ' + link('Sohan Bhat', 'https://sohanbhat.me/', root) + '</p></div></footer>';
 }
 
@@ -620,7 +627,7 @@ function structuredData(url, title, description, article, imageUrl) {
         '@type': 'ProfilePage', url, name: authorName, description, isPartOf: { '@id': site['@id'] },
         mainEntity: {
           ...author, description, image: new URL('assets/' + portrait.image, siteUrl).href,
-          sameAs: [linkedin, github, mileSplit],
+          sameAs: [linkedin, github, orcid, mileSplit],
         },
       },
     ] };
@@ -702,7 +709,7 @@ function home() {
     '<p class="hero-honor"><a class="honor-link" href="' + address('honors/#nasa', root) + '">',
     awardTag(root), '<span>NASA Space Apps 2026</span></a></p>',
     '<ul class="hero-awards" aria-label="More honors">' + awardBadges + '</ul><div class="links">',
-    social(true), '<span class="cv-spot">', link('CV', 'resume/', root, 'cv-button'),
+    social(true), orcidLink(), '<span class="cv-spot">', link('CV', 'resume/', root, 'cv-button'),
     sketchedArrow('cv-arrow', 58, 38, 'M57 1V17Q57 31 43 31H2M8 25 2 31l6 6'), '</span>',
     '</div><p class="hero-email">' + link(email, 'mailto:' + email, root) + '</p>',
     '</div><p class="hero-facts"><span class="place">' + icon('pin', 15) + 'Frisco, Texas</span><span>Heritage High School</span></p>',
@@ -747,7 +754,8 @@ function page(title, active, root, body, description, extra = '', article) {
 
 function mathNotesPage(root) {
   const content = pageIntro('Math Notes', 'Mike Keith, Erich Friedman and George Sicherman have credited my work on these puzzles. I used OpenAI Codex to help find constructions, write proofs and check the results.')
-    + '<section id="open-source" aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Published contributions</h2></div>'
+    + '<section id="open-source" aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Published contributions</h2>'
+    + more('My ORCID record', orcid, root) + '</div>'
     + listMathNotes(mathNotesByDate, root, true) + '</section>';
   return page('Math Notes', mathNotesRoute, root, content,
     'Manas Agarwal’s contributions to recreational math, including knight’s tours, cube dissections, digit grids and tilings, with links to published solutions.');
@@ -967,7 +975,7 @@ function resume(root) {
     ]],
   ];
   const content = pageIntro('Manas Agarwal', 'Frisco, Texas') + '<p class="links">'
-    + link(email, 'mailto:' + email, root) + link('LinkedIn', linkedin, root) + '</p>'
+    + link(email, 'mailto:' + email, root) + link('LinkedIn', linkedin, root) + orcidLink(true) + '</p>'
     + sections.map(([title, items]) => '<section class="resume-section"><h2>' + escape(title) + '</h2><ul class="resume-items">'
       + items.map(item => '<li>' + escape(item) + '</li>').join('') + '</ul></section>').join('')
     + '<button class="cv-button print-button" type="button" id="print-resume">Print or save PDF</button><script src="' + root + 'assets/print.js" defer></script>';
