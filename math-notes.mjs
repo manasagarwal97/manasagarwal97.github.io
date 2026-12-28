@@ -2,6 +2,18 @@ const mathMagicPublication = '2026-12-26T19:14:35Z';
 
 export const mathNotes = [
   {
+    title: 'A gap in the Ehlich–Wojtas bound',
+    date: '2026-12-28T11:57:33Z',
+    url: 'https://leapsinbounds.org/contributors/lostden/',
+    summary: 'For a 106 by 106 matrix of 1s and −1s, the usual bound on the absolute determinant is 210 × 104⁵². I got the 210 down to √44096, about 209.990476. I used OpenAI Codex to prove a formula that works for a whole class of even orders. Leaps in Bounds verified six examples in Lean.',
+    sourceLinks: [
+      ['Order 106', 'https://leapsinbounds.org/constants/hadamard-maxdet-106/'],
+      ['Six accepted bounds', 'https://github.com/daniel-munro/leaps-in-bounds/pull/978'],
+      ['Verification', 'https://github.com/daniel-munro/leaps-in-bounds/pull/979'],
+      ['Four-page note and Lean proofs', 'https://github.com/lostden/recreational-math/tree/main/matrices/even-determinants'],
+    ],
+  },
+  {
     title: 'How large can the determinant of a sign matrix be?',
     date: '2026-12-28T10:37:16Z',
     url: 'https://leapsinbounds.org/contributors/lostden/',
