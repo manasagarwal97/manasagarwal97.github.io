@@ -758,7 +758,7 @@ function mathNotesPage(root) {
     + more('My ORCID record', orcid, root) + '</div>'
     + listMathNotes(mathNotesByDate, root, true) + '</section>';
   return page('Math Notes', mathNotesRoute, root, content,
-    'Manas Agarwal’s contributions to covering designs, knight’s tours, cube dissections, digit grids and tilings, with links to the proofs and published results.');
+    'Manas Agarwal’s contributions to the Heilbronn triangle problem, covering designs, knight’s tours, cube dissections, digit grids and tilings, with links to the proofs and published results.');
 }
 
 function projectPage(root) {

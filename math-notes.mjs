@@ -2,6 +2,19 @@ const mathMagicPublication = '2026-12-26T19:14:35Z';
 
 export const mathNotes = [
   {
+    title: 'How large can the smallest triangle be?',
+    date: '2026-12-28T09:26:04Z',
+    url: 'https://leapsinbounds.org/contributors/lostden/',
+    summary: 'Place nine points in a triangle. Three of them must form a triangle covering at most 697/7241 of its area. I used OpenAI Codex to improve 55 upper bounds for the Heilbronn triangle problem. Leaps in Bounds checked the proofs in Lean and now credits me with 58 new bounds in all.',
+    sourceLinks: [
+      ['Nine points', 'https://leapsinbounds.org/constants/heilbronn-triangle-9/'],
+      ['28 triangle bounds', 'https://leapsinbounds.org/families/heilbronn-triangle/'],
+      ['27 square bounds', 'https://leapsinbounds.org/families/heilbronn-square/'],
+      ['Accepted proofs', 'https://github.com/daniel-munro/leaps-in-bounds/pull/973'],
+      ['Three-page note and Lean code', 'https://github.com/lostden/recreational-math/tree/main/geometry/heilbronn'],
+    ],
+  },
+  {
     title: 'Why 39 blocks cannot cover every triple of 14 points',
     date: '2026-12-28T08:10:51Z',
     url: 'https://leapsinbounds.org/contributors/lostden/',
