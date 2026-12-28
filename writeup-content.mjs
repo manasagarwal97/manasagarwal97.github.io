@@ -1,4 +1,20 @@
 export const writeupContent = {
+  orbitlab: {
+    lead: 'At 400 km, the satellite in my simulation lost about 277 meters of altitude on its first day. At that rate, it would take nearly three years to reach 120 km. When I accounted for how much denser the air gets as the satellite descends, the trip took 187 days.',
+    sections: [
+      ['The first 50 km',
+        'I built OrbitLab to follow a 100 kg satellite without propulsion. I treated the orbit as a series of circles and used the U.S. Standard Atmosphere to estimate the drag at each altitude. I calculated the time it would take to cross each half-kilometer layer, then added those times together.',
+        'The satellite spent 119 days getting from 400 to 350 km. It covered the last 80 km in about 23.5 hours. In the 3D view, you can scroll through the descent and watch the clock as the satellite approaches Earth.',
+      ],
+      ['Changing one input at a time',
+        'I ran 46 simulations to see how starting altitude, exposed area, and air density affected the result. Doubling the area facing the airflow from 1 to 2 square meters cut the lifetime to 93.5 days. I got the same result by keeping the original satellite and doubling the air density at every altitude. Both changes double the drag force at a given speed.',
+      ],
+      ['Checking the circular orbit assumption',
+        'I also tracked the satellite’s position and velocity directly with a fourth-order Runge-Kutta method. From 400 km, the two methods reached 120 km just 14 minutes apart. Their estimates of the final descent speed differed by nearly a factor of two.',
+        'Both calculations use the same fixed atmosphere. Solar activity can change the density a real satellite encounters, so I wouldn’t use the result to forecast a reentry date. The calculations stop at 120 km. The breakup sequence that follows illustrates one possible outcome.',
+      ],
+    ],
+  },
   eolwall: {
     lead: 'A school district can have several years of firewall purchase records. The decision its IT team has to make today depends on which model is still in use, when vendor support ends, and what a replacement would cost. We built EOLwall to bring those questions into one workflow.',
     sections: [

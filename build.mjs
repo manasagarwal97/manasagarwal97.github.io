@@ -40,6 +40,21 @@ const mathNoteDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', tim
 const heritageRaceResults = 'https://tx.milesplit.com/meets/708454-uil-5a-district-11-2025/results/1225253/raw';
 const collaborators = 'Shiven Garisa and Sohan Bhat';
 
+const orbitLabSite = 'https://lostden.github.io/orbitlab/';
+const orbitLabProject = {
+  id: 'orbitlab',
+  title: 'OrbitLab',
+  year: 2026,
+  month: 12,
+  date: 'Dec 2026',
+  image: 'orbitlab-preview.jpg',
+  alt: 'OrbitLab’s 3D view of a satellite 400 km above Earth at sunrise',
+  summary: 'A 3D simulator for testing how starting altitude, exposed area, and air density affect a satellite’s time in orbit.',
+  note: 'Modeling a satellite’s descent from 400 km to 120 km under atmospheric drag.',
+  url: 'write-ups/orbitlab/',
+  links: [['Simulator', orbitLabSite + '#simulator'], ['GitHub', github + '/orbitlab']],
+};
+
 const eolwallSite = 'https://eolwall.netlify.app/';
 const eolwallDemo = {
   id: 'eolwall-demo',
@@ -180,6 +195,7 @@ const rocketryWriteup = {
 };
 
 const projects = [
+  orbitLabProject,
   eolwallProject,
   meridian26Project,
   clearPathProject,
@@ -846,6 +862,11 @@ function honorsPage(root) {
 
 const articles = [
   {
+    item: orbitLabProject,
+    coverLink: ['Follow the descent in 3D', orbitLabSite],
+    links: [...orbitLabProject.links, ['Report (PDF)', orbitLabSite + 'orbitlab-report.pdf']],
+  },
+  {
     item: eolwallProject,
     video: eolwallDemo,
     links: [['Open EOLwall', eolwallSite]],
@@ -987,7 +1008,7 @@ const pages = {
   '': home(),
   'projects': projectPage('../'),
   'math-notes': mathNotesPage('../'),
-  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true),
+  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([orbitLabProject, eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true),
     'Read Manas Agarwal’s accounts of designing a rocket, modeling blood cell counts in R, building apps with classmates and working with NASA mission data.'),
   'campus-life': campusPage('../'),
   'civil-air-patrol': capPage('../'),
