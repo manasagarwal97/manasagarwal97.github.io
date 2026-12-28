@@ -753,12 +753,12 @@ function page(title, active, root, body, description, extra = '', article) {
 }
 
 function mathNotesPage(root) {
-  const content = pageIntro('Math Notes', 'Mike Keith, Erich Friedman and George Sicherman have credited my work on these puzzles. I used OpenAI Codex to help find constructions, write proofs and check the results.')
+  const content = pageIntro('Math Notes', 'These are my contributions to Leaps in Bounds and to problems published by Mike Keith, Erich Friedman and George Sicherman. I used OpenAI Codex to help find constructions, write proofs and check the results.')
     + '<section id="open-source" aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Published contributions</h2>'
     + more('My ORCID record', orcid, root) + '</div>'
     + listMathNotes(mathNotesByDate, root, true) + '</section>';
   return page('Math Notes', mathNotesRoute, root, content,
-    'Manas Agarwal’s contributions to recreational math, including knight’s tours, cube dissections, digit grids and tilings, with links to published solutions.');
+    'Manas Agarwal’s contributions to covering designs, knight’s tours, cube dissections, digit grids and tilings, with links to the proofs and published results.');
 }
 
 function projectPage(root) {

@@ -2,6 +2,19 @@ const mathMagicPublication = '2026-12-26T19:14:35Z';
 
 export const mathNotes = [
   {
+    title: 'Why 39 blocks cannot cover every triple of 14 points',
+    date: '2026-12-28T08:10:51Z',
+    url: 'https://leapsinbounds.org/contributors/lostden/',
+    summary: 'How many five-point sets do you need to cover every triple of 14 points? I used OpenAI Codex to find a counting argument that rules out 39. Leaps in Bounds accepted the Lean proofs of this lower bound of 40 and two more, 100 and 229.',
+    sourceLinks: [
+      ['Accepted proofs', 'https://github.com/daniel-munro/leaps-in-bounds/pull/971'],
+      ['C(14,5,3) ≥ 40', 'https://leapsinbounds.org/constants/covering-design-14-5-3/'],
+      ['C(15,6,4) ≥ 100', 'https://leapsinbounds.org/constants/covering-design-15-6-4/'],
+      ['C(16,7,5) ≥ 229', 'https://leapsinbounds.org/constants/covering-design-16-7-5/'],
+      ['Two-page proof and Lean code', 'https://github.com/lostden/recreational-math/tree/main/designs/covering-plane'],
+    ],
+  },
+  {
     title: 'Two minimum rectangles with isolated pentominoes',
     date: '2026-12-27T18:00:03Z',
     url: 'https://sicherman.net/n5rectpairsep/index.html',
