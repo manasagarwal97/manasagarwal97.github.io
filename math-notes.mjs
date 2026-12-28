@@ -2,6 +2,19 @@ const mathMagicPublication = '2026-12-26T19:14:35Z';
 
 export const mathNotes = [
   {
+    title: 'How many binary words can avoid overlapping?',
+    date: '2026-12-28T16:13:08Z',
+    url: 'https://leapsinbounds.org/contributors/lostden/',
+    summary: 'Take a set of 35-bit words. No shorter beginning of any word can match the end of any word in the set, including itself. How big can the set be? I worked with OpenAI Codex on a proof that brought the upper bound down from 306,044,776 to 291,408,279. The same idea works at five other lengths.',
+    sourceLinks: [
+      ['Length 35', 'https://leapsinbounds.org/constants/binary-nonoverlapping-code-35/'],
+      ['Six accepted bounds', 'https://github.com/daniel-munro/leaps-in-bounds/pull/984'],
+      ['Verification', 'https://github.com/daniel-munro/leaps-in-bounds/pull/987'],
+      ['Four-page note and Lean proofs', 'https://github.com/lostden/recreational-math/tree/main/words/non-overlap'],
+      ['Blackburn’s argument', 'https://arxiv.org/abs/2611.21913v1'],
+    ],
+  },
+  {
     title: 'How much does a perfect square matter?',
     date: '2026-12-28T15:51:18Z',
     url: 'https://leapsinbounds.org/contributors/lostden/',
