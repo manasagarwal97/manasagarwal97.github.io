@@ -2,10 +2,23 @@ const mathMagicPublication = '2026-12-26T19:14:35Z';
 
 export const mathNotes = [
   {
+    title: 'How large can the determinant of a sign matrix be?',
+    date: '2026-12-28T10:37:16Z',
+    url: 'https://leapsinbounds.org/contributors/lostden/',
+    summary: 'Fill a 65 by 65 matrix with 1s and −1s. By comparing the rows and columns together, I got an upper bound on the absolute determinant about 0.58% below the previous one. The same argument works for 11 other sizes. I used OpenAI Codex to develop the argument and write the Lean proofs.',
+    sourceLinks: [
+      ['Order 65', 'https://leapsinbounds.org/constants/hadamard-maxdet-65/'],
+      ['Maximal determinants', 'https://leapsinbounds.org/families/hadamard-maxdet/'],
+      ['12 accepted proofs', 'https://github.com/daniel-munro/leaps-in-bounds/pull/975'],
+      ['Verification', 'https://github.com/daniel-munro/leaps-in-bounds/pull/976'],
+      ['Three-page note and exact bounds', 'https://github.com/lostden/recreational-math/tree/main/matrices/determinant-bounds'],
+    ],
+  },
+  {
     title: 'How large can the smallest triangle be?',
     date: '2026-12-28T09:26:04Z',
     url: 'https://leapsinbounds.org/contributors/lostden/',
-    summary: 'Place nine points in a triangle. Three of them must form a triangle covering at most 697/7241 of its area. I used OpenAI Codex to improve 55 upper bounds for the Heilbronn triangle problem. Leaps in Bounds checked the proofs in Lean and now credits me with 58 new bounds in all.',
+    summary: 'Place nine points in a triangle. Three of them must form a triangle covering at most 697/7241 of its area. I used OpenAI Codex to improve 55 upper bounds for the Heilbronn triangle problem, 28 for a triangle and 27 for a square.',
     sourceLinks: [
       ['Nine points', 'https://leapsinbounds.org/constants/heilbronn-triangle-9/'],
       ['28 triangle bounds', 'https://leapsinbounds.org/families/heilbronn-triangle/'],
