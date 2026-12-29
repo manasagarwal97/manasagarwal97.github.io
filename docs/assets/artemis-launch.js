@@ -2,6 +2,11 @@ import { duration, phases, sample } from './flight/timeline.js';
 
 const trigger = document.getElementById('artemis-launch-trigger');
 const dialog = document.getElementById('artemis-launch');
+// A plain heading stays visible in file previews and browsers without dialog support.
+if (typeof dialog.showModal === 'function') {
+  document.getElementById('aerospace-heading').hidden = true;
+  trigger.hidden = false;
+}
 const controls = dialog.querySelector('.launch-controls');
 const scrubber = controls.querySelector('input');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.150 line:5%
+Sohan: Hey there. This is our submission for the 2026–27 Presidential SI Challenge.
+
+00:00:04.150 --> 00:00:05.250 line:5%
+I’m Sohan.
+
+00:00:05.250 --> 00:00:06.750 line:5%
+Manas: My name is Manas.
+
+00:00:06.750 --> 00:00:07.800 line:5%
+Shiven: My name is Shiven.
+
+00:00:07.800 --> 00:00:08.850 line:5%
+Kaushal: My name is Kaushal.
+
+00:00:08.850 --> 00:00:11.700 line:5%
+Sohan: And today we’ll be discussing our solution, EOLwall.
+
+00:00:11.700 --> 00:00:13.200 line:5%
+But first, let’s backtrack.
+
+00:00:13.200 --> 00:00:16.400 line:5%
+Currently, state and local officials report that school cyberattacks
+
+00:00:16.400 --> 00:00:19.850 line:5%
+cost schools three days to three weeks of learning.
+
+00:00:19.850 --> 00:00:21.800 line:5%
+Sohan: A firewall guards a school network.
+
+00:00:21.800 --> 00:00:23.900 line:5%
+But once a vendor ends their support,
+
+00:00:23.900 --> 00:00:26.100 line:5%
+no new security patches arrive.
+
+00:00:26.100 --> 00:00:29.800 line:5%
+Normally, federal agencies must remove unsupported firewalls
+
+00:00:29.800 --> 00:00:32.800 line:5%
+under the CISA Directive 26-02.
+
+00:00:32.800 --> 00:00:35.150 line:5%
+But schools have no such specific rule,
+
+00:00:35.150 --> 00:00:39.500 line:5%
+and we found no public count of districts still running unsupported firewalls.
+
+00:00:39.500 --> 00:00:44.750 line:5%
+So we built End of Life Firewall Support Status, or EOLwall for short.
+
+00:00:44.750 --> 00:00:48.150 line:5%
+Manas: Using E-rate, the federal program that funds school firewalls,
+
+00:00:48.150 --> 00:00:53.200 line:5%
+we pulled ten years of public purchase records, 2017 through 2026,
+
+00:00:53.200 --> 00:00:57.000 line:5%
+and matched each model to vendor end-of-support notices.
+
+00:00:57.000 --> 00:01:00.800 line:5%
+Of 6,247 districts with a named model,
+
+00:01:00.800 --> 00:01:04.550 line:5%
+640 last filed for an unsupported firewall,
+
+00:01:04.550 --> 00:01:09.150 line:5%
+and 203 more lose support within one year.
+
+00:01:09.150 --> 00:01:13.950 line:5%
+Each district is counted once from its most recent named filing.
+
+00:01:13.950 --> 00:01:16.100 line:5%
+Shiven: Publishing lists of vulnerable schools will help attackers,
+
+00:01:16.100 --> 00:01:19.100 line:5%
+so EOLwall never links districts to firewall models.
+
+00:01:19.100 --> 00:01:21.350 line:5%
+We rely strictly on public purchase records,
+
+00:01:21.350 --> 00:01:24.150 line:5%
+no network scanning, and no contact emails.
+
+00:01:24.150 --> 00:01:27.400 line:5%
+Our safety guide also covers keeping phones and emergency alerts
+
+00:01:27.400 --> 00:01:30.200 line:5%
+online during swaps and raising issues privately.
+
+00:01:30.200 --> 00:01:34.050 line:5%
+Shiven: Best of all, 620 out of the 640 flagged districts
+
+00:01:34.050 --> 00:01:38.000 line:5%
+still hold E-rate budget, which is roughly $271 million
+
+00:01:38.000 --> 00:01:42.200 line:5%
+before discount, and the worksheet estimates each district’s share.
+
+00:01:42.200 --> 00:01:45.850 line:5%
+Sohan: Now, school filings are full of typos and part numbers.
+
+00:01:45.850 --> 00:01:49.650 line:5%
+So simple rules only caught about 92% of the firewalls in our test set.
+
+00:01:49.650 --> 00:01:52.400 line:5%
+Our model read what the rules did not catch,
+
+00:01:52.400 --> 00:01:56.500 line:5%
+reaching about 99% accuracy and adding roughly 350 districts,
+
+00:01:56.500 --> 00:01:58.650 line:5%
+while leaving unclear entries blank
+
+00:01:58.650 --> 00:02:01.450 line:5%
+so no school loses funding because of the waste of money.
+
+00:02:01.450 --> 00:02:04.600 line:5%
+When a test flagged a network card as a full firewall,
+
+00:02:04.600 --> 00:02:08.550 line:5%
+we added a part number check and reran everything again, just to be safe.
+
+00:02:08.550 --> 00:02:14.000 line:5%
+Sohan: In this live lookup, searching a district pulls up a filing year and remaining budget.
+
+00:02:14.000 --> 00:02:16.700 line:5%
+Entering a firewall model shows its support end date
+
+00:02:16.700 --> 00:02:20.700 line:5%
+and every known exploited CISA flaw in its software family.
+
+00:02:20.700 --> 00:02:25.500 line:5%
+Once IT confirms the device, EOLwall generates a model-written memo,
+
+00:02:25.500 --> 00:02:27.700 line:5%
+complete with analysis and funding steps,
+
+00:02:27.700 --> 00:02:33.000 line:5%
+with every citation, date and flaw number verified to its public records.
+
+00:02:33.000 --> 00:02:38.550 line:5%
+Kaushal: We divided work across data, model testing, ransomware research, and school outreach.
+
+00:02:38.550 --> 00:02:42.150 line:5%
+We keep every error we find visible on our site.
+
+00:02:42.150 --> 00:02:45.000 line:5%
+An early build displayed district firewall models.
+
+00:02:45.000 --> 00:02:48.050 line:5%
+We removed it once we saw the security risk.
+
+00:02:48.050 --> 00:02:51.200 line:5%
+Three IT teams reviewed EOLwall positively,
+
+00:02:51.200 --> 00:02:56.500 line:5%
+and next time, we’ll see how fast school staff can verify a date and estimate cost.
+
+00:02:56.500 --> 00:03:00.650 line:5%
+We found no other tool linking E-rate filings to support dates.
+
+00:03:00.650 --> 00:03:05.250 line:5%
+Explore every source at eolwall.netlify.app.

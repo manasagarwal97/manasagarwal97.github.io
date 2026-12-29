@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 286" role="img" aria-labelledby="heading explanation">
+  <title id="heading">Moving one edge in an eight-vertex book</title>
+  <desc id="explanation">The bottom vertex connects to the two ends of the central edge in the book. In the second graph it connects to the left end and the tip of the triangle above it. The optimal score drops from 15 to 14.</desc>
+  <rect width="704" height="286" fill="#f5faff"/>
+  <path stroke="#c9ddeb" d="M352 28v230"/>
+  <defs>
+    <g id="common">
+      <path d="M44 118 176 26 308 118 176 56 44 118 176 86 308 118H44L176 150 308 118 176 180 44 118" stroke="#526c88" stroke-width="2" fill="none"/>
+      <g fill="#243b58" stroke="#f5faff" stroke-width="2">
+        <circle cx="44" cy="118" r="8"/>
+        <circle cx="308" cy="118" r="8"/>
+        <circle cx="176" cy="26" r="8"/>
+        <circle cx="176" cy="56" r="8"/>
+        <circle cx="176" cy="86" r="8"/>
+        <circle cx="176" cy="150" r="8"/>
+        <circle cx="176" cy="180" r="8"/>
+      </g>
+    </g>
+  </defs>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#1d3456" font-weight="600" font-size="20">
+    <g>
+      <path d="M44 118 176 212" stroke="#526c88" stroke-width="2"/>
+      <path d="M176 212 308 118" stroke="#2b55ad" stroke-width="5"/>
+      <use href="#common"/>
+      <circle cx="176" cy="212" r="9" fill="#2b55ad"/>
+      <text x="176" y="258">Book · 15 points</text>
+    </g>
+    <g transform="translate(352)">
+      <path d="M44 118 88 212" stroke="#526c88" stroke-width="2"/>
+      <path d="M88 212 176 180" stroke="#2b55ad" stroke-width="5"/>
+      <use href="#common"/>
+      <circle cx="88" cy="212" r="9" fill="#2b55ad"/>
+      <text x="176" y="258">One edge moved · 14 points</text>
+    </g>
+  </g>
+</svg>

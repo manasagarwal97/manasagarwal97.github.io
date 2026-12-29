@@ -3,9 +3,17 @@ import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { mathNotes } from './math-notes.mjs';
 import { writeupContent } from './writeup-content.mjs';
+import { clearPathTranscript, eolwallTranscript } from './demo-transcripts.mjs';
 
-const stylesheetVersion = createHash('sha256').update(await readFile('docs/assets/site.css')).digest('hex').slice(0, 10);
-const launchVersion = createHash('sha256').update(await readFile('docs/assets/artemis-launch.js')).digest('hex').slice(0, 10);
+async function version(file) {
+  const content = await readFile(join('docs/assets', file), 'utf8');
+  return createHash('sha256').update(content.replaceAll('\r\n', '\n')).digest('hex').slice(0, 10);
+}
+const stylesheetVersion = await version('site.css');
+const launchVersion = await version('artemis-launch.js');
+const printVersion = await version('print.js');
+const noteSearchVersion = await version('note-search.js');
+const transcriptVersion = await version('transcript.js');
 
 const authorName = 'Manas Agarwal';
 const linkedin = 'https://www.linkedin.com/in/magarwal97/';
@@ -35,6 +43,10 @@ const capRoute = 'civil-air-patrol/';
 const campusRoute = 'campus-life/';
 const researchRoute = 'projects/#research';
 const mathNotesRoute = 'math-notes/';
+const recreationalMath = github + '/recreational-math';
+const leaps = 'https://leapsinbounds.org/contributors/lostden/';
+const newBounds = 167;
+const coloringStudyCount = writeupContent['slow-coloring'].papers.length;
 const mathNotesByDate = [...mathNotes].sort((a, b) => b.date.localeCompare(a.date));
 const mathNoteDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 const heritageRaceResults = 'https://tx.milesplit.com/meets/708454-uil-5a-district-11-2025/results/1225253/raw';
@@ -43,6 +55,7 @@ const collaborators = 'Shiven Garisa and Sohan Bhat';
 const tenPinsSite = 'https://lostden.github.io/ten-pins/';
 const tenPinsProject = {
   id: 'ten-pins',
+  cv: 'Built a satellite mapping puzzle and tested ten-site predictions on 18 summer days.',
   title: 'Ten Pins',
   year: 2026,
   month: 12,
@@ -59,6 +72,7 @@ const tenPinsProject = {
 const heatAtlasSite = 'https://lostden.github.io/dfw-heat-atlas/';
 const heatAtlasProject = {
   id: 'dfw-heat-atlas',
+  cv: 'Mapped ten summers of surface temperatures across Dallas–Fort Worth using 45 Landsat images.',
   title: 'DFW Heat Atlas',
   year: 2026,
   month: 12,
@@ -74,6 +88,7 @@ const heatAtlasProject = {
 const orbitLabSite = 'https://lostden.github.io/orbitlab/';
 const orbitLabProject = {
   id: 'orbitlab',
+  cv: 'Built a 3D orbital decay simulator and compared two methods of estimating time in orbit.',
   title: 'OrbitLab',
   year: 2026,
   month: 12,
@@ -83,7 +98,7 @@ const orbitLabProject = {
   summary: 'A 3D simulator for testing how starting altitude, exposed area, and air density affect a satellite’s time in orbit.',
   note: 'Modeling a satellite’s descent from 400 km to 120 km under atmospheric drag.',
   url: 'write-ups/orbitlab/',
-  links: [['Simulator', orbitLabSite + '#simulator'], ['GitHub', github + '/orbitlab']],
+  links: [['Simulator', orbitLabSite + '#simulator'], ['Report (PDF)', orbitLabSite + 'orbitlab-report.pdf'], ['GitHub', github + '/orbitlab']],
 };
 
 const eolwallSite = 'https://eolwall.netlify.app/';
@@ -91,12 +106,15 @@ const eolwallDemo = {
   id: 'eolwall-demo',
   title: 'EOLwall demo',
   src: 'assets/eolwall-demo.mp4',
+  transcript: eolwallTranscript,
+  speechEnd: 185.25,
   poster: 'assets/eolwall-preview.webp',
   width: 1280,
   height: 720,
 };
 const eolwallProject = {
   id: 'eolwall',
+  cv: 'Analyzed ten years of E-rate filings for a school firewall planning tool with a four-person team.',
   title: 'EOLwall',
   year: 2026,
   month: 12,
@@ -104,8 +122,9 @@ const eolwallProject = {
   image: 'eolwall-preview.webp',
   alt: 'EOLwall title card with the project name beside an animated wall of white blocks',
   summary: 'A tool that helps school districts check firewall support, compare replacements, and estimate costs with E-rate funding.',
-  note: 'Firewall lifecycle and replacement planning for school districts.',
+  note: 'How we counted school districts across ten years of firewall purchase records for the Presidential SI Challenge.',
   collaborators: 'Sohan Bhat, Kaushal Reddy Duddugunta, and Shiven Garisa',
+  submission: 'Built for the 2026–27 Presidential SI Challenge',
   url: 'write-ups/eolwall/',
   links: [['Open EOLwall', eolwallSite], ['Watch demo', 'write-ups/eolwall/#' + eolwallDemo.id]],
 };
@@ -115,12 +134,15 @@ const clearPathDemo = {
   id: 'clearpath-demo',
   title: 'ClearPath demo',
   src: 'assets/clearpath-demo.mp4',
+  transcript: clearPathTranscript,
+  speechEnd: 148.9,
   poster: 'assets/clearpath-preview.png',
   width: 832,
   height: 464,
 };
 const clearPathProject = {
   id: 'clearpath',
+  cv: 'Co-designed a React Native weather alert and preparedness app with Shiven Garisa for the Congressional App Challenge.',
   title: 'ClearPath',
   year: 2026,
   month: 10,
@@ -137,6 +159,7 @@ const clearPathProject = {
 
 const meridian26Project = {
   id: 'meridian-26',
+  cv: 'Modeled a 26-container freighter in OpenVSP and simulated its performance for NASA Dream With Us.',
   title: 'Meridian 26',
   year: 2026,
   month: 12,
@@ -156,6 +179,7 @@ const meridian26Project = {
 
 const hulloProject = {
   id: 'hullo',
+  cv: 'Co-built interactive NASA mission lessons with ' + collaborators + '. NASA Space Apps Global Nominee.',
   title: 'Hullo',
   year: 2026,
   month: 11,
@@ -166,11 +190,12 @@ const hulloProject = {
   award: 'Global Nominee',
   collaborators,
   url: 'write-ups/hullo/',
-  links: [['Live site', hullo], ['Write-up', 'write-ups/hullo/']],
+  links: [['Live site', hullo], ['Mission data', hullo + 'sources/'], ['Worksheets', hullo + 'classroom/']],
 };
 
 const shadyProject = {
   id: 'shady',
+  cv: 'Modeled campus shade with ' + collaborators + ' for Samsung Solve for Tomorrow.',
   title: 'Shady',
   year: 2026,
   month: 12,
@@ -180,7 +205,7 @@ const shadyProject = {
   collaborators,
   submission: 'Submitted to Samsung Solve for Tomorrow',
   url: 'write-ups/shady/',
-  links: [['Open Shady', shady], ['Samsung Solve for Tomorrow', solveForTomorrow]],
+  links: [['Open Shady', shady], ['Case study', shadyCaseStudy], ['Samsung Solve for Tomorrow', solveForTomorrow]],
 };
 
 const shadyWriteup = {
@@ -192,6 +217,7 @@ const shadyWriteup = {
 
 const foreignEngagement = {
   id: 'foreign-engagement',
+  cv: 'Developed a composite index for ten fiscal year 2024 cases. Working paper on SSRN, submitted to The Hinksey Review.',
   title: 'U.S. Foreign Engagement',
   year: 2025,
   image: await findAsset('foreign-engagement', ['webp', 'jpg', 'png']),
@@ -201,11 +227,12 @@ const foreignEngagement = {
   note: 'Working paper · 2026',
   submission: 'Submitted to The Hinksey Review',
   url: 'write-ups/foreign-engagement/',
-  links: [['Working paper', ssrn], ['Write-up', 'write-ups/foreign-engagement/']],
+  links: [['Working paper on SSRN', ssrn]],
 };
 
 const rocketryProject = {
   id: 'heritage-hydrazines',
+  cv: 'Practiced launching a trainer and worked on the Heritage Hydrazines rocket design for the 2027 competition.',
   title: 'American Rocketry Challenge',
   year: 2026,
   month: 12,
@@ -213,7 +240,7 @@ const rocketryProject = {
   alt: 'Exterior rendering of the Heritage Hydrazines Mock 1 model rocket',
   summary: 'Model rocketry with Heritage Hydrazines for the 2027 challenge.',
   url: 'write-ups/heritage-hydrazines/',
-  links: [],
+  links: [['Design sheet (PDF)', 'assets/hydrazines-mock-1.pdf'], ['Practice launch on LinkedIn', rocketryLaunchPost]],
 };
 
 const rocketryWriteup = {
@@ -270,7 +297,7 @@ const campus = [
     title: 'Orchestra',
     note: 'Heritage High School Orchestra · Media Officer',
     summary: 'I’ve served as a media officer for Heritage Orchestra, creating social posts to promote concerts and help the program reach the community.',
-    links: [['Heritage Orchestra', 'https://heritagehighschoolorchestra.weebly.com/']],
+    links: [['Frisco ISD fine arts programs', 'https://www.friscoisd.org/page/secondary-fine-arts']],
   },
   {
     id: 'ssac',
@@ -284,50 +311,57 @@ const campus = [
 ];
 
 const slowColoringStudy = {
-  title: 'Five preprints on slow coloring',
-  url: 'https://github.com/lostden/slow-coloring-gap',
+  id: 'slow-coloring',
+  title: 'The slow-coloring game',
+  url: 'write-ups/slow-coloring/',
+  image: 'slow-coloring.svg',
+  alt: 'Two graphs with eight vertices. On the left six triangles share one edge. On the right one triangle attaches to a neighboring triangle instead.',
   date: 'Dec 2026',
-  note: 'One player marks vertices and scores a point for each mark. The other colors as many as they like, as long as no two are adjacent. How high can the score get? I directed five studies of this game. OpenAI Codex developed the arguments, wrote the papers and formalized the results in Lean. Each link includes the preprint and proof files.',
+  note: 'Moving one edge drops the score from 15 to 14. I directed ' + coloringStudyCount + ' studies of this game. OpenAI Codex developed the arguments, drafted the papers and wrote the Lean proofs.',
+  subtitle: 'An eight-vertex example and ' + coloringStudyCount + ' preprints on optimal play.',
+  sourceLinks: [['Browse all preprints and proofs', 'write-ups/slow-coloring/#papers']],
+};
+
+const modularInversions = {
+  id: 'modular-inversions',
+  title: 'A vertex congruence for modular inversions',
+  url: 'https://doi.org/10.5281/zenodo.25671136',
+  date: 'Dec 2026',
+  note: 'Plot pairs of modular inverses, then stretch a rubber band around the points. How many corners does it make? This preprint studies the remainder when that count is divided by four. I chose the problem and used OpenAI Codex to develop the proof and prepare the paper.',
   sourceLinks: [
-    ['2-trees', 'https://github.com/lostden/slow-coloring-two-trees'],
-    ['Threshold for k-trees', 'https://github.com/lostden/slow-coloring-clique-threshold'],
-    ['One fixed part', 'https://github.com/lostden/slow-coloring-bipartite'],
-    ['Balanced bipartite gap', 'https://github.com/lostden/slow-coloring-gap'],
-    ['Weighted play', 'https://github.com/lostden/weighted-slow-coloring'],
+    ['Preprint on Zenodo', 'https://doi.org/10.5281/zenodo.25671136'],
+    ['Lean proof on GitHub', github + '/modular-inversions-lean'],
   ],
 };
 
-const writing = [
-  {
-    id: 'nsucrypto',
-    title: 'NSUCRYPTO 2026',
-    image: 'nsucrypto.jpg',
-    alt: '2026 NSUCRYPTO competition banner',
-    note: 'International Olympiad Gold Medal and the highest score in the individual school round.',
-    date: 'Dec 2026',
-    url: 'write-ups/nsucrypto/',
-  },
-  {
-    ...hulloProject,
-    title: 'Building Hullo',
-    note: 'An interactive tour of Apollo, Ingenuity, and Voyager.',
-    date: 'Dec 2026',
-  },
-  {
-    id: 'statistical-modeling',
-    title: 'Modeling Blood Cell Counts in R',
-    note: 'Mixed-effects modeling with Generation Scotland data at the University of Strathclyde.',
-    date: '2026',
-    url: 'write-ups/statistical-modeling/',
-  },
-  {
-    ...foreignEngagement,
-    title: 'Measuring the Return on U.S. Foreign Engagement',
-    note: 'Research began in ' + foreignEngagement.year + '. ' + foreignEngagement.submission + ' for publication.',
-    date: 'Jul 2026',
-  },
-  rocketryWriteup,
-];
+const olympiadWriteup = {
+  id: 'nsucrypto',
+  title: 'NSUCRYPTO 2026',
+  image: 'nsucrypto.jpg',
+  alt: '2026 NSUCRYPTO competition banner',
+  note: 'International Olympiad Gold Medal and the highest score in the individual school round.',
+  date: 'Dec 2026',
+  url: 'write-ups/nsucrypto/',
+};
+const hulloWriteup = {
+  ...hulloProject,
+  title: 'Building Hullo',
+  note: 'An interactive tour of Apollo, Ingenuity, and Voyager.',
+  date: 'Dec 2026',
+};
+const modelingWriteup = {
+  id: 'statistical-modeling',
+  title: 'Modeling Blood Cell Counts in R',
+  note: 'Mixed-effects modeling with Generation Scotland data at the University of Strathclyde.',
+  date: '2026',
+  url: 'write-ups/statistical-modeling/',
+};
+const foreignWriteup = {
+  ...foreignEngagement,
+  title: 'Measuring the Return on U.S. Foreign Engagement',
+  note: 'Research began in ' + foreignEngagement.year + '. ' + foreignEngagement.submission + ' for publication.',
+  date: 'Jul 2026',
+};
 
 const civilAirPatrol = [
   {
@@ -363,6 +397,7 @@ const civilAirPatrol = [
 const service = [
   {
     id: 'keep-our-city-clean',
+    cv: 'Led 20+ recurring volunteers in removing over 750 pounds of litter from Frisco parks and roadsides.',
     title: 'Keep Our City Clean',
     image: 'kocc-stream-clean.jpg',
     alt: 'Keep Our City Clean volunteers with bags of litter collected at the 2025 Frisco Commons stream cleanup',
@@ -382,6 +417,7 @@ const service = [
   },
   {
     id: 'gem-academy',
+    cv: 'Volunteered over 80 hours with children in kindergarten through fifth grade.',
     title: 'GEM Academy',
     image: 'gem-academy-logo.png',
     alt: 'GEM Academy and Center logo',
@@ -392,6 +428,7 @@ const service = [
   },
   {
     id: 'engin',
+    cv: 'Taught students in Ukraine online for over 25 hours.',
     title: 'ENGin',
     image: 'engin-logo.png',
     alt: 'ENGin logo',
@@ -413,6 +450,7 @@ const service = [
   },
   {
     id: 'meet-volunteering',
+    cv: 'Helped run middle school track and cross-country meets for over 10 hours.',
     title: 'Track and Cross Country Meet Volunteering',
     image: 'uil-cross-country-award.jpg',
     alt: 'Manas Agarwal holding the Heritage team’s 2024 district cross-country trophy and his medal',
@@ -429,6 +467,7 @@ const honors = [
     id: 'aime-qualifier',
     title: 'AIME Qualifier',
     highlight: '90/150 on AMC 12A',
+    cv: 'Scored 90/150 on AMC 12A and qualified for the 2027 exam.',
     note: 'Qualified for the 2027 American Invitational Mathematics Examination.',
     url: linkedin,
     badge: { tone: 'blue', logo: 'maa-logo.png', issuer: 'Mathematical Association of America' },
@@ -436,6 +475,7 @@ const honors = [
   {
     id: 'clmc-gold',
     title: 'CLMC International Gold',
+    cv: '80/80 · International Champions and Grade 11 golds in 2026.',
     highlight: 'Two international golds',
     note: '80/80 in the 2026 Canada Lynx Mathematical Competition. Gold in International Champions and International Grade 11.',
     url: lynx,
@@ -445,6 +485,7 @@ const honors = [
     id: 'nsucrypto-first',
     title: 'International Olympiad Gold Medal',
     highlight: '22 points',
+    cv: 'NSUCRYPTO 2026 · Top individual school score worldwide (22 points).',
     note: 'NSUCRYPTO International Students’ Olympiad in Cryptography · First place and highest score worldwide in the 2026 individual school division.',
     url: olympiad,
     badge: { tone: 'gold', logo: 'nsucrypto-logo.jpg', issuer: 'NSUCRYPTO', compact: true, image: 'nsucrypto-first.png' },
@@ -474,6 +515,7 @@ const honors = [
   {
     id: 'legal-eagle-bee',
     title: 'Legal Eagle Bee · Fourth Place',
+    cv: 'Worldwide, Grade 11 · Jun 2026',
     note: 'Fourth worldwide in Grade 11 · Jun 2026',
     url: 'https://www.legaleaglebee.com/june-2026',
     badge: { tone: 'lavender', logo: 'legal-eagle-bee-logo.png', issuer: 'LegalEagleBee', compact: true },
@@ -502,6 +544,7 @@ const honors = [
   {
     id: 'yongin-sparring',
     title: 'Yongin University Sparring Championship · Winner',
+    cv: 'Dallas, Texas · Feb 2025',
     note: 'International World Class Sparring Championship · Dallas · Feb 2025',
     url: linkedinHonors,
     badge: { tone: 'gold', logo: 'yong-in-logo.png', issuer: 'Yong In University Taekwondo Alumni USA', compact: true },
@@ -589,8 +632,9 @@ function image(item, root, className = '', eager = false) {
 
 function artwork(item, root, className = '') {
   if (item.image) return image(item, root, className);
-  return '<div class="paper-cover ' + className + '" aria-hidden="true"><div><p>Manas Agarwal</p><strong>'
-    + escape(item.paperTitle) + '</strong><small>Working paper · 2026</small></div></div>';
+  return '<div class="paper-cover ' + className + '" aria-hidden="true"><div><p>Manas Agarwal</p>'
+    + '<strong class="paper-title">' + escape(item.paperTitle) + '</strong>'
+    + '<strong class="paper-short">' + escape(item.title) + '</strong><small>Working paper · 2026</small></div></div>';
 }
 
 function card(item, root, variant) {
@@ -605,6 +649,7 @@ function card(item, root, variant) {
     + artwork(item, root) + '</a>' + actions + '</div><div class="card-copy"><h3>'
     + link(item.title, href, root) + '</h3>'
     + (variant === 'project' ? '<p>' + escape(item.summary) + '</p>' : '')
+    + (item.projectUrl ? '<p>' + link('Read the ' + item.title + ' write-up', item.url, root) + '</p>' : '')
     + (item.collaborators ? '<p class="project-credit">With ' + escape(item.collaborators) + '</p>' : '')
     + (item.submission ? '<p class="project-submission">' + escape(item.submission) + '</p>' : '')
     + (item.award ? '<a class="project-award" href="' + address('honors/#nasa', root) + '">' + escape(item.award) + ' · NASA Space Apps 2026</a>' : '')
@@ -620,7 +665,8 @@ function writeups(items, root, full = false) {
   return '<ul class="writeups' + (full ? ' writeup-index' : '') + '">' + items.map(item => {
     const sourceLinks = full && item.sourceLinks?.length ? '<p class="links">'
       + item.sourceLinks.map(([label, url]) => link(label, url, root)).join('') + '</p>' : '';
-    return '<li><h3>' + link(item.title, item.url, root) + (full ? '<span class="writeup-date">' + escape(item.date) + '</span>' : '')
+    const target = full && item.id ? ' id="' + escape(item.id) + '"' : '';
+    return '<li' + target + '><h3>' + link(item.title, item.url, root) + (full ? '<span class="writeup-date">' + escape(item.date) + '</span>' : '')
       + '</h3><p>' + connector + escape(item.note) + '</p>' + sourceLinks + '</li>';
   }).join('') + '</ul>';
 }
@@ -660,7 +706,7 @@ function orcidLink(full = false) {
 }
 
 function nav(active, root) {
-  const sections = [['Projects', 'projects/'], ['Write-ups', 'write-ups/'], ['Math Notes', mathNotesRoute, 'Math'], ['Campus Life', campusRoute, 'Campus'], ['Civil Air Patrol', capRoute, 'CAP'], ['Service', 'service/'], ['Honors', 'honors/']];
+  const sections = [['Projects', 'projects/'], ['Write-ups', 'write-ups/'], ['Math Notes', mathNotesRoute, 'Math'], ['Campus Life', campusRoute, 'Campus'], ['Civil Air Patrol', capRoute, 'CAP'], ['Service', 'service/'], ['Honors', 'honors/'], ['CV', 'resume/']];
   const links = sections.map(([label, href, shortLabel]) => {
     const current = active === href ? ' aria-current="page"' : '';
     const accessibleLabel = shortLabel ? ' aria-label="' + escape(label) + '"' : '';
@@ -725,10 +771,11 @@ function document(url, { title, active, root, body, description, article }) {
   }).map(([name, value]) => '<meta property="' + name + '" content="' + escape(value) + '">').join('');
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
     + '<title>' + escape(fullTitle) + '</title><meta name="description" content="' + escape(description) + '">'
-    + '<link rel="canonical" href="' + escape(url) + '"><meta name="author" content="' + escape(authorName) + '">'
+    + (url ? '<link rel="canonical" href="' + escape(url) + '">' : '<meta name="robots" content="noindex">')
+    + '<meta name="author" content="' + escape(authorName) + '">'
     + (url === siteUrl ? '<meta name="google-site-verification" content="ffBfpJswXYVq1c9EOzOkmnDIWq9rHt10EriC_2qckBY" />' : '')
-    + structuredData(url, title, description, article, preview && imageUrl)
-    + openGraph + '<meta name="theme-color" content="#e5f2ff"><link rel="icon" href="' + root + 'assets/mark.svg">'
+    + (url ? structuredData(url, title, description, article, preview && imageUrl) + openGraph : '')
+    + '<meta name="theme-color" content="#e5f2ff"><link rel="icon" href="' + root + 'assets/mark.svg">'
     + '<link rel="preload" href="' + root + 'assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>'
     + '<link rel="stylesheet" href="' + root + 'assets/site.css?v=' + stylesheetVersion + '"><script src="' + root + 'assets/cards.js" defer></script></head><body>'
     + '<a class="skip-link" href="#content">Skip to content</a>' + nav(active, root) + body + footer(root) + '</body></html>';
@@ -759,39 +806,40 @@ function home() {
   const researchLinks = research.map(role => ({ ...role, url: 'projects/#' + role.id }));
   const main = [
     '<main id="content" class="home-content"><header class="hero"><div class="container hero-layout">',
-    '<div class="hero-intro"><h1>' + escape(authorName) + '</h1><h2 class="hero-focus"><button type="button" id="artemis-launch-trigger" aria-label="Aerospace, play the Artemis II launch" aria-haspopup="dialog" aria-controls="artemis-launch">',
+    '<div class="hero-intro"><h1>' + escape(authorName) + '</h1><div class="hero-details">',
+    '<h2 class="hero-focus"><span id="aerospace-heading">Aerospace</span><button hidden type="button" id="artemis-launch-trigger" aria-label="Aerospace, play the Artemis II launch" aria-haspopup="dialog" aria-controls="artemis-launch">',
     '<span class="aerospace-label">Aerospace</span><span class="launch-hint" aria-hidden="true">',
     sketchedArrow('aerospace-arrow', 28, 16, 'M26 12Q17 4 3 8M3 8l5-5M3 8l6 3'),
-    '<span>(Click Me!)</span></span></button></h2>',
+    '<span>Play the launch</span></span></button></h2>',
     '<p class="subtitle">Rocketry, research, and applied math.</p>',
     '<aside class="hero-project" aria-labelledby="featured-hydrazines">',
-    artwork(rocketryProject, root, 'hero-project-image'),
+    '<a href="' + address(rocketryProject.url, root) + '">' + image(rocketryProject, root, 'hero-project-image', true) + '</a>',
     '<div><h3 id="featured-hydrazines">' + link(rocketryWriteup.title, rocketryProject.url, root) + '</h3>',
     '<p>2027 American Rocketry Challenge</p>',
     link('Practice launch video on LinkedIn', rocketryLaunchPost, root), '</div></aside>',
     '<p class="hero-honor"><a class="honor-link" href="' + address('honors/#nasa', root) + '">',
     awardTag(root), '<span>NASA Space Apps 2026</span></a></p>',
     '<ul class="hero-awards" aria-label="More honors">' + awardBadges + '</ul><div class="links">',
-    social(true), orcidLink(), '<span class="cv-spot">', link('CV', 'resume/', root, 'cv-button'),
+    social(true), link('GitHub', github, root), orcidLink(), '<span class="cv-spot">', link('CV', 'resume/', root, 'cv-button'),
     sketchedArrow('cv-arrow', 58, 38, 'M57 1V17Q57 31 43 31H2M8 25 2 31l6 6'), '</span>',
     '</div><p class="hero-email">' + link(email, 'mailto:' + email, root) + '</p>',
-    '</div><p class="hero-facts"><span class="place">' + icon('pin', 15) + 'Frisco, Texas</span><span>Heritage High School</span></p>',
+    '</div></div><p class="hero-facts"><span class="place">' + icon('pin', 15) + 'Frisco, Texas</span><span>Heritage High School</span></p>',
     '<img class="portrait" src="./assets/' + portrait.image + '" alt="' + escape(portrait.alt) + '" width="800" height="800" fetchpriority="high" decoding="async">',
-    '<div class="hero-bio"><p>I compete in math and cryptography, do research in R, and serve as a Civil Air Patrol cadet.</p>',
+    '<div class="hero-bio"><p>I compete in math and cryptography, study blood cell counts in R, and serve as a Civil Air Patrol cadet.</p>',
     '<p class="hero-education"><strong>Collin College</strong> · ' + escape(collinEducation) + '</p></div></div></header>',
     '<section class="section" id="math-notes" aria-labelledby="home-math-title"><div class="container"><div class="section-head"><h2 id="home-math-title">Math Notes</h2>',
     more('All math notes', mathNotesRoute, root), '</div>', listMathNotes(mathNotesByDate.slice(0, 2), root), '</div></section>',
     '<section class="section projects"><div class="container"><div class="section-head"><h2>Projects</h2>',
-    more('See more', 'projects/', root, 'more-head'), '</div>', grid(projects.filter(project => project !== rocketryProject), root, 'project'),
+    more('All projects', 'projects/', root, 'more-head'), '</div>', grid(projects.filter(project => project !== rocketryProject), root, 'project'),
     more('See more projects', 'projects/', root, 'more-foot'), '</div></section>',
     '<section class="section home-research"><div class="container"><div class="section-head"><h2>Research internships</h2>',
-    more('See more', researchRoute, root), '</div>', entries(researchLinks, root, 'research-summary'), '</div></section>',
-    '<div class="container split"><section class="home-writing"><div class="section-head"><h2>' + link('Write-ups', 'write-ups/', root) + '</h2>',
-    '</div>', writeups([shadyWriteup, ...writing.slice(0, 3)], root), '</section>',
-    '<section class="home-certs"><div class="section-head"><h2>Certificates</h2>', more('See more', 'honors/#certificates', root, 'more-head'),
+    more('Research details', researchRoute, root), '</div>', entries(researchLinks, root, 'research-summary'), '</div></section>',
+    '<div class="container split"><section class="home-writing"><div class="section-head"><h2>Write-ups</h2>',
+    more('All write-ups', 'write-ups/', root), '</div>', writeups([slowColoringStudy, tenPinsProject, olympiadWriteup, modelingWriteup], root), '</section>',
+    '<section class="home-certs"><div class="section-head"><h2>Certificates</h2>', more('View all', 'honors/#certificates', root, 'more-head'),
     '</div>', entries(credentials, root), more('See more certificates', 'honors/#certificates', root, 'more-foot'), '</section></div>',
     '<section class="section service"><div class="container"><div class="section-head"><div class="section-lead"><h2>Civil Air Patrol</h2>',
-    '<p class="section-note">Cadet leadership and civic engagement</p></div>', more('See more', capRoute, root, 'more-head'), '</div>',
+    '<p class="section-note">Cadet leadership and civic engagement</p></div>', more('All activities', capRoute, root, 'more-head'), '</div>',
     grid(capCards, root, 'service'), more('See more Civil Air Patrol', capRoute, root, 'more-foot'), '</div></section></main>',
     '<dialog class="artemis-launch" id="artemis-launch" aria-label="Artemis II" aria-describedby="launch-help" autofocus>',
     '<p id="launch-help" hidden>Press Space to pause or resume. Scroll up to rewind. Click away or press Escape to close.</p>',
@@ -815,13 +863,41 @@ function page(title, active, root, body, description, extra = '', article) {
   return { title, active, root, description, article, body: '<main class="container inner ' + extra + '" id="content">' + body + '</main>' };
 }
 
+function missingPage() {
+  // GitHub Pages can serve this file at any depth, including an old article URL.
+  const root = '/';
+  const title = 'Page not found';
+  const message = 'This address may have changed. You can find my latest work and the archive below.';
+  const body = pageIntro(title, message) + '<p class="links">' + link('Home', '', root)
+    + link('Projects', 'projects/', root) + link('Write-ups', 'write-ups/', root)
+    + link('Math Notes', mathNotesRoute, root) + '</p>';
+  return page(title, '', root, body, message);
+}
+
 function mathNotesPage(root) {
-  const content = pageIntro('Math Notes', 'Leaps in Bounds credits me with 167 new bounds and lists 76 more separately. It also cites two of my notes for four covering bounds. I’ve collected 28 puzzle pages that credit or mention my work. OpenAI Codex helped develop the arguments, write the proofs and check the results.')
+  const content = pageIntro('Math Notes', 'Leaps in Bounds credits me with ' + newBounds + ' new bounds and lists 76 more separately. It also cites two of my notes for four covering bounds. I’ve collected 28 puzzle pages that credit or mention my work. OpenAI Codex helped develop the arguments, write the proofs and check the results.')
+    + '<p class="links math-sources">' + link('Leaps in Bounds profile', leaps, root)
+    + link('Recreational Mathematics on GitHub', recreationalMath, root) + link('Math preprints', 'write-ups/#preprints', root) + '</p>'
     + '<section id="open-source" aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Published contributions</h2>'
     + more('My ORCID record', orcid, root) + '</div>'
-    + listMathNotes(mathNotesByDate, root, true) + '</section>';
+    + '<div role="search" class="note-search" hidden><label for="note-query">Search notes</label>'
+    + '<input type="search" id="note-query" placeholder="Try Ramsey or pentacubes" autocomplete="off">'
+    + '<span role="status"></span></div>' + listMathNotes(mathNotesByDate, root, true) + '</section>'
+    + '<script src="' + root + 'assets/note-search.js?v=' + noteSearchVersion + '" defer></script>';
   return page('Math Notes', mathNotesRoute, root, content,
-    'Manas Agarwal’s work on maximal determinants, the Heilbronn triangle problem, covering designs, knight’s tours, cube dissections and tilings, with links to proofs and results.');
+    'Manas Agarwal’s work on Ramsey numbers, determinants, the Heilbronn triangle problem, covering designs, knight’s tours, cube dissections and tilings, with links to proofs and results.', 'math-index');
+}
+
+function writingPage(root) {
+  const posts = articles.map(({ item }) => item).filter(item => item !== slowColoringStudy);
+  const content = pageIntro('Write-ups')
+    + '<section id="preprints" aria-labelledby="preprint-title"><div class="section-head"><h2 id="preprint-title">Math preprints</h2>'
+    + more('Math Notes', mathNotesRoute, root) + '</div>'
+    + writeups([slowColoringStudy, modularInversions], root, true) + '</section>'
+    + '<section id="articles" aria-labelledby="article-title"><div class="section-head"><h2 id="article-title">Projects and research</h2>'
+    + more('Browse projects', 'projects/', root) + '</div>' + writeups(posts, root, true) + '</section>';
+  return page('Write-ups', 'write-ups/', root, content,
+    'Read Manas Agarwal’s math preprints and project write-ups on spacecraft, satellite imagery, student competitions and statistical modeling.', 'writing-index');
 }
 
 function projectPage(root) {
@@ -909,6 +985,10 @@ function honorsPage(root) {
 
 const articles = [
   {
+    item: slowColoringStudy,
+    links: [['Math Notes', mathNotesRoute], ['Recreational Mathematics', recreationalMath]],
+  },
+  {
     item: tenPinsProject,
     coverLink: ['Explore Ten Pins in 3D', tenPinsSite],
     galleryTitle: 'One round in the practice archive',
@@ -934,12 +1014,12 @@ const articles = [
   {
     item: orbitLabProject,
     coverLink: ['Follow the descent in 3D', orbitLabSite],
-    links: [...orbitLabProject.links, ['Report (PDF)', orbitLabSite + 'orbitlab-report.pdf']],
+    links: orbitLabProject.links,
   },
   {
     item: eolwallProject,
     video: eolwallDemo,
-    links: [['Open EOLwall', eolwallSite]],
+    links: [['Open EOLwall', eolwallSite], ['Project team', eolwallSite + '#team']],
   },
   {
     item: meridian26Project,
@@ -968,14 +1048,8 @@ const articles = [
     video: clearPathDemo,
     links: [['GitHub repository', clearPathRepository], ['Demo walkthrough', clearPathRepository + '/blob/master/DEMO.md'], ['Testing notes', clearPathRepository + '/blob/master/TESTING.md']],
   },
-  { item: writing[0], links: [['Official individual results', olympiad], ['Problem 2', 'https://nsucrypto.nsu.ru/archive/2026/round/1/section/1/task/2/']] },
-  { item: writing[1], links: [['Visit Hullo', hullo], ['Mission data sources', hullo + 'sources/'], ['Classroom worksheets', hullo + 'classroom/'], ['Global Nominees', nasa], ['LinkedIn post', post('7534434095720747008')]] },
-  { item: writing[2], galleryTitle: 'Illustrative blood cell distributions', gallery: [{
-    image: 'blood-cell-density-simulated.png',
-    alt: 'Eight simulated density contour plots of age and white blood cell shares, grouped by cell type and sex',
-    caption: 'Simulated white blood cell shares. Each column uses matching axes for the female and male panels.',
-  }], links: [['R project on GitHub', 'https://github.com/lostden/wbc-mixed-models-r'], ['Full-size simulated figure', 'https://github.com/lostden/wbc-mixed-models-r/blob/main/figures/contour_overview.png'], ['Dr. Didier Devaurs', 'https://www.strath.ac.uk/staff/devaursdidierdr/'], ['Research experience on LinkedIn', linkedin]] },
-  { item: writing[3], links: [['Read the working paper on SSRN', ssrn]] },
+  { item: olympiadWriteup, links: [['Official individual results', olympiad], ['Problem 2', 'https://nsucrypto.nsu.ru/archive/2026/round/1/section/1/task/2/']] },
+  { item: hulloWriteup, links: [['Visit Hullo', hullo], ['Mission data sources', hullo + 'sources/'], ['Classroom worksheets', hullo + 'classroom/'], ['Global Nominees', nasa], ['LinkedIn post', post('7534434095720747008')]] },
   {
     item: shadyWriteup,
     galleryTitle: 'The tennis courts at 2:30 p.m. on August 24, 2026',
@@ -1022,22 +1096,71 @@ const articles = [
     ],
     links: [['American Rocketry Challenge', americanRocketryChallenge], ['2027 competition rules', 'https://www.rocketrychallenge.org/resource/2027-american-rocketry-challenge-rules/']],
   },
+  { item: foreignWriteup, links: [['Read the working paper on SSRN', ssrn]] },
+  { item: modelingWriteup, galleryTitle: 'Illustrative blood cell distributions', gallery: [{
+    image: 'blood-cell-density-simulated.png',
+    alt: 'Eight simulated density contour plots of age and white blood cell shares, grouped by cell type and sex',
+    caption: 'Simulated white blood cell shares. Each column uses matching axes for the female and male panels.',
+  }], links: [['R project on GitHub', 'https://github.com/lostden/wbc-mixed-models-r'], ['Full-size simulated figure', 'https://github.com/lostden/wbc-mixed-models-r/blob/main/figures/contour_overview.png'], ['Dr. Didier Devaurs', 'https://www.strath.ac.uk/staff/devaursdidierdr/'], ['Research experience on LinkedIn', linkedin]] },
 ];
+
+function videoTime(seconds) {
+  return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+}
+
+function captions(video) {
+  const time = seconds => new Date(Math.round(seconds * 1000)).toISOString().slice(11, 23);
+  const cues = video.transcript.flatMap(([speaker, ...lines]) =>
+    lines.map(([start, text], i) => ({ start, text: (i === 0 ? speaker + ': ' : '') + text })));
+  // Keep optional captions above the subtitles already present in the footage.
+  return 'WEBVTT\n\n' + cues.map(({ start, text }, i) => {
+    const end = cues[i + 1]?.start ?? video.speechEnd;
+    if (end <= start) throw new Error('Invalid cue order for ' + video.id);
+    return time(start) + ' --> ' + time(end) + ' line:5%\n' + escape(text) + '\n';
+  }).join('\n');
+}
+
+function transcript(video, root) {
+  const paragraphs = video.transcript.map(([speaker, ...lines]) => {
+    const start = lines[0][0];
+    return '<p><a class="text-link" data-seconds="' + start + '" href="' + address(video.src + '#t=' + start, root)
+      + '" aria-label="Play ' + escape(speaker) + ' at ' + videoTime(start) + '">' + videoTime(start) + '</a> '
+      + '<strong>' + escape(speaker) + '</strong> · ' + escape(lines.map(([, text]) => text).join(' ')) + '</p>';
+  });
+  return '<details class="transcript"><summary>Read the transcript</summary>'
+    + '<p class="section-note">Lightly edited for clarity. Select a time to play from that point.</p>'
+    + paragraphs.join('') + '</details><script src="' + root + 'assets/transcript.js?v=' + transcriptVersion + '" defer></script>';
+}
 
 function articleVideo(video, root) {
   if (!video) return '';
   const title = escape(video.title);
   const media = video.src
     ? '<video controls playsinline preload="metadata" style="display:block;width:100%;height:auto" aria-label="' + title + '" width="' + video.width + '" height="' + video.height
-      + '" poster="' + address(video.poster, root) + '"><source src="' + address(video.src, root) + '" type="video/mp4"></video><p>'
-      + link('Open demo video (MP4)', video.src, root) + '</p>'
+      + '" poster="' + address(video.poster, root) + '"><source src="' + address(video.src, root) + '" type="video/mp4">'
+      + '<track kind="captions" src="' + root + 'assets/' + video.id + '.vtt" srclang="en" label="English"></video><p>'
+      + link('Open demo video (MP4)', video.src, root) + '</p>' + transcript(video, root)
     : '<p>' + link('Watch on LinkedIn', video.postUrl, root) + ' (sign-in may be required)</p>';
   return '<section class="article-video" id="' + escape(video.id) + '"><h2>' + title + '</h2>' + media + '</section>';
 }
 
+function paperList(papers, root) {
+  if (!papers) return '';
+  const entries = papers.map(([title, repository, file, note]) => {
+    const url = github + '/' + repository;
+    return '<li><h3>' + escape(title) + '</h3><p>' + escape(note) + '</p><p class="links">'
+      + '<a class="text-link" href="' + address(url + '/blob/main/paper/' + file + '.pdf', root)
+      + '" aria-label="Paper (PDF) · ' + escape(title) + '">Paper (PDF)</a>'
+      + '<a class="text-link" href="' + address(url, root) + '" aria-label="Lean proofs and code · '
+      + escape(title) + '">Lean proofs and code</a></p></li>';
+  });
+  return '<section class="paper-list" id="papers"><h2>Preprints and proofs</h2><ol>'
+    + entries.join('') + '</ol></section>';
+}
+
 function articlePage(article, root) {
   const { item, coverLink, video, galleryTitle, gallery, compareGallery, links } = article;
-  const { lead, sections } = writeupContent[item.id];
+  const { lead, sections, papers } = writeupContent[item.id];
   const coverImage = !video?.src && (item.image || item.paperTitle) ? artwork(item, root, 'article-image') : '';
   const visual = item.projectUrl && coverImage
     ? '<a href="' + address(item.projectUrl, root) + '">' + coverImage + '</a>' : coverImage;
@@ -1046,42 +1169,64 @@ function articlePage(article, root) {
     + (compareGallery ? ' article-gallery-comparison' : '') + '">' + gallery.map(view =>
     '<figure><a href="' + address('assets/' + view.image, root) + '" aria-label="' + escape('View full-size ' + view.alt)
     + '">' + image(view, root) + '</a><figcaption>' + escape(view.caption) + '</figcaption></figure>').join('') + '</div></section>' : '';
-  const content = link('All write-ups', 'write-ups/', root, 'text-link back') + pageIntro(item.title, item.note)
-    + '<p class="byline">By <a href="' + root + '" rel="author">' + escape(authorName) + '</a></p>'
+  const content = link('All write-ups', 'write-ups/', root, 'text-link back') + pageIntro(item.title, item.subtitle ?? item.note)
+    + '<p class="byline">By <a href="' + root + '" rel="author">' + escape(authorName) + '</a> · ' + escape(item.date)
+    + (papers ? ' · <a class="text-link" href="#papers">Jump to preprints</a>' : '') + '</p>'
+    + (item.collaborators ? '<p class="byline">Project with ' + escape(item.collaborators) + '</p>' : '')
     + '<p class="article-lead">' + escape(lead) + '</p>' + visual + coverCaption
     + sections.map(([heading, ...paragraphs]) => '<section class="article-section"><h2>' + escape(heading) + '</h2>'
       + paragraphs.map(paragraph => '<p>' + escape(paragraph) + '</p>').join('') + '</section>').join('')
-    + articleVideo(video, root) + galleryMarkup + '<p class="links article-links">' + links.map(([label, href]) => link(label, href, root)).join('') + '</p>';
+    + articleVideo(video, root) + galleryMarkup + paperList(papers, root)
+    + '<p class="links article-links">' + links.map(([label, href]) => link(label, href, root)).join('') + '</p>';
   return page(item.title, 'write-ups/', root, content, item.summary ?? item.note, 'article', article);
 }
 
 function resume(root) {
-  const sections = [
-    ['Education', ['Heritage High School, Frisco, Texas · Class of 2028', 'Collin College · ' + collinEducation + ' (dual credit)']],
-    ['Research internships', research.map(role => role.title + ' · ' + role.note + '. ' + role.summary)],
-    ['Projects', ['Hullo · Co-built with ' + collaborators + '. NASA Space Apps Global Nominee, 2026.', 'Shady · Co-built with ' + collaborators + '. Submitted to Samsung Solve for Tomorrow.', 'U.S. Foreign Engagement · Research began in ' + foreignEngagement.year + '. Economics working paper on a composite index for estimating strategic and economic return. ' + foreignEngagement.submission + '.']],
-    ['Selected honors', ['NSUCRYPTO · International Olympiad Gold Medal. Highest individual school-division score worldwide (22).', 'Canada Lynx Mathematical Competition · International Champions Gold and Grade 11 International Gold.', '2027 AIME Qualifier.', 'Founding Forward George Washington Honor Medal · Youth Essay.', 'The Congressional Award · Silver and Bronze Certificates with STEM Star.']],
-    ['Campus life', campus.map(activity => activity.title + ' · ' + activity.note)],
-    ['Service', [
-      'Civil Air Patrol · Civic Committee vice chair, Bravo Flight Sergeant, and Public Affairs NCO. Represented Civil Air Patrol before the Collin College Board of Trustees.',
-      ...service.map(activity => activity.title + ' · ' + activity.note + '.'),
-    ]],
-  ];
-  const content = pageIntro('Manas Agarwal', 'Frisco, Texas') + '<p class="links">'
-    + link(email, 'mailto:' + email, root) + link('LinkedIn', linkedin, root) + orcidLink(true) + '</p>'
-    + sections.map(([title, items]) => '<section class="resume-section"><h2>' + escape(title) + '</h2><ul class="resume-items">'
-      + items.map(item => '<li>' + escape(item) + '</li>').join('') + '</ul></section>').join('')
-    + '<button class="cv-button print-button" type="button" id="print-resume">Print or save PDF</button><script src="' + root + 'assets/print.js" defer></script>';
-  return page('CV', '', root, content,
-    'Manas Agarwal’s CV covers his education at Heritage High School and Collin College, research internships, engineering projects, honors and community service.', 'article resume');
+  function section(title, items) {
+    const rows = items.map(([label, text, href]) => {
+      const name = href ? link(label, href, root) : escape(label);
+      return '<li><strong>' + name + '</strong> · ' + escape(text) + '</li>';
+    });
+    return '<section class="resume-section"><h2>' + escape(title) + '</h2><ul class="resume-items">' + rows.join('') + '</ul></section>';
+  }
+
+  const overview = section('Education', [
+    ['Heritage High School', 'Frisco, Texas · Class of 2028'],
+    ['Collin College', collinEducation + ' (dual credit)'],
+  ]) + section('Research internships', research.map(role =>
+    [role.title, role.note + '. ' + role.summary, 'projects/#' + role.id]))
+    + section('Mathematics', [
+      ['Recreational Mathematics', 'Leaps in Bounds credits ' + newBounds + ' new bounds. Worked with OpenAI Codex on proofs, constructions and verification.', mathNotesRoute],
+      [slowColoringStudy.title, 'Directed ' + coloringStudyCount + ' graph theory studies. OpenAI Codex developed the arguments, drafted the preprints and formalized the results in Lean.', slowColoringStudy.url],
+      [modularInversions.title, 'Zenodo preprint and Lean proof, developed with OpenAI Codex.', 'write-ups/#' + modularInversions.id],
+    ]) + section('Projects', projects.map(project => [project.title, project.cv ?? project.summary, project.url]));
+
+  const activities = section('Honors', [
+    ['NASA Space Apps Global Nominee', 'Heritage Coyotes · Hullo · 2026', 'honors/#nasa'],
+    ...honors.map(award => [award.title, award.cv ?? award.note, 'honors/#' + award.id]),
+  ]) + section('Campus life', campus.map(item => [item.title, item.note, campusRoute + '#' + item.id]))
+    + section('Civil Air Patrol and service', [
+      ['Civil Air Patrol', 'Civic Committee vice chair, Bravo Flight Sergeant and Public Affairs NCO. Spoke to the Collin College Board of Trustees.', capRoute],
+      ...service.map(item => [item.title, item.note + (item.cv ? '. ' + item.cv : ''), 'service/#' + item.id]),
+    ]) + section('Certificates', credentials.map(item => [item.title, item.note, 'assets/' + item.image]));
+
+  const content = '<div class="resume-heading">' + pageIntro(authorName, 'Frisco, Texas')
+    + '<button class="cv-button print-button" type="button" id="print-resume" hidden>Print or save PDF</button></div>'
+    + '<p class="links resume-contact">' + link(email, 'mailto:' + email, root)
+    + link(new URL(siteUrl).hostname, '', root) + link('LinkedIn', linkedin, root)
+    + link('GitHub', github, root) + orcidLink(true) + '</p>'
+    + overview + '<div class="resume-activities"><p class="print-heading" aria-hidden="true">'
+    + escape(authorName) + ' · ' + new URL(siteUrl).hostname + '</p>' + activities + '</div>'
+    + '<script src="' + root + 'assets/print.js?v=' + printVersion + '" defer></script>';
+  return page('CV', 'resume/', root, content,
+    'Manas Agarwal’s CV covers education, research internships, math preprints, aerospace and software projects, honors and community service.', 'article resume');
 }
 
 const pages = {
   '': home(),
   'projects': projectPage('../'),
   'math-notes': mathNotesPage('../'),
-  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([slowColoringStudy, tenPinsProject, heatAtlasProject, orbitLabProject, eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true),
-    'Read Manas Agarwal’s accounts of designing a rocket, modeling blood cell counts in R, building apps with classmates and working with NASA mission data.'),
+  'write-ups': writingPage('../'),
   'campus-life': campusPage('../'),
   'civil-air-patrol': capPage('../'),
   'service': servicePage('../'),
@@ -1092,6 +1237,9 @@ const pages = {
 for (const article of articles) {
   const route = article.item.url.replace(/\/$/, '');
   pages[route] = articlePage(article, '../../');
+  if (article.video?.transcript) {
+    await writeFile(join('docs/assets', article.video.id + '.vtt'), captions(article.video));
+  }
 }
 
 // The output folders, canonical links and sitemap all use the same routes.
@@ -1104,6 +1252,8 @@ for (const [folder, data] of Object.entries(pages)) {
   await writeFile(join(destination, 'index.html'), document(url, data));
 }
 
+await writeFile('docs/404.html', document('', missingPage()));
+
 await writeFile('docs/sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -1114,7 +1264,6 @@ await writeFile('docs/sitemap.xml', [
 await writeFile('docs/robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + siteUrl + 'sitemap.xml\n');
 
 await writeFile('docs/assets/mark.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect x="0.5" y="0.5" width="35" height="35" rx="5" fill="#1d1b18"/><text x="18" y="23" fill="#f2efe8" font-family="system-ui,sans-serif" font-size="15" font-weight="650" text-anchor="middle">MA</text></svg>');
-await writeFile('docs/assets/print.js', "document.getElementById('print-resume').addEventListener('click', () => window.print());\n");
 const legacyCapAnchors = civilAirPatrol.map(activity => '#' + activity.id);
 await writeFile('docs/assets/service-links.js', [
   'if (' + JSON.stringify(legacyCapAnchors) + '.includes(window.location.hash)) {',

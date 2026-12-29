@@ -1,4 +1,13 @@
 const mathMagicPublication = '2026-12-26T19:14:35Z';
+const collection = 'https://github.com/lostden/recreational-math/';
+const mathMagicLinks = [
+  ['Illustrated introduction', collection + 'blob/main/math-magic/small-math-problems.pdf'],
+  ['Proofs and data', collection + 'tree/main/math-magic'],
+];
+const mixedSolidsLinks = [
+  ['Mixed solids (PDF)', collection + 'blob/main/solids/pentacubes/pair-oddities-and-tilings.pdf'],
+  ['Constructions', collection + 'tree/main/solids/pentacubes'],
+];
 
 export const mathNotes = [
   {
@@ -18,8 +27,9 @@ export const mathNotes = [
     url: 'https://leapsinbounds.org/constants/covering-design-14-6-3/',
     summary: 'No. Each set contains six points, and you need at least 25 sets. A construction with 25 was already known. Leaps in Bounds cites two of my notes for four lower bounds, including this one. The other three are 37, 54 and 108.',
     sourceLinks: [
-      ['14 points', 'https://leapsinbounds.org/constants/covering-design-14-6-3/'],
+      ['Proof for 14 points', collection + 'tree/main/designs/covering-14-6-3'],
       ['16 points', 'https://leapsinbounds.org/constants/covering-design-16-6-3/'],
+      ['Proof for 16 points', collection + 'tree/main/designs/covering-16-6-3'],
       ['C(15,7,4)', 'https://leapsinbounds.org/constants/covering-design-15-7-4/'],
       ['C(16,8,5)', 'https://leapsinbounds.org/constants/covering-design-16-8-5/'],
       ['Source records', 'https://github.com/daniel-munro/leaps-in-bounds/pull/1006'],
@@ -32,6 +42,7 @@ export const mathNotes = [
     summary: 'I kept the edge counts in calderaprime’s Ramsey calculation at their full precision and searched for better combinations of inequalities. The resulting Lean proofs improved 53 three-color and seven two-color entries. Leaps counts 58 in its main table and lists two separately. Some stronger numerical estimates use different inputs from the literature.',
     sourceLinks: [
       ['All 60 certificates', 'https://github.com/daniel-munro/leaps-in-bounds/pull/995'],
+      ['Ramsey proofs and code', collection + 'tree/main/numbers/ramsey'],
       ['R(3,7,10)', 'https://leapsinbounds.org/constants/three-color-ramsey-3-7-10/'],
       ['R(10,13)', 'https://leapsinbounds.org/constants/ramsey-10-13/'],
       ['R(10,15)', 'https://leapsinbounds.org/constants/ramsey-10-15/'],
@@ -84,15 +95,17 @@ export const mathNotes = [
     sourceLinks: [
       ['Diary mention', 'https://jeepyjay.blogspot.com/2026/12/second-ai-email.html'],
       ['Knight paths', 'https://github.com/lostden/recreational-math/tree/main/boards/knight-tours/'],
+      ['Chessboard dissections', collection + 'tree/main/boards/chessboard'],
     ],
   },
   {
     title: 'Which line did it cross?',
     date: '2026-12-28T16:40:02Z',
-    url: 'https://leapsinbounds.org/contributors/lostden/',
+    url: 'https://leapsinbounds.org/constants/affine-line-arrangements-10/',
     summary: 'Imagine moving a ruler across a drawing of straight lines. At each crossing I write down just the smaller label. If I also mark the ties and say whether there are parallel lines, I can recover the missing partners. I worked with OpenAI Codex on the proof. Leaps in Bounds verified the resulting upper bounds for 10, 11 and 12 lines.',
     sourceLinks: [
-      ['Ten lines', 'https://leapsinbounds.org/constants/affine-line-arrangements-10/'],
+      ['Eleven lines', 'https://leapsinbounds.org/constants/affine-line-arrangements-11/'],
+      ['Twelve lines', 'https://leapsinbounds.org/constants/affine-line-arrangements-12/'],
       ['Three accepted bounds', 'https://github.com/daniel-munro/leaps-in-bounds/pull/989'],
       ['Verification', 'https://github.com/daniel-munro/leaps-in-bounds/pull/990'],
       ['Illustrated note and Lean proofs', 'https://github.com/lostden/recreational-math/tree/main/geometry/affine-line-sweeps'],
@@ -101,10 +114,9 @@ export const mathNotes = [
   {
     title: 'How many binary words can avoid overlapping?',
     date: '2026-12-28T16:13:08Z',
-    url: 'https://leapsinbounds.org/contributors/lostden/',
+    url: 'https://leapsinbounds.org/constants/binary-nonoverlapping-code-35/',
     summary: 'Take a set of 35-bit words. No shorter beginning of any word can match the end of any word in the set, including itself. How big can the set be? I worked with OpenAI Codex on a proof that brought the upper bound down from 306,044,776 to 291,408,279. The same idea works at five other lengths.',
     sourceLinks: [
-      ['Length 35', 'https://leapsinbounds.org/constants/binary-nonoverlapping-code-35/'],
       ['Six accepted bounds', 'https://github.com/daniel-munro/leaps-in-bounds/pull/984'],
       ['Verification', 'https://github.com/daniel-munro/leaps-in-bounds/pull/987'],
       ['Four-page note and Lean proofs', 'https://github.com/lostden/recreational-math/tree/main/words/non-overlap'],
@@ -114,10 +126,9 @@ export const mathNotes = [
   {
     title: 'How much does a perfect square matter?',
     date: '2026-12-28T15:51:18Z',
-    url: 'https://leapsinbounds.org/contributors/lostden/',
+    url: 'https://leapsinbounds.org/constants/hadamard-maxdet-23/',
     summary: 'Start with a square matrix of 1s and −1s and multiply it by its transpose. The determinant of the product has to be a perfect square. I used that restriction to tighten 24 upper bounds in Leaps in Bounds, starting at order 23. I worked with OpenAI Codex on the Lean proofs and used two lemmas from Ali Uyar, whose paper reports stronger bounds.',
     sourceLinks: [
-      ['Order 23', 'https://leapsinbounds.org/constants/hadamard-maxdet-23/'],
       ['24 accepted bounds', 'https://github.com/daniel-munro/leaps-in-bounds/pull/983'],
       ['Verification', 'https://github.com/daniel-munro/leaps-in-bounds/pull/985'],
       ['Five-page note and Lean proofs', 'https://github.com/lostden/recreational-math/tree/main/matrices/block-determinants'],
@@ -127,10 +138,9 @@ export const mathNotes = [
   {
     title: 'A gap in the Ehlich–Wojtas bound',
     date: '2026-12-28T11:57:33Z',
-    url: 'https://leapsinbounds.org/contributors/lostden/',
+    url: 'https://leapsinbounds.org/constants/hadamard-maxdet-106/',
     summary: 'For a 106 by 106 matrix of 1s and −1s, the usual bound on the absolute determinant is 210 × 104⁵². I got the 210 down to √44096, about 209.990476. I used OpenAI Codex to prove a formula that works for a whole class of even orders. Leaps in Bounds verified six examples in Lean.',
     sourceLinks: [
-      ['Order 106', 'https://leapsinbounds.org/constants/hadamard-maxdet-106/'],
       ['Six accepted bounds', 'https://github.com/daniel-munro/leaps-in-bounds/pull/978'],
       ['Verification', 'https://github.com/daniel-munro/leaps-in-bounds/pull/979'],
       ['Four-page note and Lean proofs', 'https://github.com/lostden/recreational-math/tree/main/matrices/even-determinants'],
@@ -139,10 +149,9 @@ export const mathNotes = [
   {
     title: 'How large can the determinant of a sign matrix be?',
     date: '2026-12-28T10:37:16Z',
-    url: 'https://leapsinbounds.org/contributors/lostden/',
+    url: 'https://leapsinbounds.org/constants/hadamard-maxdet-65/',
     summary: 'Fill a 65 by 65 matrix with 1s and −1s. By comparing the rows and columns together, I got an upper bound on the absolute determinant about 0.58% below the previous one. The same argument works for 11 other sizes. I used OpenAI Codex to develop the argument and write the Lean proofs.',
     sourceLinks: [
-      ['Order 65', 'https://leapsinbounds.org/constants/hadamard-maxdet-65/'],
       ['Maximal determinants', 'https://leapsinbounds.org/families/hadamard-maxdet/'],
       ['12 accepted proofs', 'https://github.com/daniel-munro/leaps-in-bounds/pull/975'],
       ['Verification', 'https://github.com/daniel-munro/leaps-in-bounds/pull/976'],
@@ -152,10 +161,9 @@ export const mathNotes = [
   {
     title: 'How large can the smallest triangle be?',
     date: '2026-12-28T09:26:04Z',
-    url: 'https://leapsinbounds.org/contributors/lostden/',
+    url: 'https://leapsinbounds.org/constants/heilbronn-triangle-9/',
     summary: 'Place nine points in a triangle. Three of them must form a triangle covering at most 697/7241 of its area. I used OpenAI Codex to improve 55 upper bounds for the Heilbronn triangle problem, 28 for a triangle and 27 for a square.',
     sourceLinks: [
-      ['Nine points', 'https://leapsinbounds.org/constants/heilbronn-triangle-9/'],
       ['28 triangle bounds', 'https://leapsinbounds.org/families/heilbronn-triangle/'],
       ['27 square bounds', 'https://leapsinbounds.org/families/heilbronn-square/'],
       ['Accepted proofs', 'https://github.com/daniel-munro/leaps-in-bounds/pull/973'],
@@ -165,11 +173,10 @@ export const mathNotes = [
   {
     title: 'Why 39 blocks cannot cover every triple of 14 points',
     date: '2026-12-28T08:10:51Z',
-    url: 'https://leapsinbounds.org/contributors/lostden/',
+    url: 'https://leapsinbounds.org/constants/covering-design-14-5-3/',
     summary: 'How many five-point sets do you need to cover every triple of 14 points? I used OpenAI Codex to find a counting argument that rules out 39. Leaps in Bounds accepted the Lean proofs of this lower bound of 40 and two more, 100 and 229.',
     sourceLinks: [
       ['Accepted proofs', 'https://github.com/daniel-munro/leaps-in-bounds/pull/971'],
-      ['C(14,5,3) ≥ 40', 'https://leapsinbounds.org/constants/covering-design-14-5-3/'],
       ['C(15,6,4) ≥ 100', 'https://leapsinbounds.org/constants/covering-design-15-6-4/'],
       ['C(16,7,5) ≥ 229', 'https://leapsinbounds.org/constants/covering-design-16-7-5/'],
       ['Two-page proof and Lean code', 'https://github.com/lostden/recreational-math/tree/main/designs/covering-plane'],
@@ -209,30 +216,35 @@ export const mathNotes = [
     title: 'A symmetric solid built from Q tetracubes and X pentacubes',
     date: '2026-12-26T22:59:30Z',
     url: 'https://sicherman.net/c45odd2/',
+    sourceLinks: mixedSolidsLinks,
     summary: 'George Sicherman credits my solution for 4Q + 5X. I used 12 square tetracubes and 57 X pentacubes to make a solid with all 48 symmetries of a cube.',
   },
   {
     title: 'Common divisors of digit grids',
     date: mathMagicPublication,
     url: 'https://erich-friedman.github.io/mathmagic/0603.html',
+    sourceLinks: mathMagicLinks,
     summary: 'Erich Friedman’s Math Magic credits my construction of a digit grid for every positive common divisor except multiples of 10.',
   },
   {
     title: 'Integer cube dissections',
     date: mathMagicPublication,
     url: 'https://erich-friedman.github.io/mathmagic/0714.html',
+    sourceLinks: mathMagicLinks,
     summary: 'Math Magic credits a 177-piece dissection of a side-17 cube and a side-133 counterexample to a proposed scaling rule.',
   },
   {
     title: 'Powers of seven in digit matrices',
     date: mathMagicPublication,
     url: 'https://erich-friedman.github.io/mathmagic/0611.html',
+    sourceLinks: mathMagicLinks,
     summary: 'Math Magic credits a lower bound of 42 billion rows and columns for a solution using powers of seven.',
   },
   {
     title: 'Tiling rectangles with combinations of squares',
     date: mathMagicPublication,
     url: 'https://erich-friedman.github.io/mathmagic/0520.html',
+    sourceLinks: mathMagicLinks,
     summary: 'My search rules out rectangles with fewer than 168 pairs of 4 × 4 and 7 × 7 squares. Math Magic also lists my infinite family of tilings with three square sizes.',
   },
   {
@@ -241,6 +253,7 @@ export const mathNotes = [
     url: 'https://sicherman.net/c5odd/c5cf6odd.html',
     summary: 'George Sicherman lists my two 63-piece solids under seven symmetry classes. Each solid uses just one handedness of the G pentacube.',
     sourceLinks: [
+      ['Two G oddities (PDF)', collection + 'blob/main/solids/pentacubes/two-g-oddities.pdf'],
       ['CF6', 'https://sicherman.net/c5odd/c5cf6odd.html'],
       ['H12', 'https://sicherman.net/c5odd/c5h12odd.html'],
       ['BBC2', 'https://sicherman.net/c5odd/c5kodd.html'],
@@ -254,6 +267,7 @@ export const mathNotes = [
     title: 'A 91-piece G/X pentacube oddity',
     date: '2026-12-26T10:13:20Z',
     url: 'https://sicherman.net/c5odd2/',
+    sourceLinks: mixedSolidsLinks,
     summary: 'George Sicherman’s pair oddities table credits a construction using 91 pentacubes of shapes G and X.',
   },
 ];

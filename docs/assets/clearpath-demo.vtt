@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.200 line:5%
+Manas: During severe weather, getting a warning is only the first step.
+
+00:00:04.200 --> 00:00:07.850 line:5%
+We created ClearPath to help Texas families understand official alerts
+
+00:00:07.850 --> 00:00:10.300 line:5%
+and prepare for emergencies.
+
+00:00:10.300 --> 00:00:11.500 line:5%
+Manas: Hi, I’m Manas.
+
+00:00:11.500 --> 00:00:13.700 line:5%
+Shiven: And I’m Shiven, and today we’re demonstrating ClearPath
+
+00:00:13.700 --> 00:00:16.000 line:5%
+using a simulated flood scenario in North Texas,
+
+00:00:16.000 --> 00:00:18.500 line:5%
+with the location set in Frisco.
+
+00:00:18.500 --> 00:00:22.500 line:5%
+Shiven: So ClearPath keeps the original warning instructions and classifications.
+
+00:00:22.500 --> 00:00:26.650 line:5%
+It also prioritizes warnings based on urgency, severity, and certainty,
+
+00:00:26.650 --> 00:00:29.650 line:5%
+while explaining why each warning appears where it does.
+
+00:00:29.650 --> 00:00:31.550 line:5%
+All active warnings remain accessible,
+
+00:00:31.550 --> 00:00:35.150 line:5%
+and the app never predicts personal danger.
+
+00:00:35.150 --> 00:00:37.900 line:5%
+Manas: From this warning, I can tap “Read Flood Guide”
+
+00:00:37.900 --> 00:00:40.600 line:5%
+to open relevant preparedness information.
+
+00:00:40.600 --> 00:00:43.650 line:5%
+The guide includes its source and review date,
+
+00:00:43.650 --> 00:00:46.100 line:5%
+so users can find useful preparation steps
+
+00:00:46.100 --> 00:00:49.000 line:5%
+while still following official instructions.
+
+00:00:49.000 --> 00:00:51.900 line:5%
+Shiven: On the map, we can see two simulated warning areas.
+
+00:00:51.900 --> 00:00:54.300 line:5%
+I can pan and zoom to explore their locations,
+
+00:00:54.300 --> 00:00:56.600 line:5%
+and these areas provide geographic context,
+
+00:00:56.600 --> 00:01:01.600 line:5%
+but they don’t represent actual flooding or safe evacuation routes.
+
+00:01:01.600 --> 00:01:05.100 line:5%
+Manas: The Prepare section includes an emergency kit checklist,
+
+00:01:05.100 --> 00:01:08.000 line:5%
+a family plan, and saved contacts.
+
+00:01:08.000 --> 00:01:13.100 line:5%
+Here I can check off drinking water and save a family meeting place.
+
+00:01:13.100 --> 00:01:15.900 line:5%
+ClearPath also provides local emergency resources
+
+00:01:15.900 --> 00:01:19.050 line:5%
+and shows whether our changes were saved.
+
+00:01:19.050 --> 00:01:24.450 line:5%
+Shiven: We built ClearPath using TypeScript, React Native, Expo, and Expo Router.
+
+00:01:24.450 --> 00:01:27.750 line:5%
+Here we’re showing the warning prioritization function,
+
+00:01:27.750 --> 00:01:31.500 line:5%
+and it basically processes warning information, location, and timestamps
+
+00:01:31.500 --> 00:01:35.700 line:5%
+to organize alerts consistently and explain their order.
+
+00:01:35.700 --> 00:01:39.500 line:5%
+Manas: During development, we discovered that a future-dated cancellation
+
+00:01:39.500 --> 00:01:42.300 line:5%
+could incorrectly hide an active warning.
+
+00:01:42.300 --> 00:01:46.000 line:5%
+We addressed this by adding a timestamp validation
+
+00:01:46.000 --> 00:01:51.700 line:5%
+and regression tests to ensure valid warnings remain visible.
+
+00:01:51.700 --> 00:01:55.400 line:5%
+Manas: I developed the original concept, defined the requirements,
+
+00:01:55.400 --> 00:01:58.100 line:5%
+and helped guide the application’s design.
+
+00:01:58.100 --> 00:02:01.950 line:5%
+Shiven: I helped shape the simulated scenarios, map, and checklist,
+
+00:02:01.950 --> 00:02:04.000 line:5%
+and tested key features on my iPhone.
+
+00:02:04.000 --> 00:02:06.400 line:5%
+We also used AI tools to assist,
+
+00:02:06.400 --> 00:02:10.350 line:5%
+but only for the planning and testing process.
+
+00:02:10.350 --> 00:02:14.200 line:5%
+Manas: Through this project, I learned more about mobile app development
+
+00:02:14.200 --> 00:02:16.200 line:5%
+and building useful features.
+
+00:02:16.200 --> 00:02:18.650 line:5%
+Shiven: And I gained experience with testing, debugging,
+
+00:02:18.650 --> 00:02:21.900 line:5%
+back-end development, and preparing software for release.
+
+00:02:21.900 --> 00:02:25.150 line:5%
+Manas: ClearPath turns weather warnings into cleaner information
+
+00:02:25.150 --> 00:02:27.350 line:5%
+and practical preparation.
+
+00:02:27.350 --> 00:02:28.900 line:5%
+Both: Thank you for watching.
