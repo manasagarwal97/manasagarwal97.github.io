@@ -1,4 +1,22 @@
 export const writeupContent = {
+  'ten-pins': {
+    lead: 'On July 26, 2026, ten carefully chosen readings beat fifty random ones at mapping surface temperatures across Dallas–Fort Worth. Just 24 days later, the fifty had an advantage of more than half a degree. I wanted to know which result was more typical.',
+    sections: [
+      ['A game with one rule about information',
+        'You get a map of the roads and cities and can switch on a layer showing which places usually run hot or cool. You have to lock all ten pins before you see a single temperature from the mystery day. Otherwise, your first few readings could tell you where to look next.',
+        'My placement algorithm follows the same rule. The game uses the same model to turn each set of readings into a prediction. I reserved one fifth of the usable squares on each map to score every layout.',
+      ],
+      ['What ten measurements can tell us',
+        'I reused 45 summer satellite maps from my DFW Heat Atlas. The first 27 helped me build and tune a model that recognizes nine recurring patterns. I set aside the last 18 to compare the different ways of choosing locations.',
+        'On those 18 days, the algorithm’s ten sites beat the average of 1,000 random ten-site layouts 15 times. Against fifty random sites, they won only five times. The average miss was 1.51 °C for the chosen ten and 1.44 °C for the random fifty.',
+      ],
+      ['A result that depended on clouds',
+        'When I excluded readings within two kilometers of clouds instead of one, the chosen ten beat the random ten on only nine days. Even the advantage at the same budget depended on which satellite measurements I kept.',
+        'Landsat measures the temperature of surfaces such as fields and pavement. To test the same idea with air temperature, I would need a different set of observations.',
+        'I created Ten Pins as a solo project. OpenAI Codex helped with programming, analysis, design, writing and testing.',
+      ],
+    ],
+  },
   'dfw-heat-atlas': {
     lead: 'In 2023, the summer surface temperatures I measured in established urban areas around Dallas–Fort Worth were the highest in ten years. Yet the gap between urban and rural land was the smallest, just 0.07 °C. Both averaged about 50 °C across six midday satellite passes.',
     sections: [

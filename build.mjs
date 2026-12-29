@@ -40,6 +40,21 @@ const mathNoteDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', tim
 const heritageRaceResults = 'https://tx.milesplit.com/meets/708454-uil-5a-district-11-2025/results/1225253/raw';
 const collaborators = 'Shiven Garisa and Sohan Bhat';
 
+const tenPinsSite = 'https://lostden.github.io/ten-pins/';
+const tenPinsProject = {
+  id: 'ten-pins',
+  title: 'Ten Pins',
+  year: 2026,
+  month: 12,
+  date: 'Dec 2026',
+  image: 'ten-pins.jpg',
+  alt: 'Ten amber pins on a relief map of land surface temperature across Dallas–Fort Worth',
+  summary: 'A daily map puzzle and a satellite study. Choose ten locations in North Texas and see how well they predict the rest of the heat map.',
+  note: 'Can ten carefully chosen temperature readings beat fifty random ones?',
+  url: 'write-ups/ten-pins/',
+  links: [['Play', tenPinsSite + 'play/'], ['Research', tenPinsSite + 'research/'], ['GitHub', github + '/ten-pins']],
+};
+
 const heatAtlasSite = 'https://lostden.github.io/dfw-heat-atlas/';
 const heatAtlasProject = {
   id: 'dfw-heat-atlas',
@@ -210,6 +225,7 @@ const rocketryWriteup = {
 };
 
 const projects = [
+  tenPinsProject,
   heatAtlasProject,
   orbitLabProject,
   eolwallProject,
@@ -878,6 +894,24 @@ function honorsPage(root) {
 
 const articles = [
   {
+    item: tenPinsProject,
+    coverLink: ['Play today’s map', tenPinsSite + 'play/'],
+    galleryTitle: 'One round in the practice archive',
+    gallery: [
+      {
+        image: 'ten-pins-placement.jpg',
+        alt: 'A dark road map of Dallas–Fort Worth with ten numbered pins spread across the region',
+        caption: 'Before the reveal, the map shows roads, place names and where the satellite has usable readings.',
+      },
+      {
+        image: 'ten-pins-reveal.jpg',
+        alt: 'Predicted surface temperatures on a 3D map, alongside a score of 1.28 degrees Celsius',
+        caption: 'These ten sites missed by an average of 1.28 °C on August 8, 2025. This example round is separate from the algorithm comparison.',
+      },
+    ],
+    links: [...tenPinsProject.links, ['Paper (PDF)', tenPinsSite + 'data/ten-pins.pdf'], ['DFW Heat Atlas', heatAtlasSite]],
+  },
+  {
     item: heatAtlasProject,
     coverLink: ['Explore the interactive 3D map', heatAtlasSite],
     links: [...heatAtlasProject.links, ['Sources and credits', heatAtlasSite + 'methods.html#credits']],
@@ -1029,7 +1063,7 @@ const pages = {
   '': home(),
   'projects': projectPage('../'),
   'math-notes': mathNotesPage('../'),
-  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([heatAtlasProject, orbitLabProject, eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true),
+  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([tenPinsProject, heatAtlasProject, orbitLabProject, eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true),
     'Read Manas Agarwal’s accounts of designing a rocket, modeling blood cell counts in R, building apps with classmates and working with NASA mission data.'),
   'campus-life': campusPage('../'),
   'civil-air-patrol': capPage('../'),
