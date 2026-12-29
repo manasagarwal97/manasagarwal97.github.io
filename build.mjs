@@ -283,6 +283,20 @@ const campus = [
   },
 ];
 
+const slowColoringStudy = {
+  title: 'Five preprints on slow coloring',
+  url: 'https://github.com/lostden/slow-coloring-gap',
+  date: 'Dec 2026',
+  note: 'One player marks vertices and scores a point for each mark. The other colors as many as they like, as long as no two are adjacent. How high can the score get? I directed five studies of this game. OpenAI Codex developed the arguments, wrote the papers and formalized the results in Lean. Each link includes the preprint and proof files.',
+  sourceLinks: [
+    ['2-trees', 'https://github.com/lostden/slow-coloring-two-trees'],
+    ['Threshold for k-trees', 'https://github.com/lostden/slow-coloring-clique-threshold'],
+    ['One fixed part', 'https://github.com/lostden/slow-coloring-bipartite'],
+    ['Balanced bipartite gap', 'https://github.com/lostden/slow-coloring-gap'],
+    ['Weighted play', 'https://github.com/lostden/weighted-slow-coloring'],
+  ],
+};
+
 const writing = [
   {
     id: 'nsucrypto',
@@ -802,7 +816,7 @@ function page(title, active, root, body, description, extra = '', article) {
 }
 
 function mathNotesPage(root) {
-  const content = pageIntro('Math Notes', 'Leaps in Bounds credits me with 109 new bounds verified in Lean. I also work on problems published by Mike Keith, Erich Friedman and George Sicherman. I used OpenAI Codex to help find constructions, write proofs and check the results.')
+  const content = pageIntro('Math Notes', 'Leaps in Bounds credits me with 167 new bounds and lists 76 more separately. It also cites two of my notes for four covering bounds. I’ve collected 28 puzzle pages that credit or mention my work. OpenAI Codex helped develop the arguments, write the proofs and check the results.')
     + '<section id="open-source" aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Published contributions</h2>'
     + more('My ORCID record', orcid, root) + '</div>'
     + listMathNotes(mathNotesByDate, root, true) + '</section>';
@@ -1066,7 +1080,7 @@ const pages = {
   '': home(),
   'projects': projectPage('../'),
   'math-notes': mathNotesPage('../'),
-  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([tenPinsProject, heatAtlasProject, orbitLabProject, eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true),
+  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([slowColoringStudy, tenPinsProject, heatAtlasProject, orbitLabProject, eolwallProject, meridian26Project, clearPathProject, shadyWriteup, ...writing], '../', true),
     'Read Manas Agarwal’s accounts of designing a rocket, modeling blood cell counts in R, building apps with classmates and working with NASA mission data.'),
   'campus-life': campusPage('../'),
   'civil-air-patrol': capPage('../'),

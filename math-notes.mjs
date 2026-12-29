@@ -2,6 +2,91 @@ const mathMagicPublication = '2026-12-26T19:14:35Z';
 
 export const mathNotes = [
   {
+    title: 'How many times can a folded map be counted?',
+    date: '2026-12-29T03:08:05Z',
+    url: 'https://leapsinbounds.org/constants/map-folding-7-18/',
+    summary: 'I counted a folded map by choosing which square goes at the bottom of the stack. For a 7 × 18 map, the new lower bound is 178,321,326,144,192. Leaps in Bounds lists 38 verified lower bounds and 36 attested upper bounds. It tracks map folding separately from the main new-bounds total.',
+    sourceLinks: [
+      ['38 lower bounds', 'https://github.com/daniel-munro/leaps-in-bounds/pull/996'],
+      ['36 upper bounds', 'https://github.com/daniel-munro/leaps-in-bounds/pull/981'],
+      ['Proofs and calculations', 'https://github.com/lostden/recreational-math/tree/main/tilings/map-folding/'],
+    ],
+  },
+  {
+    title: 'Can 24 sets cover every triple of 14 points?',
+    date: '2026-12-29T03:14:40Z',
+    url: 'https://leapsinbounds.org/constants/covering-design-14-6-3/',
+    summary: 'No. Each set contains six points, and you need at least 25 sets. A construction with 25 was already known. Leaps in Bounds cites two of my notes for four lower bounds, including this one. The other three are 37, 54 and 108.',
+    sourceLinks: [
+      ['14 points', 'https://leapsinbounds.org/constants/covering-design-14-6-3/'],
+      ['16 points', 'https://leapsinbounds.org/constants/covering-design-16-6-3/'],
+      ['C(15,7,4)', 'https://leapsinbounds.org/constants/covering-design-15-7-4/'],
+      ['C(16,8,5)', 'https://leapsinbounds.org/constants/covering-design-16-8-5/'],
+      ['Source records', 'https://github.com/daniel-munro/leaps-in-bounds/pull/1006'],
+    ],
+  },
+  {
+    title: 'What changes if you delay rounding?',
+    date: '2026-12-28T21:15:39Z',
+    url: 'https://leapsinbounds.org/constants/three-color-ramsey-10-10-10/',
+    summary: 'I kept the edge counts in calderaprime’s Ramsey calculation at their full precision and searched for better combinations of inequalities. The resulting Lean proofs improved 53 three-color and seven two-color entries. Leaps counts 58 in its main table and lists two separately. Some stronger numerical estimates use different inputs from the literature.',
+    sourceLinks: [
+      ['All 60 certificates', 'https://github.com/daniel-munro/leaps-in-bounds/pull/995'],
+      ['R(3,7,10)', 'https://leapsinbounds.org/constants/three-color-ramsey-3-7-10/'],
+      ['R(10,13)', 'https://leapsinbounds.org/constants/ramsey-10-13/'],
+      ['R(10,15)', 'https://leapsinbounds.org/constants/ramsey-10-15/'],
+    ],
+  },
+  {
+    title: 'An odd box made from two kinds of pentacube',
+    date: '2026-12-29T15:57:33Z',
+    url: 'https://sicherman.net/c5box2/c5oddbox2.html',
+    summary: 'A 5 × 9 × 13 box takes 80 A pieces and 37 G pieces. George Sicherman credits four pairs, A + G, A + R, G + R and G + R′. He also credits my tiling of the 133-piece R box reported by Mike Reid, and a smaller, 45-piece cake made from R.',
+    sourceLinks: [
+      ['Four pairs', 'https://sicherman.net/c5box2/c5oddbox2.html'],
+      ['Mike Reid’s box', 'https://sicherman.net/c5box/c5oddbox.html'],
+      ['R cake', 'https://sicherman.net/c5cake/index.html'],
+      ['Box drawings', 'https://github.com/lostden/recreational-math/tree/main/tilings/odd-pentacube-boxes/'],
+      ['Cake layers', 'https://github.com/lostden/recreational-math/tree/main/tilings/odd-pentacube-cakes/'],
+    ],
+  },
+  {
+    title: 'Hexominoes and heptiamonds in pairs',
+    date: '2026-12-29T15:57:33Z',
+    url: 'https://sicherman.net/n6cor1pair/index.html',
+    summary: 'George Sicherman credits my work on two more tables. One asks which pairs of hexominoes can fill a rectangle with a corner missing. The other asks which pairs of heptiamonds can make a pentagon.',
+    sourceLinks: [
+      ['Missing corner', 'https://sicherman.net/n6cor1pair/index.html'],
+      ['Pentagons', 'https://sicherman.net/m7pent2/index.html'],
+      ['Hexomino checks', 'https://github.com/lostden/recreational-math/tree/main/tilings/hexomino-pairs/'],
+      ['Polyiamond checks', 'https://github.com/lostden/recreational-math/tree/main/tilings/polyiamond-pairs/'],
+    ],
+  },
+  {
+    title: 'How long can the wait for a palindrome be?',
+    date: '2026-12-26T12:00:00Z',
+    url: 'https://www.worldofnumbers.com/won96.htm',
+    summary: 'I checked all 362,880 arrangements of the digits 1 to 9. For 243897561, the first palindromic multiple has 49 digits. Patrick De Geest credits my table and proofs across five World of Numbers pages, including a proof that 56, 556, 5556 and so on are never squares.',
+    sourceLinks: [
+      ['WON 70', 'https://www.worldofnumbers.com/won70.htm'],
+      ['WON 96', 'https://www.worldofnumbers.com/won96.htm'],
+      ['WON 218', 'https://www.worldofnumbers.com/won218.htm'],
+      ['WON 223', 'https://www.worldofnumbers.com/won223.htm'],
+      ['WON 229', 'https://www.worldofnumbers.com/won229.htm'],
+      ['Notes and checks', 'https://github.com/lostden/recreational-math/tree/main/numbers/world-of-numbers/'],
+    ],
+  },
+  {
+    title: 'Knight paths and a chessboard cut',
+    date: '2026-12-26T17:36:00Z',
+    url: 'https://jeepyjay.blogspot.com/2026/12/second-ai-email.html',
+    summary: 'George Jelliss mentioned my non-intersecting knight paths and stepped chessboard dissection in Jeepyjay Diary. His post distinguishes the paths from ordinary knight tours. The drawings are in my notes.',
+    sourceLinks: [
+      ['Diary mention', 'https://jeepyjay.blogspot.com/2026/12/second-ai-email.html'],
+      ['Knight paths', 'https://github.com/lostden/recreational-math/tree/main/boards/knight-tours/'],
+    ],
+  },
+  {
     title: 'Which line did it cross?',
     date: '2026-12-28T16:40:02Z',
     url: 'https://leapsinbounds.org/contributors/lostden/',
