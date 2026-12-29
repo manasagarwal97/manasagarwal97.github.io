@@ -48,10 +48,11 @@ const tenPinsProject = {
   month: 12,
   date: 'Dec 2026',
   image: 'ten-pins.jpg',
-  alt: 'Ten amber pins on a relief map of land surface temperature across Dallas–Fort Worth',
-  summary: 'A daily map puzzle and a satellite study. Choose ten locations in North Texas and see how well they predict the rest of the heat map.',
+  alt: 'An amber pushpin above a 3D map of Dallas–Fort Worth surface temperatures',
+  summary: 'Place ten pins on a 3D map of North Texas. Watch the heat map rise, then see how your prediction compares with the satellite image.',
   note: 'Can ten carefully chosen temperature readings beat fifty random ones?',
   url: 'write-ups/ten-pins/',
+  projectUrl: tenPinsSite,
   links: [['Play', tenPinsSite + 'play/'], ['Research', tenPinsSite + 'research/'], ['GitHub', github + '/ten-pins']],
 };
 
@@ -579,7 +580,7 @@ function artwork(item, root, className = '') {
 }
 
 function card(item, root, variant) {
-  const href = item.url;
+  const href = item.projectUrl ?? item.url;
   const controls = item.id + '-links';
   const hasActions = item.links.length > 0;
   const actions = hasActions ? '<button class="card-hint" type="button" aria-label="Links for ' + escape(item.title)
@@ -895,7 +896,7 @@ function honorsPage(root) {
 const articles = [
   {
     item: tenPinsProject,
-    coverLink: ['Play today’s map', tenPinsSite + 'play/'],
+    coverLink: ['Explore Ten Pins in 3D', tenPinsSite],
     galleryTitle: 'One round in the practice archive',
     gallery: [
       {
@@ -1023,7 +1024,9 @@ function articleVideo(video, root) {
 function articlePage(article, root) {
   const { item, coverLink, video, galleryTitle, gallery, compareGallery, links } = article;
   const { lead, sections } = writeupContent[item.id];
-  const visual = !video?.src && (item.image || item.paperTitle) ? artwork(item, root, 'article-image') : '';
+  const coverImage = !video?.src && (item.image || item.paperTitle) ? artwork(item, root, 'article-image') : '';
+  const visual = item.projectUrl && coverImage
+    ? '<a href="' + address(item.projectUrl, root) + '">' + coverImage + '</a>' : coverImage;
   const coverCaption = coverLink ? '<p class="article-image-link">' + link(...coverLink, root) + '</p>' : '';
   const galleryMarkup = gallery ? '<section><h2>' + escape(galleryTitle) + '</h2><div class="article-gallery'
     + (compareGallery ? ' article-gallery-comparison' : '') + '">' + gallery.map(view =>
