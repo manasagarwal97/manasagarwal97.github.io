@@ -875,7 +875,7 @@ function missingPage() {
 }
 
 function mathNotesPage(root) {
-  const content = pageIntro('Math Notes', 'Leaps in Bounds credits me with ' + newBounds + ' new bounds and lists 76 more separately. It also cites two of my notes for four covering bounds. I’ve collected 28 puzzle pages that credit or mention my work. OpenAI Codex helped develop the arguments, write the proofs and check the results.')
+  const content = pageIntro('Math Notes', 'Leaps in Bounds credits me with ' + newBounds + ' new bounds and lists 76 more separately. It also cites two of my notes for four covering bounds. I’ve collected 33 puzzle pages from six editors that credit or mention my work. OpenAI Codex helped develop the arguments, write the proofs and check the results.')
     + '<p class="links math-sources">' + link('Leaps in Bounds profile', leaps, root)
     + link('Recreational Mathematics on GitHub', recreationalMath, root) + link('Math preprints', 'write-ups/#preprints', root) + '</p>'
     + '<section id="open-source" aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Published contributions</h2>'

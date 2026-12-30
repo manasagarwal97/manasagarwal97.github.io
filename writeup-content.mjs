@@ -25,6 +25,8 @@ export const writeupContent = {
         'Keep one group of vertices fixed and grow the other. For a fixed group of two, the golden ratio appears in the exact score.'],
       ['The order of the gap in balanced bipartite slow coloring', 'slow-coloring-gap', 'Gap',
         'With two groups of n vertices, how far does the score fall below 4n?'],
+      ['The sharp gap and maximizing splits in bipartite slow coloring', 'slow-coloring-sharp-gap', 'Crest',
+        'Which split of the vertices gives the highest score? For equal groups, this follow-up finds the exact leading constant in the gap.'],
       ['Rational approximation and the slow-coloring gap', 'slow-coloring-rational-approximation', 'Slope',
         'Why does doubling the size of just one group change how fast the gap grows?'],
       ['Linear relations and the gap in multipartite slow coloring', 'slow-coloring-multipartite', 'Multi',

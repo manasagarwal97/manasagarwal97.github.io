@@ -11,6 +11,31 @@ const mixedSolidsLinks = [
 
 export const mathNotes = [
   {
+    title: 'Five ways to make 25 in Tantrix',
+    date: '2026-12-30T15:55:53Z',
+    url: 'https://www.jaapsch.net/puzzles/tantrix.htm',
+    summary: 'Neil O’Rourke found three loops of lengths 12, 9 and 4 using the 14 three-colour tiles. Could they add up to more than 25? Jaap Scherphuis credits me, with help from OpenAI Codex, with proving that 25 is the maximum and counting all five solutions. Four resemble Neil’s. The fifth splits 25 into 9, 8 and 8.',
+    sourceLinks: [
+      ['Tantrix', 'https://www.jaapsch.net/puzzles/tantrix.htm'],
+      ['Proof and diagrams', collection + 'blob/main/puzzles/tantrix/loop-scores.pdf'],
+      ['All five solutions', collection + 'tree/main/puzzles/tantrix/'],
+    ],
+  },
+  {
+    title: 'What if two, three or four corners are missing?',
+    date: '2026-12-30T15:55:53Z',
+    url: 'https://sicherman.net/n6cor2apair/index.html',
+    summary: 'Cut two corners off a rectangle. Which pairs of six-square pieces can still tile it? The answer can change when the missing corners are opposite each other. George Sicherman credits my tilings and impossibility proofs with OpenAI Codex on all five tables, including the one-corner case. Adam Tareq also proved many cases impossible.',
+    sourceLinks: [
+      ['One corner', 'https://sicherman.net/n6cor1pair/index.html'],
+      ['Two adjacent corners', 'https://sicherman.net/n6cor2apair/index.html'],
+      ['Two opposite corners', 'https://sicherman.net/n6cor2opair/index.html'],
+      ['Three corners', 'https://sicherman.net/n6cor3pair/index.html'],
+      ['Four corners', 'https://sicherman.net/n6cor4pair/index.html'],
+      ['Tilings and checks', collection + 'tree/main/tilings/hexomino-pairs/'],
+    ],
+  },
+  {
     title: 'How many times can a folded map be counted?',
     date: '2026-12-29T03:08:05Z',
     url: 'https://leapsinbounds.org/constants/map-folding-7-18/',
@@ -231,7 +256,7 @@ export const mathNotes = [
     date: mathMagicPublication,
     url: 'https://erich-friedman.github.io/mathmagic/0714.html',
     sourceLinks: mathMagicLinks,
-    summary: 'Math Magic credits a 177-piece dissection of a side-17 cube and a side-133 counterexample to a proposed scaling rule.',
+    summary: 'How large can the smallest piece be when a cube is cut into smaller cubes? Erich Friedman credits my side-133 counterexample to a scaling rule, proofs that the listed answers through side 29 are best possible and eleven further bounds. At side 409, I can keep every piece at least 24 units wide.',
   },
   {
     title: 'Powers of seven in digit matrices',
