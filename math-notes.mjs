@@ -11,6 +11,44 @@ const mixedSolidsLinks = [
 
 export const mathNotes = [
   {
+    title: 'What if one kind of tile has to stay apart?',
+    date: '2026-12-31T06:20:00Z',
+    url: 'https://andrewbayly.github.io/2025/05/08/isolated-hexomino-pair-rectangles.html',
+    summary: 'Andrew Bayly asks for rectangles tiled with two kinds of hexomino. Copies of the second kind can’t touch each other, so swapping the two pieces can change the answer. His page credits George Sicherman and me, and acknowledges the help I had from OpenAI Codex.',
+    sourceLinks: [
+      ['Bayly’s table', 'https://andrewbayly.github.io/2025/05/08/isolated-hexomino-pair-rectangles.html'],
+      ['Illustrated note', collection + 'blob/main/tilings/isolated-hexominoes/hexomino-pairs.pdf'],
+      ['Cases and checks', collection + 'tree/main/tilings/isolated-hexominoes/'],
+    ],
+  },
+  {
+    title: 'How many distinct primes can ten primes make?',
+    date: '2026-12-31T06:20:00Z',
+    url: 'https://shyamsundergupta.net/canyoufind.htm#cyf39',
+    summary: 'Shyam Sunder Gupta published two of my results on Can You Find. For problem 39, the maximum is 422 prime sums, or 412 if each sum needs at least two terms. The example on his page gives 279. I later found one that gives 284. For problem 41, a quadratic gives 12,837 distinct twin-prime pairs in 100,000 inputs when I take absolute values.',
+    sourceLinks: [
+      ['Problem 39', 'https://shyamsundergupta.net/canyoufind.htm#cyf39'],
+      ['Problem 41', 'https://shyamsundergupta.net/canyoufind.htm#cyf41'],
+      ['Prime sums', collection + 'tree/main/numbers/prime-subset-sums/'],
+      ['Twin-prime counts', collection + 'tree/main/numbers/twin-primes/'],
+    ],
+  },
+  {
+    title: 'Six more tables of hexomino pairs',
+    date: '2026-12-31T06:20:00Z',
+    url: 'https://sicherman.net/n6l2/index.html',
+    summary: 'George Sicherman now credits my work with OpenAI Codex on all eleven hexomino pair tables I studied. For L shapes I found four smaller tilings and proved that 81 pairs can’t work. At twice the scale, I ruled out 94 pairs.',
+    sourceLinks: [
+      ['L shapes', 'https://sicherman.net/n6l2/index.html'],
+      ['Rectangles', 'https://sicherman.net/n6rect2/index.html'],
+      ['Single-cell holes', 'https://sicherman.net/n6rect2holes/index.html'],
+      ['Domino holes', 'https://sicherman.net/n6rect2domholes/index.html'],
+      ['Either kind of hole', 'https://sicherman.net/n6rect2monodomholes/index.html'],
+      ['Scale 2', 'https://sicherman.net/n6scale2pair/index.html'],
+      ['All eleven tables and checks', collection + 'tree/main/tilings/hexomino-pairs/'],
+    ],
+  },
+  {
     title: 'Five ways to make 25 in Tantrix',
     date: '2026-12-30T15:55:53Z',
     url: 'https://www.jaapsch.net/puzzles/tantrix.htm',
