@@ -29,6 +29,7 @@ export const mathNotes = [
     sourceLinks: [
       ['Problem 39', 'https://shyamsundergupta.net/canyoufind.htm#cyf39'],
       ['Problem 41', 'https://shyamsundergupta.net/canyoufind.htm#cyf41'],
+      ['Gupta’s 31 December announcement', 'https://shyamsundergupta.net/whatisnew.htm'],
       ['Prime sums', collection + 'tree/main/numbers/prime-subset-sums/'],
       ['Twin-prime counts', collection + 'tree/main/numbers/twin-primes/'],
     ],
