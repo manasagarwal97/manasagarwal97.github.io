@@ -11,6 +11,29 @@ const mixedSolidsLinks = [
 
 export const mathNotes = [
   {
+    title: 'How many moves does a nearby polygon take?',
+    date: '2027-01-01T03:33:08Z',
+    url: 'https://topp.openproblem.net/p60',
+    summary: 'Move one vertex at a time along the line through it and the average of the other vertices. Yongjie Guan proved which targets you can reach. For sufficiently close targets in the plane, I cut the upper bound from 6n moves to 2n + 2 for n vertices. The Open Problems Project cites my preprint for this local bound and a way to follow a path.',
+    sourceLinks: [
+      ['Problem 60', 'https://topp.openproblem.net/p60'],
+      ['My preprint and checks', collection + 'tree/main/geometry/vertex-centroid-moves/'],
+      ['Guan’s result', 'https://arxiv.org/abs/2607.22981v3'],
+      ['Accepted update', 'https://github.com/edemaine/topp/pull/111'],
+    ],
+  },
+  {
+    title: 'How narrow should the strips be?',
+    date: '2026-12-31T21:04:15Z',
+    url: 'https://topp.openproblem.net/p58',
+    summary: 'Color parallel strips red, green and blue in order, then repeat. Can you choose a width so that no copy of a given triangle has all three corners the same color? For sides 1, 1 and 1/5, no width works. For 1, 1 and 1/√31, one does. The Open Problems Project cites my preprint for the exact strip test and a six-color bound. The general three-color question is still open.',
+    sourceLinks: [
+      ['Problem 58', 'https://topp.openproblem.net/p58'],
+      ['My preprint and checks', collection + 'tree/main/geometry/cyclic-strip-colorings/'],
+      ['Accepted update', 'https://github.com/edemaine/topp/pull/110'],
+    ],
+  },
+  {
     title: 'What if one kind of tile has to stay apart?',
     date: '2026-12-31T06:20:00Z',
     url: 'https://andrewbayly.github.io/2025/05/08/isolated-hexomino-pair-rectangles.html',
