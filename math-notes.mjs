@@ -11,6 +11,18 @@ const mixedSolidsLinks = [
 
 export const mathNotes = [
   {
+    title: 'A magic square with over 28 billion entries',
+    date: '2027-01-02T16:01:09Z',
+    url: 'https://www.primepuzzles.net/puzzles/puzz_1294.htm',
+    summary: 'I used the first 28,782,140,409 odd primes to fill a square of order 169,653. Every row, every column and each diagonal has the same sum of 62,967,319,614,681,253. I stored just the layout and a list of swaps. Carlos Rivera posted my submission for five squares on Puzzle 1294, including my note and checker. He says he hasn’t verified the claims.',
+    sourceLinks: [
+      ['Puzzle 1294', 'https://www.primepuzzles.net/puzzles/puzz_1294.htm'],
+      ['My note (PDF)', 'https://www.primepuzzles.net/puzzles/Pu%201294%20MA.pdf'],
+      ['Checker', 'https://www.primepuzzles.net/puzzles/Pu1294%20MA.txt'],
+      ['Square files and my checks', collection + 'tree/main/numbers/prime-magic-squares/'],
+    ],
+  },
+  {
     title: 'How many moves does a nearby polygon take?',
     date: '2027-01-01T03:33:08Z',
     url: 'https://topp.openproblem.net/p60',
@@ -126,7 +138,7 @@ export const mathNotes = [
     title: 'What changes if you delay rounding?',
     date: '2026-12-28T21:15:39Z',
     url: 'https://leapsinbounds.org/constants/three-color-ramsey-10-10-10/',
-    summary: 'I kept the edge counts in calderaprime’s Ramsey calculation at their full precision and searched for better combinations of inequalities. The resulting Lean proofs improved 53 three-color and seven two-color entries. Leaps counts 58 in its main table and lists two separately. Some stronger numerical estimates use different inputs from the literature.',
+    summary: 'I kept the edge counts in calderaprime’s Ramsey calculation at their full precision and searched for better combinations of inequalities. The resulting Lean proofs improved 53 three-color and seven two-color entries. Leaps counts 59 in its main table, including R(10,15), and lists R(10,13) separately. Some stronger numerical estimates use different inputs from the literature.',
     sourceLinks: [
       ['All 60 certificates', 'https://github.com/daniel-munro/leaps-in-bounds/pull/995'],
       ['Ramsey proofs and code', collection + 'tree/main/numbers/ramsey'],

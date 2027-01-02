@@ -45,7 +45,7 @@ const researchRoute = 'projects/#research';
 const mathNotesRoute = 'math-notes/';
 const recreationalMath = github + '/recreational-math';
 const leaps = 'https://leapsinbounds.org/contributors/lostden/';
-const newBounds = 167;
+const newBounds = 168;
 const coloringStudyCount = writeupContent['slow-coloring'].papers.length;
 const mathNotesByDate = [...mathNotes].sort((a, b) => b.date.localeCompare(a.date));
 const mathNoteDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
@@ -875,7 +875,7 @@ function missingPage() {
 }
 
 function mathNotesPage(root) {
-  const content = pageIntro('Math Notes', 'I’ve collected 44 pages that credit or mention my work, including two entries in The Open Problems Project, a diary entry and a news announcement. Leaps in Bounds credits me with ' + newBounds + ' new bounds and lists 76 more separately. It also cites two of my notes for four covering bounds. OpenAI Codex helped develop the arguments, write the proofs and check the results.')
+  const content = pageIntro('Math Notes', 'I’ve collected 45 pages that credit or mention my work, including two entries in The Open Problems Project, a diary entry and a news announcement. Leaps in Bounds credits me with ' + newBounds + ' new bounds and lists 75 more separately. It also cites two of my notes for four covering bounds. OpenAI Codex helped develop the arguments, write the proofs and check the results.')
     + '<p class="links math-sources">' + link('Leaps in Bounds profile', leaps, root)
     + link('Recreational Mathematics on GitHub', recreationalMath, root) + link('Math preprints', 'write-ups/#preprints', root) + '</p>'
     + '<section id="open-source" aria-labelledby="math-results"><div class="section-head"><h2 id="math-results">Published contributions</h2>'
